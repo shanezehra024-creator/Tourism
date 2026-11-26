@@ -1,0 +1,1232 @@
+{
+  "settings": {
+    "businessName": "Northern Trails",
+    "tagline": "Small-group trips to northern Pakistan",
+    "phone": "+92 300 0000000",
+    "whatsapp": "923000000000",
+    "email": "hello@northerntrails.example",
+    "address": "Office 12, Sample Plaza, Lahore",
+    "socials": {
+      "instagram": "https://instagram.com/northerntrails",
+      "facebook": "https://facebook.com/northerntrails",
+      "tiktok": "https://tiktok.com/@northerntrails"
+    },
+    "stats": {
+      "happyTravelers": 3500,
+      "toursDone": 420,
+      "positivePercent": 98,
+      "yearsExperience": 8
+    }
+  },
+  "destinations": [
+    {
+      "slug": "hunza",
+      "name": "Hunza",
+      "tagline": "Forts, lakes and apricot orchards",
+      "image": "/images/hunza-1.jpg",
+      "highlights": [
+        "Baltit Fort",
+        "Attabad Lake",
+        "Passu Cones"
+      ],
+      "region": "hunza"
+    },
+    {
+      "slug": "skardu",
+      "name": "Skardu",
+      "tagline": "Lakes, cold desert and the Land of Giants",
+      "image": "/images/skardu-1.jpg",
+      "highlights": [
+        "Shangrila",
+        "Upper Kachura Lake",
+        "Deosai Plains"
+      ],
+      "region": "skardu"
+    },
+    {
+      "slug": "ghizer",
+      "name": "Ghizer",
+      "tagline": "Quiet lakes and trout streams",
+      "image": "/images/ghizer-1.jpg",
+      "highlights": [
+        "Phander Lake",
+        "Khalti Lake",
+        "Gupis"
+      ],
+      "region": "ghizer"
+    },
+    {
+      "slug": "astore",
+      "name": "Astore",
+      "tagline": "Rama Meadows and Nanga Parbat views",
+      "image": "/images/astore-1.jpg",
+      "highlights": [
+        "Rama Lake",
+        "Rama Meadows",
+        "Rainbow Lake"
+      ],
+      "region": "astore"
+    },
+    {
+      "slug": "diamer",
+      "name": "Diamer",
+      "tagline": "The gateway to Fairy Meadows and Nanga Parbat",
+      "image": "/images/diamer-1.jpg",
+      "highlights": [
+        "Fairy Meadows",
+        "Beyal Camp",
+        "Chilas rock carvings"
+      ],
+      "region": "diamer"
+    },
+    {
+      "slug": "swat",
+      "name": "Swat",
+      "tagline": "Green valleys, rivers and waterfalls",
+      "image": "/images/swat-1.jpg",
+      "highlights": [
+        "Malam Jabba",
+        "Mahodand Lake",
+        "Ushu Forest"
+      ],
+      "region": "swat"
+    },
+    {
+      "slug": "neelum",
+      "name": "Neelum",
+      "tagline": "River views and forest walks in Azad Kashmir",
+      "image": "/images/neelum-1.jpg",
+      "highlights": [
+        "Arang Kel",
+        "Keran",
+        "Sharda"
+      ],
+      "region": "neelum"
+    },
+    {
+      "slug": "naran",
+      "name": "Naran",
+      "tagline": "Alpine lakes and high mountain passes",
+      "image": "/images/naran-1.jpg",
+      "highlights": [
+        "Saif-ul-Malook",
+        "Babusar Top",
+        "Lulusar Lake"
+      ],
+      "region": "naran"
+    }
+  ],
+  "trips": [
+    {
+      "slug": "hunza-valley-explorer",
+      "title": "Hunza Valley Explorer",
+      "region": "hunza",
+      "tripType": "cultural",
+      "category": "family",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "durationDays": 5,
+      "basePricePerPerson": 32000,
+      "sharedCost": 60000,
+      "isByAir": false,
+      "summary": "Five days along the Karakoram Highway: forts, lakes and apricot orchards.",
+      "overview": "A relaxed first trip to Hunza for families and friends. You travel the Karakoram Highway in comfort, stay in Karimabad with views of Rakaposhi, and see the valley's famous forts and lakes.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Depart for Chilas",
+          "description": "Leave Lahore or Islamabad early morning and drive up the Karakoram Highway. Overnight in Chilas."
+        },
+        {
+          "day": 2,
+          "title": "Chilas to Karimabad",
+          "description": "See the Nanga Parbat viewpoint and the meeting point of three mountain ranges, then arrive in Karimabad."
+        },
+        {
+          "day": 3,
+          "title": "Forts and sunset",
+          "description": "Visit Baltit and Altit forts, walk the old bazaar and watch sunset from Eagle's Nest."
+        },
+        {
+          "day": 4,
+          "title": "Attabad Lake and Passu",
+          "description": "Boat ride on Attabad Lake, photo stop at the Passu Cones and the Hussaini suspension bridge."
+        },
+        {
+          "day": 5,
+          "title": "Return journey",
+          "description": "Breakfast, then begin the drive back with scenic stops on the way."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport for the whole trip",
+        "Hotel or guesthouse stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Experienced tour guide",
+        "Entry tickets and permits listed in the itinerary"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Fort visits",
+        "Boat ride",
+        "Photography",
+        "Local food tasting"
+      ],
+      "faqs": [
+        {
+          "question": "What is the best time to visit?",
+          "answer": "June to October has the clearest roads and weather."
+        },
+        {
+          "question": "Is the trip suitable for kids?",
+          "answer": "Yes, the pace is relaxed and the road stops are short."
+        }
+      ],
+      "images": [
+        "/images/hunza-1.jpg",
+        "/images/hunza-2.jpg"
+      ],
+      "isFeatured": true,
+      "isActive": true
+    },
+    {
+      "slug": "skardu-deosai-expedition",
+      "title": "Skardu and Deosai Expedition",
+      "region": "skardu",
+      "tripType": "wildlife",
+      "category": "friends",
+      "seasons": [
+        "summer"
+      ],
+      "durationDays": 6,
+      "basePricePerPerson": 38000,
+      "sharedCost": 90000,
+      "isByAir": false,
+      "summary": "Six days across Skardu's lakes and the high plains of Deosai.",
+      "overview": "Lakes, desert and the Land of Giants. This route covers Shangrila, Upper Kachura Lake and a full day on the Deosai Plains, where wildflowers and wildlife peak in July and August.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Depart for Chilas",
+          "description": "Drive from Lahore or Islamabad up the Karakoram Highway. Overnight in Chilas."
+        },
+        {
+          "day": 2,
+          "title": "Chilas to Skardu",
+          "description": "Long scenic drive along the Indus into Skardu. Evening rest."
+        },
+        {
+          "day": 3,
+          "title": "Shangrila and Upper Kachura",
+          "description": "Visit Shangrila Resort and Upper Kachura Lake, with time for boating."
+        },
+        {
+          "day": 4,
+          "title": "Deosai Plains",
+          "description": "Full-day jeep trip to Deosai National Park and Sheosar Lake."
+        },
+        {
+          "day": 5,
+          "title": "Skardu and Shigar",
+          "description": "Kharpocho Fort, Shigar Fort and the Cold Desert at Katpana."
+        },
+        {
+          "day": 6,
+          "title": "Return journey",
+          "description": "Start the drive back with a stop at Chilas."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport for the whole trip",
+        "Hotel or guesthouse stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Experienced tour guide",
+        "Entry tickets and permits listed in the itinerary"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Jeep safari",
+        "Lake boating",
+        "Cold desert visit",
+        "Wildflower photography"
+      ],
+      "faqs": [
+        {
+          "question": "Is Deosai open all year?",
+          "answer": "No. The plains are usually open from June to September, so we confirm the date with you."
+        },
+        {
+          "question": "Do we need special gear?",
+          "answer": "Warm layers and good shoes. A jacket is a must even in summer."
+        }
+      ],
+      "images": [
+        "/images/skardu-1.jpg",
+        "/images/skardu-2.jpg"
+      ],
+      "isFeatured": true,
+      "isActive": true
+    },
+    {
+      "slug": "fairy-meadows-nanga-parbat-trek",
+      "title": "Fairy Meadows and Nanga Parbat Trek",
+      "region": "diamer",
+      "tripType": "trekking",
+      "category": "university",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "durationDays": 4,
+      "basePricePerPerson": 18000,
+      "sharedCost": 48000,
+      "isByAir": false,
+      "summary": "A four-day trek to the meadow beneath Nanga Parbat.",
+      "overview": "A student-friendly trek to Fairy Meadows with an overnight camp in the pine forest. A jeep takes you to the trailhead and a guided walk takes you the rest of the way.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Depart for Raikot",
+          "description": "Drive up the Karakoram Highway to the Raikot Bridge area. Overnight stay."
+        },
+        {
+          "day": 2,
+          "title": "Jeep and trek to Fairy Meadows",
+          "description": "Jeep ride to Tato village, then a guided trek of about 3 to 4 hours to the meadow."
+        },
+        {
+          "day": 3,
+          "title": "Beyal Camp hike",
+          "description": "Day hike to Beyal Camp for views of Nanga Parbat. Campfire in the evening."
+        },
+        {
+          "day": 4,
+          "title": "Trek down and return",
+          "description": "Walk down, take the jeep back to the bus and start the drive home."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport for the whole trip",
+        "Hotel or guesthouse stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Experienced tour guide",
+        "Entry tickets and permits listed in the itinerary"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Guided trek",
+        "Camping",
+        "Campfire",
+        "Photography"
+      ],
+      "faqs": [
+        {
+          "question": "How hard is the trek?",
+          "answer": "Moderate. It is a steady uphill walk of 3 to 4 hours and most beginners manage it."
+        },
+        {
+          "question": "Where do we sleep?",
+          "answer": "In a cabin or tent at Fairy Meadows, depending on availability."
+        }
+      ],
+      "images": [
+        "/images/diamer-1.jpg",
+        "/images/diamer-2.jpg"
+      ],
+      "isFeatured": false,
+      "isActive": true
+    },
+    {
+      "slug": "swat-kalam-escape",
+      "title": "Swat and Kalam Escape",
+      "region": "swat",
+      "tripType": "adventure",
+      "category": "family",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "durationDays": 4,
+      "basePricePerPerson": 15000,
+      "sharedCost": 40000,
+      "isByAir": false,
+      "summary": "Four days of green valleys, rivers and waterfalls in Swat.",
+      "overview": "An easy, green trip for families. Drive to Swat, stay in Kalam and visit Mahodand Lake and Ushu Forest.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Depart for Swat",
+          "description": "Drive from Lahore or Islamabad to Mingora and check in. Evening walk by the river."
+        },
+        {
+          "day": 2,
+          "title": "Malam Jabba and Fizagat",
+          "description": "Visit Malam Jabba and Fizagat Park, then continue toward Kalam."
+        },
+        {
+          "day": 3,
+          "title": "Kalam and Mahodand",
+          "description": "Jeep to Mahodand Lake and a stop at Ushu Forest."
+        },
+        {
+          "day": 4,
+          "title": "Return journey",
+          "description": "Breakfast and drive back with a stop at Bahrain bazaar."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport for the whole trip",
+        "Hotel or guesthouse stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Experienced tour guide",
+        "Entry tickets and permits listed in the itinerary"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Jeep ride",
+        "Lake visit",
+        "Riverside walks",
+        "Local shopping"
+      ],
+      "faqs": [
+        {
+          "question": "Is Swat safe for families?",
+          "answer": "Yes, it is a popular family destination. We share route updates before departure."
+        },
+        {
+          "question": "Can we add Malam Jabba skiing in winter?",
+          "answer": "Ask us. Winter trips run on a different plan."
+        }
+      ],
+      "images": [
+        "/images/swat-1.jpg",
+        "/images/swat-2.jpg"
+      ],
+      "isFeatured": false,
+      "isActive": true
+    },
+    {
+      "slug": "neelum-valley-getaway",
+      "title": "Neelum Valley Getaway",
+      "region": "neelum",
+      "tripType": "cultural",
+      "category": "friends",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "durationDays": 4,
+      "basePricePerPerson": 17000,
+      "sharedCost": 42000,
+      "isByAir": false,
+      "summary": "Four days beside the Neelum River in Azad Kashmir.",
+      "overview": "River views, forest walks and a chairlift ride to Arang Kel. A good choice for friends who want a different scene from the north.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Depart for Muzaffarabad",
+          "description": "Drive from Lahore or Islamabad to Muzaffarabad. Overnight stay."
+        },
+        {
+          "day": 2,
+          "title": "Muzaffarabad to Keran and Sharda",
+          "description": "Follow the Neelum River upstream and visit Keran and Sharda."
+        },
+        {
+          "day": 3,
+          "title": "Kel and Arang Kel",
+          "description": "Jeep to Kel, then the chairlift and a short hike to Arang Kel."
+        },
+        {
+          "day": 4,
+          "title": "Return journey",
+          "description": "Breakfast and drive back, with a lunch stop by the river."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport for the whole trip",
+        "Hotel or guesthouse stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Experienced tour guide",
+        "Entry tickets and permits listed in the itinerary"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Chairlift",
+        "River walks",
+        "Village visit",
+        "Photography"
+      ],
+      "faqs": [
+        {
+          "question": "Do we need a permit?",
+          "answer": "Some areas need a permit. We handle the paperwork if you give us your CNIC details in advance."
+        },
+        {
+          "question": "Is the road bumpy?",
+          "answer": "Parts are rough. The vehicles are chosen for this road."
+        }
+      ],
+      "images": [
+        "/images/neelum-1.jpg",
+        "/images/neelum-2.jpg"
+      ],
+      "isFeatured": false,
+      "isActive": true
+    },
+    {
+      "slug": "naran-kaghan-babusar",
+      "title": "Naran, Kaghan and Babusar",
+      "region": "naran",
+      "tripType": "adventure",
+      "category": "corporate",
+      "seasons": [
+        "summer"
+      ],
+      "durationDays": 3,
+      "basePricePerPerson": 12000,
+      "sharedCost": 36000,
+      "isByAir": false,
+      "summary": "A three-day lake and mountain pass trip, good for office groups.",
+      "overview": "A short trip that fits a long weekend. Saif-ul-Malook Lake and Babusar Top in one go, with simple logistics for team outings.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Lahore to Naran",
+          "description": "Drive via Balakot and Kaghan. Check in and enjoy the riverside market."
+        },
+        {
+          "day": 2,
+          "title": "Saif-ul-Malook and Babusar",
+          "description": "Jeep to Saif-ul-Malook Lake, then a drive up to Babusar Top if the road is open."
+        },
+        {
+          "day": 3,
+          "title": "Return journey",
+          "description": "Breakfast and drive back to Lahore or Islamabad."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport for the whole trip",
+        "Hotel or guesthouse stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Experienced tour guide",
+        "Entry tickets and permits listed in the itinerary"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Jeep ride",
+        "Lake visit",
+        "Team activities",
+        "Photography"
+      ],
+      "faqs": [
+        {
+          "question": "Can you invoice a company?",
+          "answer": "Yes, ask us and we will arrange it."
+        },
+        {
+          "question": "What if Babusar Top is closed?",
+          "answer": "We switch to another sightseeing stop and tell you in advance."
+        }
+      ],
+      "images": [
+        "/images/naran-1.jpg",
+        "/images/naran-2.jpg"
+      ],
+      "isFeatured": false,
+      "isActive": true
+    },
+    {
+      "slug": "phander-ghizer-weekend",
+      "title": "Phander and Ghizer Weekend",
+      "region": "ghizer",
+      "tripType": "cultural",
+      "category": "friends",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "durationDays": 3,
+      "basePricePerPerson": 16000,
+      "sharedCost": 45000,
+      "isByAir": false,
+      "summary": "A short trip to the quiet Ghizer Valley and Phander Lake.",
+      "overview": "A shorter route for people with a long weekend. Drive to Gilgit and continue to Phander for the lake and the trout streams.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Depart for Gilgit",
+          "description": "Leave early and drive to Gilgit. Overnight stay."
+        },
+        {
+          "day": 2,
+          "title": "Gilgit to Phander",
+          "description": "Pass Gakuch and Khalti Lake and settle in Phander. Evening at the lake."
+        },
+        {
+          "day": 3,
+          "title": "Return journey",
+          "description": "Sunrise at the lake, then start the drive back."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport for the whole trip",
+        "Hotel or guesthouse stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Experienced tour guide",
+        "Entry tickets and permits listed in the itinerary"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Lake visit",
+        "Trout fishing",
+        "Photography",
+        "Stargazing"
+      ],
+      "faqs": [
+        {
+          "question": "Is this a long drive?",
+          "answer": "Yes, most of the first and last day is on the road."
+        },
+        {
+          "question": "Can we go fishing?",
+          "answer": "Yes, local permits are needed. We can arrange them."
+        }
+      ],
+      "images": [
+        "/images/ghizer-1.jpg",
+        "/images/ghizer-2.jpg"
+      ],
+      "isFeatured": false,
+      "isActive": true
+    },
+    {
+      "slug": "skardu-by-air-premium",
+      "title": "Skardu By-Air Premium",
+      "region": "skardu",
+      "tripType": "adventure",
+      "category": "family",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "durationDays": 4,
+      "basePricePerPerson": 85000,
+      "sharedCost": 40000,
+      "isByAir": true,
+      "summary": "Fly to Skardu and skip the long road. Four days, premium stays.",
+      "overview": "A flight-included trip for people short on time. You fly from Islamabad, stay in a good hotel and cover the main Skardu sights in comfort.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Fly to Skardu",
+          "description": "Morning flight from Islamabad. Check in and rest, then visit Kharpocho Fort."
+        },
+        {
+          "day": 2,
+          "title": "Shangrila and Upper Kachura",
+          "description": "Visit Shangrila Resort and Upper Kachura Lake."
+        },
+        {
+          "day": 3,
+          "title": "Deosai Plains",
+          "description": "Full-day jeep trip to Deosai National Park."
+        },
+        {
+          "day": 4,
+          "title": "Fly back",
+          "description": "Morning flight back to Islamabad."
+        }
+      ],
+      "inclusions": [
+        "Return flights Islamabad to Skardu (subject to weather)",
+        "Premium hotel stay (twin sharing)",
+        "Daily breakfast and dinner",
+        "Private vehicle and jeep for Deosai",
+        "Experienced tour guide"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Flight",
+        "Jeep safari",
+        "Lake boating",
+        "Photography"
+      ],
+      "faqs": [
+        {
+          "question": "What if the flight is cancelled?",
+          "answer": "Flights depend on weather. We rebook you on the next available flight or arrange the road."
+        },
+        {
+          "question": "Are the flights included?",
+          "answer": "Yes, return flights from Islamabad."
+        }
+      ],
+      "images": [
+        "/images/skardu-3.jpg",
+        "/images/skardu-4.jpg"
+      ],
+      "isFeatured": false,
+      "isActive": true
+    },
+    {
+      "slug": "hunza-honeymoon-retreat",
+      "title": "Hunza Honeymoon Retreat",
+      "region": "hunza",
+      "tripType": "cultural",
+      "category": "honeymoon",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "durationDays": 5,
+      "basePricePerPerson": 48000,
+      "sharedCost": 55000,
+      "isByAir": false,
+      "summary": "Five slow days in Hunza with a private dinner and a lakeside stay.",
+      "overview": "A calm trip for couples. Comfortable hotels with valley views, a private dinner in Karimabad and time to walk at your own pace.",
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Depart for Chilas",
+          "description": "Leave Lahore or Islamabad and drive up the Karakoram Highway. Overnight in Chilas."
+        },
+        {
+          "day": 2,
+          "title": "Arrive in Karimabad",
+          "description": "Check in to your room with a valley view. Evening walk in the bazaar."
+        },
+        {
+          "day": 3,
+          "title": "Forts and private dinner",
+          "description": "Visit Baltit and Altit forts, then a private dinner at sunset."
+        },
+        {
+          "day": 4,
+          "title": "Attabad Lake and Passu",
+          "description": "Private boat ride, then the Passu Cones and Hussaini bridge."
+        },
+        {
+          "day": 5,
+          "title": "Return journey",
+          "description": "Late breakfast and begin the drive back."
+        }
+      ],
+      "inclusions": [
+        "Private A/C transport",
+        "Double room with valley view",
+        "Daily breakfast and dinner",
+        "One private candlelight dinner",
+        "Experienced tour guide"
+      ],
+      "exclusions": [
+        "Lunches and personal expenses",
+        "Travel insurance",
+        "Tips for guide and driver",
+        "Anything not mentioned under Included"
+      ],
+      "activities": [
+        "Private dinner",
+        "Boat ride",
+        "Photography",
+        "Slow walks"
+      ],
+      "faqs": [
+        {
+          "question": "Is the dinner included?",
+          "answer": "Yes, one private dinner is included. You can add more."
+        },
+        {
+          "question": "Are the rooms private?",
+          "answer": "Yes, a double room with a valley view where available."
+        }
+      ],
+      "images": [
+        "/images/hunza-3.jpg",
+        "/images/hunza-4.jpg"
+      ],
+      "isFeatured": true,
+      "isActive": true
+    }
+  ],
+  "departures": [
+    {
+      "tripSlug": "hunza-valley-explorer",
+      "daysFromNow": 10,
+      "totalSeats": 16,
+      "seatsLeft": 6
+    },
+    {
+      "tripSlug": "hunza-valley-explorer",
+      "daysFromNow": 35,
+      "totalSeats": 16,
+      "seatsLeft": 0
+    },
+    {
+      "tripSlug": "hunza-valley-explorer",
+      "daysFromNow": 160,
+      "totalSeats": 16,
+      "seatsLeft": 16
+    },
+    {
+      "tripSlug": "skardu-deosai-expedition",
+      "daysFromNow": 14,
+      "totalSeats": 14,
+      "seatsLeft": 5
+    },
+    {
+      "tripSlug": "skardu-deosai-expedition",
+      "daysFromNow": 40,
+      "totalSeats": 14,
+      "seatsLeft": 12
+    },
+    {
+      "tripSlug": "skardu-deosai-expedition",
+      "daysFromNow": 170,
+      "totalSeats": 14,
+      "seatsLeft": 14
+    },
+    {
+      "tripSlug": "fairy-meadows-nanga-parbat-trek",
+      "daysFromNow": 9,
+      "totalSeats": 20,
+      "seatsLeft": 8
+    },
+    {
+      "tripSlug": "fairy-meadows-nanga-parbat-trek",
+      "daysFromNow": 30,
+      "totalSeats": 20,
+      "seatsLeft": 15
+    },
+    {
+      "tripSlug": "fairy-meadows-nanga-parbat-trek",
+      "daysFromNow": 150,
+      "totalSeats": 20,
+      "seatsLeft": 20
+    },
+    {
+      "tripSlug": "swat-kalam-escape",
+      "daysFromNow": 12,
+      "totalSeats": 18,
+      "seatsLeft": 10
+    },
+    {
+      "tripSlug": "swat-kalam-escape",
+      "daysFromNow": 33,
+      "totalSeats": 18,
+      "seatsLeft": 18
+    },
+    {
+      "tripSlug": "swat-kalam-escape",
+      "daysFromNow": 140,
+      "totalSeats": 18,
+      "seatsLeft": 18
+    },
+    {
+      "tripSlug": "neelum-valley-getaway",
+      "daysFromNow": 16,
+      "totalSeats": 15,
+      "seatsLeft": 7
+    },
+    {
+      "tripSlug": "neelum-valley-getaway",
+      "daysFromNow": 45,
+      "totalSeats": 15,
+      "seatsLeft": 15
+    },
+    {
+      "tripSlug": "neelum-valley-getaway",
+      "daysFromNow": 155,
+      "totalSeats": 15,
+      "seatsLeft": 15
+    },
+    {
+      "tripSlug": "naran-kaghan-babusar",
+      "daysFromNow": 8,
+      "totalSeats": 20,
+      "seatsLeft": 4
+    },
+    {
+      "tripSlug": "naran-kaghan-babusar",
+      "daysFromNow": 28,
+      "totalSeats": 20,
+      "seatsLeft": 20
+    },
+    {
+      "tripSlug": "naran-kaghan-babusar",
+      "daysFromNow": 130,
+      "totalSeats": 20,
+      "seatsLeft": 20
+    },
+    {
+      "tripSlug": "phander-ghizer-weekend",
+      "daysFromNow": 11,
+      "totalSeats": 12,
+      "seatsLeft": 9
+    },
+    {
+      "tripSlug": "phander-ghizer-weekend",
+      "daysFromNow": 38,
+      "totalSeats": 12,
+      "seatsLeft": 12
+    },
+    {
+      "tripSlug": "phander-ghizer-weekend",
+      "daysFromNow": 165,
+      "totalSeats": 12,
+      "seatsLeft": 12
+    },
+    {
+      "tripSlug": "skardu-by-air-premium",
+      "daysFromNow": 21,
+      "totalSeats": 10,
+      "seatsLeft": 3
+    },
+    {
+      "tripSlug": "skardu-by-air-premium",
+      "daysFromNow": 50,
+      "totalSeats": 10,
+      "seatsLeft": 10
+    },
+    {
+      "tripSlug": "skardu-by-air-premium",
+      "daysFromNow": 175,
+      "totalSeats": 10,
+      "seatsLeft": 10
+    },
+    {
+      "tripSlug": "hunza-honeymoon-retreat",
+      "daysFromNow": 18,
+      "totalSeats": 8,
+      "seatsLeft": 4
+    },
+    {
+      "tripSlug": "hunza-honeymoon-retreat",
+      "daysFromNow": 48,
+      "totalSeats": 8,
+      "seatsLeft": 8
+    },
+    {
+      "tripSlug": "hunza-honeymoon-retreat",
+      "daysFromNow": 180,
+      "totalSeats": 8,
+      "seatsLeft": 8
+    }
+  ],
+  "reviews": [
+    {
+      "authorName": "Areeba Khan",
+      "authorRole": "Family trip, Lahore",
+      "rating": 5,
+      "comment": "Easy to book and the guide looked after the kids so well. The itinerary was exactly as promised.",
+      "tripSlug": "hunza-valley-explorer",
+      "isApproved": true
+    },
+    {
+      "authorName": "Usman Tariq",
+      "authorRole": "Friends group, Lahore",
+      "rating": 5,
+      "comment": "The Deosai day was the best day of our year. Clear prices and no surprises.",
+      "tripSlug": "skardu-deosai-expedition",
+      "isApproved": true
+    },
+    {
+      "authorName": "Mehwish Rauf",
+      "authorRole": "University society",
+      "rating": 4,
+      "comment": "Perfect for students. Fairy Meadows was tough but worth every step.",
+      "tripSlug": "fairy-meadows-nanga-parbat-trek",
+      "isApproved": true
+    },
+    {
+      "authorName": "Daniyal Ahmed",
+      "authorRole": "Family trip, Islamabad",
+      "rating": 5,
+      "comment": "Swat was green and calm. Hotel and food were good for the price.",
+      "tripSlug": "swat-kalam-escape",
+      "isApproved": true
+    },
+    {
+      "authorName": "Hira Siddiqui",
+      "authorRole": "Friends group",
+      "rating": 4,
+      "comment": "Neelum was beautiful. Some bumpy road, but the driver was careful.",
+      "tripSlug": "neelum-valley-getaway",
+      "isApproved": true
+    },
+    {
+      "authorName": "Bilal Hussain",
+      "authorRole": "Office team outing",
+      "rating": 5,
+      "comment": "Booked for 12 colleagues. They arranged the invoice and everything ran on time.",
+      "tripSlug": "naran-kaghan-babusar",
+      "isApproved": true
+    },
+    {
+      "authorName": "Zainab Malik",
+      "authorRole": "Friends group",
+      "rating": 4,
+      "comment": "A good short escape. Phander at sunrise was worth the early start.",
+      "tripSlug": "phander-ghizer-weekend",
+      "isApproved": true
+    },
+    {
+      "authorName": "Farhan Iqbal",
+      "authorRole": "Family trip",
+      "rating": 5,
+      "comment": "The flight saved us two days on the road. Hotel and guide were excellent.",
+      "tripSlug": "skardu-by-air-premium",
+      "isApproved": true
+    },
+    {
+      "authorName": "Maham and Ali",
+      "authorRole": "Honeymoon couple",
+      "rating": 5,
+      "comment": "The private dinner was a lovely touch. Quiet, comfortable and well planned.",
+      "tripSlug": "hunza-honeymoon-retreat",
+      "isApproved": true
+    },
+    {
+      "authorName": "Saad Qureshi",
+      "authorRole": "Solo traveller",
+      "rating": 5,
+      "comment": "Replies on WhatsApp were fast and I always knew how many seats were left.",
+      "tripSlug": null,
+      "isApproved": true
+    },
+    {
+      "authorName": "Nimra Aslam",
+      "authorRole": "Family trip, Lahore",
+      "rating": 4,
+      "comment": "Clear pricing by group size. We booked for six and the price matched the calculator.",
+      "tripSlug": null,
+      "isApproved": true
+    },
+    {
+      "authorName": "Hassan Raza",
+      "authorRole": "University trip organiser",
+      "rating": 5,
+      "comment": "Our whole batch travelled with them and nobody had a complaint.",
+      "tripSlug": null,
+      "isApproved": true
+    },
+    {
+      "authorName": "Test Visitor",
+      "authorRole": "Pending sample",
+      "rating": 5,
+      "comment": "This sample review is waiting for owner approval.",
+      "tripSlug": "hunza-valley-explorer",
+      "isApproved": false
+    },
+    {
+      "authorName": "Another Visitor",
+      "authorRole": "Pending sample",
+      "rating": 3,
+      "comment": "Another sample review in the approval queue.",
+      "tripSlug": null,
+      "isApproved": false
+    }
+  ],
+  "knowledge": [
+    {
+      "question": "What is the best time to visit northern Pakistan?",
+      "answer": "June to September is best for most trips. Some high routes like Deosai only open in summer.",
+      "category": "planning",
+      "isActive": true
+    },
+    {
+      "question": "How do I book a trip?",
+      "answer": "Send a booking request on the trip page or WhatsApp us. We confirm availability and the final price by phone.",
+      "category": "booking",
+      "isActive": true
+    },
+    {
+      "question": "What is included in the price?",
+      "answer": "Transport, hotel stay, breakfast and dinner, a guide and listed entry tickets. Each trip page has the exact list.",
+      "category": "booking",
+      "isActive": true
+    },
+    {
+      "question": "Can you customize a trip for my group?",
+      "answer": "Yes. Tell us the dates, group size and budget and we will send a custom plan.",
+      "category": "booking",
+      "isActive": true
+    },
+    {
+      "question": "How does group size change the price?",
+      "answer": "Shared costs like the vehicle are split across the group, so a bigger group pays less per person.",
+      "category": "pricing",
+      "isActive": true
+    },
+    {
+      "question": "Do I pay in advance?",
+      "answer": "We take a small advance to hold your seats. The rest is paid before departure. Payment options are JazzCash, EasyPaisa or bank transfer.",
+      "category": "pricing",
+      "isActive": true
+    },
+    {
+      "question": "What if the weather or road is closed?",
+      "answer": "We tell you before departure and change the plan or the date. Road and weather notices appear at the top of the site.",
+      "category": "safety",
+      "isActive": true
+    },
+    {
+      "question": "What should I pack?",
+      "answer": "Warm layers, comfortable shoes, sunscreen and a power bank. We send a packing list after you book.",
+      "category": "planning",
+      "isActive": true
+    }
+  ],
+  "gallery": [
+    {
+      "url": "/images/hunza-1.jpg",
+      "caption": "Hunza Valley at sunrise",
+      "region": "hunza",
+      "isActive": true
+    },
+    {
+      "url": "/images/skardu-1.jpg",
+      "caption": "Upper Kachura Lake",
+      "region": "skardu",
+      "isActive": true
+    },
+    {
+      "url": "/images/swat-1.jpg",
+      "caption": "Green fields near Kalam",
+      "region": "swat",
+      "isActive": true
+    },
+    {
+      "url": "/images/neelum-1.jpg",
+      "caption": "Neelum River",
+      "region": "neelum",
+      "isActive": true
+    },
+    {
+      "url": "/images/naran-1.jpg",
+      "caption": "Saif-ul-Malook Lake",
+      "region": "naran",
+      "isActive": true
+    }
+  ],
+  "team": [
+    {
+      "name": "Hamza Raza",
+      "role": "Founder and Lead Planner",
+      "bio": "Plans every route personally and answers most WhatsApp messages himself.",
+      "photo": "/images/team-1.jpg"
+    },
+    {
+      "name": "Sana Fatima",
+      "role": "Trip Coordinator",
+      "bio": "Looks after bookings, seats and hotel confirmations.",
+      "photo": "/images/team-2.jpg"
+    },
+    {
+      "name": "Karim Baig",
+      "role": "Senior Mountain Guide",
+      "bio": "Has led northern trips for eight years and knows every road and viewpoint.",
+      "photo": "/images/team-3.jpg"
+    }
+  ],
+  "notice": {
+    "message": "Road update: Babusar Top is open for light vehicles. Check with us before you travel.",
+    "isActive": true
+  },
+  "users": [
+    {
+      "name": "Admin",
+      "email": "admin@northerntrails.pk",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "name": "Owner",
+      "email": "owner@northerntrails.pk",
+      "password": "owner123",
+      "role": "owner"
+    }
+  ],
+  "requests": [
+    {
+      "tripSlug": "hunza-valley-explorer",
+      "customerName": "Ayesha Noor",
+      "phone": "0300 1111111",
+      "email": "ayesha@example.com",
+      "groupSize": 4,
+      "budgetPerPerson": 50000,
+      "notes": "We would like the first departure.",
+      "status": "pending"
+    },
+    {
+      "tripSlug": "skardu-deosai-expedition",
+      "customerName": "Rizwan Shah",
+      "phone": "0300 2222222",
+      "groupSize": 6,
+      "budgetPerPerson": 45000,
+      "notes": "Group of university friends.",
+      "status": "pending"
+    },
+    {
+      "tripSlug": "naran-kaghan-babusar",
+      "customerName": "Kiran Javed",
+      "phone": "0300 3333333",
+      "email": "kiran@example.com",
+      "groupSize": 10,
+      "notes": "Office outing, we need an invoice.",
+      "status": "contacted"
+    },
+    {
+      "tripSlug": "swat-kalam-escape",
+      "customerName": "Tahir Mehmood",
+      "phone": "0300 4444444",
+      "groupSize": 3,
+      "status": "declined"
+    }
+  ]
+}
