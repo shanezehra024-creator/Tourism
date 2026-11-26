@@ -1,0 +1,174 @@
+/* =====================================================================
+   tokens.css  —  OWNER: Developer A. Nobody else edits this file.
+   Need a new colour/size? Ask A. Never type a raw value (#hex, 16px,
+   0.3s) inside a component. Use var(--token-name) instead.
+   Import order in main.jsx:  bootstrap.css -> tokens.css -> animations.css
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap");
+
+:root {
+  /* ---------- Colour (palette: glacier teal, night slate, apricot gold) ---------- */
+  --color-primary: #0b5d5b;          /* glacier-lake teal: buttons, links, key UI */
+  --color-primary-hover: #084644;
+  --color-primary-soft: #dcefee;     /* tinted backgrounds, chips */
+  --color-secondary: #1c2a3f;        /* night slate: footer, dark sections */
+  --color-accent: #f0a431;           /* Hunza apricot gold: highlights, badges */
+  --color-accent-hover: #d98f1f;
+  --color-bg: #f6f9f9;               /* page background (cool snow) */
+  --color-bg-muted: #e8f0f0;         /* alternate sections */
+  --color-surface: #ffffff;          /* cards, forms, modals */
+  --color-text: #15202b;
+  --color-text-muted: #55636f;
+  --color-text-on-dark: #f3f7f7;     /* text on primary/secondary/hero */
+  --color-border: #d6e0e0;
+  --color-success: #2e7d4f;
+  --color-warning: #c98a1b;
+  --color-danger: #b3382c;
+  --color-overlay: rgba(10, 22, 34, 0.55);  /* dark scrim on top of photos */
+
+  /* ---------- Gradients ---------- */
+  --gradient-primary: linear-gradient(135deg, var(--color-primary), #0e7a73);
+  --gradient-hero: linear-gradient(180deg, rgba(10,22,34,0.35) 0%, rgba(10,22,34,0.65) 100%);
+  --gradient-card-scrim: linear-gradient(180deg, transparent 40%, rgba(10,22,34,0.8) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--color-accent), #f7c35f);
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 1px 3px rgba(21, 32, 43, 0.10);
+  --shadow-md: 0 8px 24px rgba(21, 32, 43, 0.12);
+  --shadow-lg: 0 20px 48px rgba(21, 32, 43, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(11, 93, 91, 0.35);
+
+  /* ---------- Typography ---------- */
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-hero: clamp(2.5rem, 6vw, 4.75rem);   /* shrinks on phones automatically */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --line-height-body: 1.65;
+  --line-height-heading: 1.15;
+  --blur-glass: 12px;                          /* frosted navbar / search bar */
+
+  /* ---------- Spacing (use these for padding, margin and gaps) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --section-gap: clamp(3rem, 8vw, 6rem);       /* vertical space between page sections */
+  --container-max: 1200px;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- Layers ---------- */
+  --z-navbar: 1000;
+  --z-float: 1040;     /* WhatsApp + chat buttons */
+  --z-modal: 1060;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+  --duration-hero: 18s;                         /* slow background zoom on hero */
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --hover-lift: translateY(-6px);               /* name for the card hover effect */
+  --hover-zoom: scale(1.06);                    /* name for the image hover effect */
+}
+
+/* ---------- Dark mode: same names, new values. Toggle with data-theme="dark" on <html> ---------- */
+[data-theme="dark"] {
+  --color-primary: #3fb8b1;
+  --color-primary-hover: #66cdc7;
+  --color-primary-soft: #153a39;
+  --color-bg: #0e161f;
+  --color-bg-muted: #14202b;
+  --color-surface: #1a2733;
+  --color-text: #eaf1f1;
+  --color-text-muted: #9fb0bb;
+  --color-border: #2a3a48;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Make Bootstrap use our tokens (so Bootstrap buttons match our brand) ---------- */
+:root {
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 11, 93, 91;
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: var(--font-body);
+  --bs-border-color: var(--color-border);
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-primary-hover);
+  --bs-border-radius: var(--radius-md);
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: var(--line-height-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: var(--line-height-heading);
+  font-weight: var(--weight-bold);
+}
+
+/* Urdu text: add lang="ur" dir="rtl" on the element and this applies */
+[lang="ur"] { font-family: var(--font-urdu); line-height: 2; }
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-border-radius: var(--radius-pill);
+  --bs-btn-padding-x: var(--space-5);
+  transition: transform var(--duration-fast) var(--ease-standard),
+              background var(--duration-base) var(--ease-standard);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-accent {
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: var(--color-secondary);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-5);
+  font-weight: var(--weight-bold);
+  transition: transform var(--duration-fast) var(--ease-standard),
+              background var(--duration-base) var(--ease-standard);
+}
+.btn-accent:hover { background: var(--color-accent-hover); transform: translateY(-2px); }
+
+:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+/* ---------- Day 1 additions (Developer A) ---------- */
+:root {
+  --touch-target: 2.75rem;            /* 44px minimum tap size */
+  --navbar-height: 4.5rem;
+  --hero-min-height: 100vh;
+  --hero-min-height-compact: 60vh;
+  --measure: 38rem;                   /* comfortable paragraph width */
+}

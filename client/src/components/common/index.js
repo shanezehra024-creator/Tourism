@@ -1,0 +1,13 @@
+// Barrel file: import { Navbar, SectionHeading } from "../../components/common";
+export { default as Navbar } from "./Navbar";
+export { default as Footer } from "./Footer";
+export { default as PageHeader } from "./PageHeader";
+export { default as SectionHeading } from "./SectionHeading";
+export { default as HeroSection } from "./HeroSection";
+export { default as LoadingState } from "./LoadingState";
+export { default as EmptyState } from "./EmptyState";
+export { default as ErrorState } from "./ErrorState";
+export { default as ThemeToggle } from "./ThemeToggle";
+export { default as LanguageToggle } from "./LanguageToggle";
+export { default as ActivityCard } from "./ActivityCard";
+export { default as StatCounter } from "./StatCounter";
