@@ -4,9 +4,10 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./styles/common.css";
 import { LangProvider } from "./i18n/LangContext";
 import { Footer, Navbar } from "./components/common";
-import StyleGuidePage from "./features/trips/pages/StyleGuidePage";
 import HomePage from "./features/trips/pages/HomePage";
+import StyleGuidePage from "./features/trips/pages/StyleGuidePage";
 import NotFoundPage from "./features/trips/pages/NotFoundPage";
+import AdminRoutes from "./admin/AdminRoutes.jsx";
 
 // Scroll to the top on every page change, or to the #section when the link has one.
 function ScrollManager() {
@@ -33,7 +34,8 @@ function Layout() {
           <Route path="/style-guide" element={<StyleGuidePage />} />
 
           {/* Day 2+ (P1): /trips, /trips/:slug, /destinations, /gallery, /about */}
-          {/* P2 adds: /contact, /faq and <Route path="/admin/*" element={<AdminRoutes />} /> */}
+          {/* P2 adds: /contact, /faq */}
+          <Route path="/admin/*" element={<AdminRoutes />} />
 
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

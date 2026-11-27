@@ -1,9 +1,16 @@
+import authRoutes from "./features/auth/routes.js";
+import contentRoutes from "./features/content/routes.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
+import dns from "node:dns";
 import { ok } from "./utils/respond.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
+
+// Some home networks block the DNS lookup Atlas needs (querySrv ECONNREFUSED).
+// Using Google/Cloudflare DNS for the lookup fixes it.
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 
@@ -20,9 +27,11 @@ app.get("/api/health", (req, res) => ok(res, { status: "running" }));
 //   import tripsRoutes from "./features/trips/routes.js";
 //   app.use("/api", tripsRoutes);
 // ----------------------------------------
-
+app.use("/api", authRoutes);
+app.use("/api", contentRoutes);
 app.use("/api", notFound);
 app.use(errorHandler);
+
 
 const PORT = process.env.PORT || 5000;
 
