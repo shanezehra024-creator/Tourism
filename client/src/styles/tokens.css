@@ -8,13 +8,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap");
 
 :root {
-  /* ---------- Colour (palette: glacier teal, night slate, apricot gold) ---------- */
-  --color-primary: #0b5d5b;          /* glacier-lake teal: buttons, links, key UI */
-  --color-primary-hover: #084644;
+  /* ---------- Colour (palette: soft glacier teal, night slate, soft blush) ---------- */
+  --color-primary: #2f7a77;          /* glacier-lake teal: buttons, links, key UI */
+  --color-primary-hover: #25625f;
   --color-primary-soft: #dcefee;     /* tinted backgrounds, chips */
   --color-secondary: #1c2a3f;        /* night slate: footer, dark sections */
-  --color-accent: #f0a431;           /* Hunza apricot gold: highlights, badges */
-  --color-accent-hover: #d98f1f;
+  --color-accent: #f7d1d6;           /* soft blush: Explore button, highlights */
+  --color-accent-hover: #f0b8c0;
   --color-bg: #f6f9f9;               /* page background (cool snow) */
   --color-bg-muted: #e8f0f0;         /* alternate sections */
   --color-surface: #ffffff;          /* cards, forms, modals */
@@ -28,16 +28,16 @@
   --color-overlay: rgba(10, 22, 34, 0.55);  /* dark scrim on top of photos */
 
   /* ---------- Gradients ---------- */
-  --gradient-primary: linear-gradient(135deg, var(--color-primary), #0e7a73);
-  --gradient-hero: linear-gradient(180deg, rgba(10,22,34,0.35) 0%, rgba(10,22,34,0.65) 100%);
+  --gradient-primary: linear-gradient(135deg, var(--color-primary), #3b8e8a);
+  --gradient-hero: linear-gradient(180deg, rgba(10,22,34,0.3) 0%, rgba(10,22,34,0.6) 100%);
   --gradient-card-scrim: linear-gradient(180deg, transparent 40%, rgba(10,22,34,0.8) 100%);
-  --gradient-accent: linear-gradient(135deg, var(--color-accent), #f7c35f);
+  --gradient-accent: linear-gradient(135deg, var(--color-accent), #fbe6e9);
 
   /* ---------- Shadows ---------- */
   --shadow-sm: 0 1px 3px rgba(21, 32, 43, 0.10);
   --shadow-md: 0 8px 24px rgba(21, 32, 43, 0.12);
   --shadow-lg: 0 20px 48px rgba(21, 32, 43, 0.18);
-  --shadow-focus: 0 0 0 3px rgba(11, 93, 91, 0.35);
+  --shadow-focus: 0 0 0 3px rgba(47, 122, 119, 0.35);
 
   /* ---------- Typography ---------- */
   --font-heading: "Fraunces", Georgia, serif;
@@ -112,7 +112,7 @@
 /* ---------- Make Bootstrap use our tokens (so Bootstrap buttons match our brand) ---------- */
 :root {
   --bs-primary: var(--color-primary);
-  --bs-primary-rgb: 11, 93, 91;
+  --bs-primary-rgb: 47, 122, 119;
   --bs-body-bg: var(--color-bg);
   --bs-body-color: var(--color-text);
   --bs-body-font-family: var(--font-body);
@@ -171,4 +171,14 @@ h1, h2, h3, h4 {
   --hero-min-height: 100vh;
   --hero-min-height-compact: 60vh;
   --measure: 38rem;                   /* comfortable paragraph width */
+}
+
+/* ---------- Hero slideshow additions (Developer A) ---------- */
+:root {
+  --duration-fade: 1000ms;            /* crossfade between hero photos */
+  /* shown behind a hero photo until the real image loads (or if it is missing) */
+  --gradient-slide-1: linear-gradient(180deg, #8fb4c8 0%, #c9dde4 60%, #e9d9c6 100%);
+  --gradient-slide-2: linear-gradient(180deg, #7fa59a 0%, #b7d3c6 60%, #dfe9d6 100%);
+  --gradient-slide-3: linear-gradient(180deg, #8aa6c9 0%, #b9cbe3 60%, #e3e8f2 100%);
+  --gradient-slide-4: linear-gradient(180deg, #9bb3b8 0%, #cfdcd9 60%, #efe3cf 100%);
 }

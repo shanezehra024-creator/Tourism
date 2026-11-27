@@ -51,7 +51,7 @@ export default function StyleGuidePage() {
         <Block title="Buttons">
           <div className="d-flex flex-wrap gap-3">
             <button type="button" className="btn btn-primary">Primary</button>
-            <button type="button" className="btn-accent">Accent</button>
+            <button type="button" className="btn-accent">Accent (blush)</button>
             <button type="button" className="btn btn-outline-primary">Outline</button>
             <button type="button" className="btn btn-primary" disabled>Disabled</button>
           </div>

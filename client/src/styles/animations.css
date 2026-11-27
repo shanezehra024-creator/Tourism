@@ -81,20 +81,24 @@
   border-radius: var(--radius-md);
 }
 
-/* 9. NAVBAR: transparent on top of the hero, frosted once the page scrolls
-   The Navbar component adds "is-scrolled" after 40px of scrolling. */
+/* 9. NAVBAR: a floating rounded bar, frosted light at all times.
+   The Navbar adds "is-scrolled" after 40px, which only deepens the shadow. */
 .navbar-main {
   position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-navbar);
-  background: transparent; color: var(--color-text-on-dark);
-  transition: background var(--duration-base) var(--ease-standard),
-              box-shadow var(--duration-base) var(--ease-standard);
+  padding: var(--space-4) var(--space-4) 0;
+  pointer-events: none;                       /* only the pill itself catches clicks */
 }
-.navbar-main.is-scrolled {
-  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+.navbar-pill {
+  position: relative; pointer-events: auto;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
   backdrop-filter: blur(var(--blur-glass));
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-sm);
   color: var(--color-text);
+  transition: box-shadow var(--duration-base) var(--ease-standard);
 }
+.navbar-main.is-scrolled .navbar-pill { box-shadow: var(--shadow-md); }
+@media (min-width: 992px) { .navbar-main { padding-inline: var(--space-5); } }
 
 /* Respect people who turn animations off in their device settings */
 @media (prefers-reduced-motion: reduce) {

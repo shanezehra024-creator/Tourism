@@ -11,3 +11,4 @@ export { default as ThemeToggle } from "./ThemeToggle";
 export { default as LanguageToggle } from "./LanguageToggle";
 export { default as ActivityCard } from "./ActivityCard";
 export { default as StatCounter } from "./StatCounter";
+export { default as HeroSearchBar } from "./HeroSearchBar";

@@ -5,8 +5,6 @@ import { NAV_REGIONS, TRIP_TYPES } from "../../utils/constants";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 
-const HERO_PATHS = ["/"]; // pages that start with a full-screen hero: navbar is transparent there
-
 const PACKAGE_LINKS = [
   { to: "/trips", labelKey: "nav.allTours" },
   ...TRIP_TYPES.map((type) => ({ to: `/trips?tripType=${type}`, labelKey: `type.${type}` })),
@@ -58,11 +56,10 @@ export default function Navbar({ brandName = "Northern Trails" }) {
   }, []);
   useEffect(() => setMenuOpen(false), [location.key]);
 
-  const solid = scrolled || menuOpen || !HERO_PATHS.includes(location.pathname);
-
   return (
-    <header className={`navbar-main ${solid ? "is-scrolled" : ""}`}>
-      <div className="container-site navbar-inner">
+    <header className={`navbar-main ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="navbar-pill">
+      <div className="navbar-inner">
         <Link to="/" className="navbar-brand-main">{brandName}</Link>
         <button
           type="button"
@@ -87,9 +84,10 @@ export default function Navbar({ brandName = "Northern Trails" }) {
           <div className="nav-tools">
             <LanguageToggle />
             <ThemeToggle />
-            <Link className="btn-accent" to="/contact">{t("nav.bookNow")}</Link>
+            <Link className="btn btn-primary" to="/contact">{t("nav.bookNow")}</Link>
           </div>
         </nav>
+      </div>
       </div>
     </header>
   );

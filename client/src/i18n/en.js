@@ -10,4 +10,8 @@ export default {
   "footer.rights": "All rights reserved.",
   "theme.toggle": "Switch between light and dark mode", "lang.toggle": "Switch language",
   "notFound.title": "We can't find that page", "notFound.text": "The link may be old, or the page may have moved.", "notFound.home": "Go to the home page",
+  "hero.title": "Explore northern Pakistan with Northern Trails", "hero.explore": "Explore trips", "hero.quote": "Get a quote", "hero.slide": "Show slide",
+  "search.place": "Place", "search.anywhere": "Anywhere in the north", "search.season": "Season", "search.anySeason": "Any season",
+  "search.group": "Group size", "search.anySize": "How many people?", "search.people": "people", "search.button": "Search",
+  "season.spring": "Spring", "season.summer": "Summer", "season.autumn": "Autumn", "season.winter": "Winter",
 };
