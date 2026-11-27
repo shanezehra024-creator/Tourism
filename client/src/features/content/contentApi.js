@@ -1,0 +1,25 @@
+// Public content: FAQs, notice banner, business settings, team, chat (owner: Person 2).
+// Names fixed by SHARED.md section 7. The admin editors (saveNotice etc.) are added with the admin screens.
+import { http, unwrap, toError } from "../../services/apiUtils.js";
+
+async function get(path) {
+  try {
+    return unwrap(await http.get(path));
+  } catch (err) {
+    throw toError(err);
+  }
+}
+
+export const getFaqs = () => get("/faqs");         // -> [{ _id, question, answer, category }]
+export const getNotice = () => get("/notice");     // -> { message, isActive }  (show the banner only if isActive)
+export const getSettings = () => get("/settings"); // -> { businessName, tagline, phone, whatsapp, email, address, socials, stats }
+export const getTeam = () => get("/team");         // -> [{ _id, name, role, bio, photo }]
+
+// sendChatMessage(message) -> { reply }
+export async function sendChatMessage(message) {
+  try {
+    return unwrap(await http.post("/chat", { message }));
+  } catch (err) {
+    throw toError(err);
+  }
+}

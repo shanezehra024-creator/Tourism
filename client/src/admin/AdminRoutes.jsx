@@ -4,6 +4,8 @@ import RequireAuth from "./RequireAuth.jsx";
 import AdminLayout from "./AdminLayout.jsx";
 import LoginPage from "./LoginPage.jsx";
 import ComingSoonPage from "./pages/ComingSoonPage.jsx";
+import OverviewPage from "../features/bookings/admin/OverviewPage.jsx";
+import RequestsManagerPage from "../features/bookings/admin/RequestsManagerPage.jsx";
 
 // Mounted in App.jsx with ONE line:   <Route path="/admin/*" element={<AdminRoutes />} />
 //
@@ -18,8 +20,8 @@ export default function AdminRoutes() {
         <Route path="login" element={<LoginPage />} />
 
         <Route element={<RequireAuth><AdminLayout /></RequireAuth>}>
-          <Route index element={<ComingSoonPage title="Overview" owner="Person 2" />} />
-          <Route path="requests" element={<ComingSoonPage title="Booking requests" owner="Person 2" />} />
+          <Route index element={<OverviewPage />} />
+          <Route path="requests" element={<RequestsManagerPage />} />
           <Route path="trips" element={<ComingSoonPage title="Trips" owner="Person 1" />} />
           <Route path="departures" element={<ComingSoonPage title="Departures" owner="Person 1" />} />
           <Route path="reviews" element={<ComingSoonPage title="Reviews" owner="Person 1" />} />

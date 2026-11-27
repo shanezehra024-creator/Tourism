@@ -1,3 +1,4 @@
+import ContactPage from "./features/bookings/pages/ContactPage.jsx";
 import AdminRoutes from "./admin/AdminRoutes.jsx";
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
@@ -37,6 +38,7 @@ function Layout() {
           <Route path="/" element={<Navigate to="/style-guide" replace />} />
           <Route path="/style-guide" element={<StyleGuidePage />} />
                   <Route path="*" element={<NotFoundPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
                   <Route path="/admin/*" element={<AdminRoutes />} />
         </Routes>
       </main>

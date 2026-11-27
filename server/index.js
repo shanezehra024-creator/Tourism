@@ -1,3 +1,4 @@
+import bookingsRoutes from "./features/bookings/routes.js";
 import authRoutes from "./features/auth/routes.js";
 import contentRoutes from "./features/content/routes.js";
 import "dotenv/config";
@@ -29,6 +30,7 @@ app.get("/api/health", (req, res) => ok(res, { status: "running" }));
 // ----------------------------------------
 app.use("/api", authRoutes);
 app.use("/api", contentRoutes);
+app.use("/api", bookingsRoutes);
 app.use("/api", notFound);
 app.use(errorHandler);
 
