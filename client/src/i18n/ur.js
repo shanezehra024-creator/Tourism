@@ -10,4 +10,8 @@ export default {
   "footer.rights": "جملہ حقوق محفوظ ہیں۔",
   "theme.toggle": "روشن یا تاریک موڈ تبدیل کریں", "lang.toggle": "زبان تبدیل کریں",
   "notFound.title": "یہ صفحہ نہیں مل سکا", "notFound.text": "ہو سکتا ہے لنک پرانا ہو یا صفحہ منتقل ہو گیا ہو۔", "notFound.home": "ہوم پیج پر جائیں",
+  "hero.title": "شمالی پاکستان کی سیر، ناردرن ٹریلز کے ساتھ", "hero.explore": "ٹورز دیکھیں", "hero.quote": "قیمت معلوم کریں", "hero.slide": "سلائیڈ دکھائیں",
+  "search.place": "جگہ", "search.anywhere": "شمال میں کہیں بھی", "search.season": "موسم", "search.anySeason": "کوئی بھی موسم",
+  "search.group": "گروپ کا حجم", "search.anySize": "کتنے لوگ؟", "search.people": "افراد", "search.button": "تلاش کریں",
+  "season.spring": "بہار", "season.summer": "گرمی", "season.autumn": "خزاں", "season.winter": "سردی",
 };
