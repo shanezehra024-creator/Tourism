@@ -1,3 +1,5 @@
+import authRoutes from "./features/auth/routes.js";
+import contentRoutes from "./features/content/routes.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -25,9 +27,11 @@ app.get("/api/health", (req, res) => ok(res, { status: "running" }));
 //   import tripsRoutes from "./features/trips/routes.js";
 //   app.use("/api", tripsRoutes);
 // ----------------------------------------
-
+app.use("/api", authRoutes);
+app.use("/api", contentRoutes);
 app.use("/api", notFound);
 app.use(errorHandler);
+
 
 const PORT = process.env.PORT || 5000;
 
