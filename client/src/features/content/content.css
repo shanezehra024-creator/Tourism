@@ -88,3 +88,5 @@ html .navbar-main { top: var(--notice-offset, 0px); transition: top var(--durati
 .faq-question-cell { max-width: 420px; }
 
 .faq-page { max-width: calc(var(--container-max) * 2 / 3); }
+/* Keep the page itself clear of the fixed notice banner. */
+body { padding-top: var(--notice-offset, 0px); transition: padding-top var(--duration-base) var(--ease-standard); }
