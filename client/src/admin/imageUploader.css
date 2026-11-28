@@ -1,0 +1,11 @@
+/* imageUploader.css — OWNER: Person 2. Tokens only. */
+.image-uploader-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3); }
+.image-uploader-tile { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-muted); }
+.image-uploader-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.image-uploader-remove {
+  position: absolute; top: var(--space-1); right: var(--space-1);
+  width: var(--space-6); height: var(--space-6); border: 0; border-radius: var(--radius-pill);
+  background: var(--color-overlay); color: var(--color-text-on-dark); line-height: 1; cursor: pointer;
+}
+.image-uploader-remove:hover { background: var(--color-danger); }
+.image-uploader-hint { font-size: var(--text-xs); color: var(--color-text-muted); }
