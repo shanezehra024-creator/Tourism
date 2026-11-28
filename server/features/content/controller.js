@@ -39,3 +39,19 @@ export const chat = asyncHandler(async (req, res) => {
   if (message.length > 500) return fail(res, "Message is too long (max 500 characters)", 400);
   return ok(res, await answer(message));
 });
+
+// PUT /api/admin/notice   body: { message, isActive }   (login required)
+export const saveNotice = asyncHandler(async (req, res) => {
+  const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
+  const isActive = req.body?.isActive === true;
+  if (message.length > 300) return fail(res, "The notice must be 300 characters or fewer.", 400);
+  if (isActive && !message) return fail(res, "Write a message before turning the notice on.", 400);
+
+  // One notice per business: update it, or create it the first time
+  const notice = await Notice.findOneAndUpdate(
+    { businessId: businessIdFor(req) },
+    { $set: { message, isActive } },
+    { new: true, upsert: true, setDefaultsOnInsert: true }
+  ).lean();
+  return ok(res, { message: notice.message, isActive: notice.isActive });
+});

@@ -23,3 +23,12 @@ export async function sendChatMessage(message) {
     throw toError(err);
   }
 }
+
+// saveNotice(message, isActive) -> { message, isActive }   (admin: needs login)
+export async function saveNotice(message, isActive) {
+  try {
+    return unwrap(await http.put("/admin/notice", { message, isActive }));
+  } catch (err) {
+    throw toError(err);
+  }
+}

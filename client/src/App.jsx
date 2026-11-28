@@ -1,4 +1,7 @@
 // OWNER: Person 1. Person 2 may add ONE line per route (admin routes, contact, faq) and must tell Person 1.
+import NoticeBanner from "./features/content/components/NoticeBanner.jsx";
+import WhatsAppFloat from "./features/content/components/WhatsAppFloat.jsx";
+import ChatWidget from "./features/content/components/ChatWidget.jsx";
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./styles/common.css";
@@ -42,7 +45,9 @@ function Layout() {
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>
-            {/* P2 adds here: <NoticeBanner />, <WhatsAppFloat />, <ChatWidget /> */}
+            <NoticeBanner />
+            <WhatsAppFloat />
+            <ChatWidget />
             {!isAdmin && <Footer />}
         </>
     );
