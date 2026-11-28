@@ -1,4 +1,5 @@
 // OWNER: Person 1. Person 2 may add ONE line per route (admin routes, contact, faq) and must tell Person 1.
+import FaqPage from "./features/content/pages/FaqPage.jsx";
 import NoticeBanner from "./features/content/components/NoticeBanner.jsx";
 import WhatsAppFloat from "./features/content/components/WhatsAppFloat.jsx";
 import ChatWidget from "./features/content/components/ChatWidget.jsx";
@@ -40,6 +41,7 @@ function Layout() {
                     {/* Day 2+ (P1): /trips, /trips/:slug, /destinations, /gallery, /about */}
                     {/* P2 adds: /contact, /faq */}
                     <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/faq" element={<FaqPage />} />
                     <Route path="/admin/*" element={<AdminRoutes />} />
 
                     <Route path="*" element={<NotFoundPage />} />

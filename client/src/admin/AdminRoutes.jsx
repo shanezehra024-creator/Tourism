@@ -7,6 +7,7 @@ import ComingSoonPage from "./pages/ComingSoonPage.jsx";
 import OverviewPage from "../features/bookings/admin/OverviewPage.jsx";
 import RequestsManagerPage from "../features/bookings/admin/RequestsManagerPage.jsx";
 import NoticeEditorPage from "../features/content/admin/NoticeEditorPage.jsx";
+import KnowledgeEditorPage from "../features/content/admin/KnowledgeEditorPage.jsx";
 
 // Mounted in App.jsx with ONE line:   <Route path="/admin/*" element={<AdminRoutes />} />
 //
@@ -28,7 +29,7 @@ export default function AdminRoutes() {
           <Route path="reviews" element={<ComingSoonPage title="Reviews" owner="Person 1" />} />
           <Route path="content" element={<ComingSoonPage title="Destinations & gallery" owner="Person 1" />} />
           <Route path="notice" element={<NoticeEditorPage />} />
-          <Route path="knowledge" element={<ComingSoonPage title="FAQs" owner="Person 2" />} />
+          <Route path="knowledge" element={<KnowledgeEditorPage />} />
           <Route path="settings" element={<ComingSoonPage title="Settings" owner="Person 2" />} />
         </Route>
 

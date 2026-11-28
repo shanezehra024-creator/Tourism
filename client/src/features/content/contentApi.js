@@ -32,3 +32,27 @@ export async function saveNotice(message, isActive) {
     throw toError(err);
   }
 }
+
+// ---- FAQ / knowledge base editor (admin: needs login) ----
+// getKnowledge() -> every entry, including switched-off ones
+export const getKnowledge = () => get("/admin/knowledge");
+
+// saveKnowledgeEntry(entry): creates it, or updates it when entry has an _id
+// entry: { _id?, question, answer, category, isActive }
+export async function saveKnowledgeEntry(entry) {
+  const { _id, ...fields } = entry;
+  try {
+    return unwrap(_id ? await http.put(`/admin/knowledge/${_id}`, fields) : await http.post("/admin/knowledge", fields));
+  } catch (err) {
+    throw toError(err);
+  }
+}
+
+// deleteKnowledgeEntry(id) -> { deleted: true }
+export async function deleteKnowledgeEntry(id) {
+  try {
+    return unwrap(await http.delete(`/admin/knowledge/${id}`));
+  } catch (err) {
+    throw toError(err);
+  }
+}
