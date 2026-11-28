@@ -12,6 +12,7 @@ export function errorHandler(err, req, res, next) {
   }
   if (err.name === "CastError") return fail(res, "Invalid id", 400);
   if (err.code === 11000) return fail(res, "That value already exists", 409);
-  console.error(err);
-  return fail(res, err.message || "Server error", err.status || 500);
+  const status = err.status || 500;
+  if (status >= 500) console.error(err); // only real crashes get logged, not normal "400 not enough seats" replies
+  return fail(res, err.message || "Server error", status);
 }

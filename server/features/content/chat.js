@@ -1,5 +1,6 @@
 import KnowledgeEntry from "../../models/KnowledgeEntry.js";
 import Settings from "../../models/Settings.js";
+import Trip from "../../models/Trip.js";
 import { DEFAULT_BUSINESS_ID } from "../../utils/business.js";
 
 // answer(message) -> { reply }
@@ -13,6 +14,7 @@ const CATEGORY_WORDS = {
   planning: ["pack", "bring", "saman", "best", "time", "season", "when", "kab"],
 };
 
+const TRIP_WORDS = ["trip", "trips", "tour", "tours", "package", "packages", "itinerary", "destination", "destinations", "places"];
 const GREETINGS = ["hi", "hello", "hey", "salam", "assalam", "aoa"];
 
 const words = (text) => (text.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => w.length > 2);
@@ -23,6 +25,15 @@ export async function answer(message) {
 
   if (tokens.length === 0 || GREETINGS.includes(text.toLowerCase().split(/\s+/)[0])) {
     return { reply: "Hello! Ask me about our trips, prices, dates or how to book. I will do my best to help." };
+  }
+
+  // "Tour packages" / "what trips do you have": answer from the real trip list, never from guesswork
+  const otherTopic = Object.values(CATEGORY_WORDS).flat();
+  if (tokens.some((t) => TRIP_WORDS.includes(t)) && !tokens.some((t) => otherTopic.includes(t))) {
+    const trips = await Trip.find({ businessId: DEFAULT_BUSINESS_ID, isActive: true }).select("title").limit(12).lean();
+    if (trips.length) {
+      return { reply: `Our current trips: ${trips.map((t) => t.title).join(", ")}. Open the Trips page for dates and prices, or tell me your group size and I will help you pick.` };
+    }
   }
 
   const entries = await KnowledgeEntry.find({ businessId: DEFAULT_BUSINESS_ID, isActive: true }).lean();

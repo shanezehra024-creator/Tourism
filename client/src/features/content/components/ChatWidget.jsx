@@ -1,0 +1,100 @@
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { sendChatMessage } from "../contentApi.js";
+import { useSettings } from "../useSettings.js";
+import "../content.css";
+
+const WELCOME = "Hi! I can help with trips, prices and booking. What would you like to know?";
+const CHIPS = ["Tour packages", "How to book?", "Prices"];
+
+// Floating chat bubble + window. No props. Talks to POST /api/chat through sendChatMessage().
+// Today the server answers from your FAQs (rule-based); the AI swap happens on the server only.
+export default function ChatWidget() {
+  const isAdmin = useLocation().pathname.startsWith("/admin");
+  const { whatsapp } = useSettings();
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([{ id: 0, from: "bot", text: WELCOME }]);
+  const [draft, setDraft] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const listRef = useRef(null);
+  const inputRef = useRef(null);
+  const nextId = useRef(1);
+
+  useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
+  }, [messages, isSending, isOpen]);
+
+  useEffect(() => {
+    if (isOpen) inputRef.current?.focus();
+  }, [isOpen]);
+
+  if (isAdmin) return null;
+
+  const add = (from, text) => setMessages((m) => [...m, { id: nextId.current++, from, text }]);
+
+  async function send(text) {
+    const clean = text.trim();
+    if (!clean || isSending) return;
+    add("user", clean);
+    setDraft("");
+    setIsSending(true);
+    try {
+      const { reply } = await sendChatMessage(clean);
+      add("bot", reply);
+    } catch (err) {
+      add("bot", "Sorry, I could not reach the team just now. Please try again, or message us on WhatsApp.");
+    } finally {
+      setIsSending(false);
+    }
+  }
+
+  if (!isOpen) {
+    return (
+      <button type="button" className="chat-fab" onClick={() => setIsOpen(true)} aria-label="Open chat">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+        </svg>
+      </button>
+    );
+  }
+
+  return (
+    <div className="chat-window anim-pop-in" role="dialog" aria-label="Chat with us"
+      onKeyDown={(e) => e.key === "Escape" && setIsOpen(false)}>
+      <div className="chat-header">
+        <span className="chat-header-title">Ask us anything</span>
+        <button type="button" className="chat-close" onClick={() => setIsOpen(false)} aria-label="Close chat">×</button>
+      </div>
+
+      <div className="chat-messages" ref={listRef} role="log" aria-live="polite">
+        {messages.map((m) => (
+          <div key={m.id} className={`chat-bubble chat-bubble-${m.from}`}>{m.text}</div>
+        ))}
+        {messages.length === 1 && (
+          <div className="chat-chips">
+            {CHIPS.map((c) => (
+              <button key={c} type="button" className="chat-chip" onClick={() => send(c)}>{c}</button>
+            ))}
+          </div>
+        )}
+        {isSending && (
+          <div className="chat-bubble chat-bubble-bot" aria-label="Typing">
+            <span className="typing-dot" /><span className="typing-dot" /><span className="typing-dot" />
+          </div>
+        )}
+      </div>
+
+      <form className="chat-input-row" onSubmit={(e) => { e.preventDefault(); send(draft); }}>
+        <input ref={inputRef} className="form-control" value={draft} maxLength={500}
+          onChange={(e) => setDraft(e.target.value)} placeholder="Type your question..." aria-label="Your message" />
+        <button type="submit" className="btn btn-primary" disabled={isSending || !draft.trim()}>Send</button>
+      </form>
+
+      {whatsapp && (
+        <div className="chat-footer-link">
+          Prefer WhatsApp? <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">Chat with the team</a>
+        </div>
+      )}
+    </div>
+  );
+}

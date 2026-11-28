@@ -1,4 +1,8 @@
 // OWNER: Person 1. Person 2 may add ONE line per route (admin routes, contact, faq) and must tell Person 1.
+import FaqPage from "./features/content/pages/FaqPage.jsx";
+import NoticeBanner from "./features/content/components/NoticeBanner.jsx";
+import WhatsAppFloat from "./features/content/components/WhatsAppFloat.jsx";
+import ChatWidget from "./features/content/components/ChatWidget.jsx";
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./styles/common.css";
@@ -8,50 +12,55 @@ import HomePage from "./features/trips/pages/HomePage";
 import StyleGuidePage from "./features/trips/pages/StyleGuidePage";
 import NotFoundPage from "./features/trips/pages/NotFoundPage";
 import AdminRoutes from "./admin/AdminRoutes.jsx";
+import ContactPage from "./features/bookings/pages/ContactPage.jsx";
 
 // Scroll to the top on every page change, or to the #section when the link has one.
 function ScrollManager() {
-  const { pathname, hash, key } = useLocation();
-  useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1));
-      if (el) { el.scrollIntoView(); return; }
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash, key]);
-  return null;
+    const { pathname, hash, key } = useLocation();
+    useEffect(() => {
+        if (hash) {
+            const el = document.getElementById(hash.slice(1));
+            if (el) { el.scrollIntoView(); return; }
+        }
+        window.scrollTo(0, 0);
+    }, [pathname, hash, key]);
+    return null;
 }
 
 function Layout() {
-  const isAdmin = useLocation().pathname.startsWith("/admin"); // admin pages use P2's AdminLayout instead
-  return (
-    <>
-      <ScrollManager />
-      {!isAdmin && <Navbar />}
-      <main>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/style-guide" element={<StyleGuidePage />} />
+    const isAdmin = useLocation().pathname.startsWith("/admin"); // admin pages use P2's AdminLayout instead
+    return (
+        <>
+            <ScrollManager />
+            {!isAdmin && <Navbar />}
+            <main>
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/style-guide" element={<StyleGuidePage />} />
 
-          {/* Day 2+ (P1): /trips, /trips/:slug, /destinations, /gallery, /about */}
-          {/* P2 adds: /contact, /faq */}
-          <Route path="/admin/*" element={<AdminRoutes />} />
+                    {/* Day 2+ (P1): /trips, /trips/:slug, /destinations, /gallery, /about */}
+                    {/* P2 adds: /contact, /faq */}
+                    <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/faq" element={<FaqPage />} />
+                    <Route path="/admin/*" element={<AdminRoutes />} />
 
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-      {/* P2 adds here: <NoticeBanner />, <WhatsAppFloat />, <ChatWidget /> */}
-      {!isAdmin && <Footer />}
-    </>
-  );
+                    <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+            </main>
+            <NoticeBanner />
+            <WhatsAppFloat />
+            <ChatWidget />
+            {!isAdmin && <Footer />}
+        </>
+    );
 }
 
 export default function App() {
-  return (
-    <LangProvider>
-      <BrowserRouter>
-        <Layout />
-      </BrowserRouter>
-    </LangProvider>
-  );
+    return (
+        <LangProvider>
+            <BrowserRouter>
+                <Layout />
+            </BrowserRouter>
+        </LangProvider>
+    );
 }

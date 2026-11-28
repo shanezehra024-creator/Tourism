@@ -4,6 +4,10 @@ import RequireAuth from "./RequireAuth.jsx";
 import AdminLayout from "./AdminLayout.jsx";
 import LoginPage from "./LoginPage.jsx";
 import ComingSoonPage from "./pages/ComingSoonPage.jsx";
+import OverviewPage from "../features/bookings/admin/OverviewPage.jsx";
+import RequestsManagerPage from "../features/bookings/admin/RequestsManagerPage.jsx";
+import NoticeEditorPage from "../features/content/admin/NoticeEditorPage.jsx";
+import KnowledgeEditorPage from "../features/content/admin/KnowledgeEditorPage.jsx";
 
 // Mounted in App.jsx with ONE line:   <Route path="/admin/*" element={<AdminRoutes />} />
 //
@@ -18,14 +22,14 @@ export default function AdminRoutes() {
         <Route path="login" element={<LoginPage />} />
 
         <Route element={<RequireAuth><AdminLayout /></RequireAuth>}>
-          <Route index element={<ComingSoonPage title="Overview" owner="Person 2" />} />
-          <Route path="requests" element={<ComingSoonPage title="Booking requests" owner="Person 2" />} />
+          <Route index element={<OverviewPage />} />
+          <Route path="requests" element={<RequestsManagerPage />} />
           <Route path="trips" element={<ComingSoonPage title="Trips" owner="Person 1" />} />
           <Route path="departures" element={<ComingSoonPage title="Departures" owner="Person 1" />} />
           <Route path="reviews" element={<ComingSoonPage title="Reviews" owner="Person 1" />} />
           <Route path="content" element={<ComingSoonPage title="Destinations & gallery" owner="Person 1" />} />
-          <Route path="notice" element={<ComingSoonPage title="Notice banner" owner="Person 2" />} />
-          <Route path="knowledge" element={<ComingSoonPage title="FAQs" owner="Person 2" />} />
+          <Route path="notice" element={<NoticeEditorPage />} />
+          <Route path="knowledge" element={<KnowledgeEditorPage />} />
           <Route path="settings" element={<ComingSoonPage title="Settings" owner="Person 2" />} />
         </Route>
 
