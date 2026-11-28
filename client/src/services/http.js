@@ -8,10 +8,10 @@ const http = axios.create({
   timeout: 15000,
 });
 
-// Admin requests carry the login token. Person 2's login code must store it under the key "token".
+// Admin requests carry the login token. Person 2 stores it under "adminToken" (authApi.js).
 http.interceptors.request.use((config) => {
   let token = null;
-  try { token = localStorage.getItem("token"); } catch { /* storage blocked */ }
+  try { token = localStorage.getItem("adminToken"); } catch { /* storage blocked */ }
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
