@@ -14,4 +14,11 @@ export default {
   "search.place": "جگہ", "search.anywhere": "شمال میں کہیں بھی", "search.season": "موسم", "search.anySeason": "کوئی بھی موسم",
   "search.group": "گروپ کا حجم", "search.anySize": "کتنے لوگ؟", "search.people": "افراد", "search.button": "تلاش کریں",
   "season.spring": "بہار", "season.summer": "گرمی", "season.autumn": "خزاں", "season.winter": "سردی",
+  "trips.title": "ٹور پیکجز", "trips.subtitle": "ٹرپ چنیں، تاریخیں دیکھیں اور اپنے گروپ کے حساب سے قیمت جانیں۔",
+  "trips.from": "شروع", "trips.perPerson": "فی کس", "trips.days": "دن", "trips.byAir": "بذریعہ ہوائی جہاز", "trips.view": "ٹرپ دیکھیں",
+  "trips.count": "ٹرپ ملے", "trips.none": "ان فلٹرز سے کوئی ٹرپ نہیں ملا۔", "trips.reset": "فلٹرز ہٹائیں",
+  "filter.all": "سب", "filter.type": "ٹرپ کی قسم", "filter.region": "مقام", "filter.category": "سفر کا انداز", "filter.season": "موسم",
+  "filter.sort": "ترتیب", "filter.byAir": "صرف ہوائی پیکجز", "filter.anyRegion": "تمام مقامات", "filter.anyCategory": "کوئی بھی انداز", "filter.anySeason": "کوئی بھی موسم",
+  "sort.featured": "نمایاں", "sort.price_asc": "قیمت: کم سے زیادہ", "sort.price_desc": "قیمت: زیادہ سے کم", "sort.duration_asc": "مختصر پہلے", "sort.duration_desc": "طویل پہلے", "sort.newest": "نئے",
+  "cat.family": "فیملی", "cat.honeymoon": "ہنی مون", "cat.corporate": "کارپوریٹ", "cat.university": "یونیورسٹی", "cat.friends": "دوست",
 };

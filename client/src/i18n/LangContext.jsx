@@ -1,8 +1,11 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from "react";
 import en from "./en";
 import ur from "./ur";
+import tripsEn from "./trips.en";
+import tripsUr from "./trips.ur";
 
-const dictionaries = { en, ur };
+// Each feature keeps its own text file, and they are merged here.
+const dictionaries = { en: { ...en, ...tripsEn }, ur: { ...ur, ...tripsUr } };
 export const LangContext = createContext(null);
 
 export function LangProvider({ children }) {

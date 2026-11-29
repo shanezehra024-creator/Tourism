@@ -14,4 +14,11 @@ export default {
   "search.place": "Place", "search.anywhere": "Anywhere in the north", "search.season": "Season", "search.anySeason": "Any season",
   "search.group": "Group size", "search.anySize": "How many people?", "search.people": "people", "search.button": "Search",
   "season.spring": "Spring", "season.summer": "Summer", "season.autumn": "Autumn", "season.winter": "Winter",
+  "trips.title": "Tour packages", "trips.subtitle": "Pick a trip, check the dates, and see the price for your group size.",
+  "trips.from": "From", "trips.perPerson": "per person", "trips.days": "days", "trips.byAir": "By air", "trips.view": "View trip",
+  "trips.count": "trips found", "trips.none": "No trips match these filters.", "trips.reset": "Clear filters",
+  "filter.all": "All", "filter.type": "Trip type", "filter.region": "Destination", "filter.category": "Travel style", "filter.season": "Season",
+  "filter.sort": "Sort by", "filter.byAir": "By-air packages only", "filter.anyRegion": "All destinations", "filter.anyCategory": "Any style", "filter.anySeason": "Any season",
+  "sort.featured": "Featured", "sort.price_asc": "Price: low to high", "sort.price_desc": "Price: high to low", "sort.duration_asc": "Shortest first", "sort.duration_desc": "Longest first", "sort.newest": "Newest",
+  "cat.family": "Family", "cat.honeymoon": "Honeymoon", "cat.corporate": "Corporate", "cat.university": "University", "cat.friends": "Friends",
 };

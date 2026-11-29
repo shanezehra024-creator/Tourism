@@ -1,0 +1,16 @@
+export default {
+  "detail.overview": "جائزہ", "detail.itinerary": "سفری پروگرام", "detail.included": "شامل چیزیں", "detail.notIncluded": "شامل نہیں",
+  "detail.activities": "سرگرمیاں", "detail.pricing": "آپ کے گروپ کی قیمت", "detail.dates": "آنے والی تاریخیں", "detail.faq": "اس ٹرپ کے بارے میں سوالات",
+  "detail.reviews": "مسافروں کے تبصرے", "detail.request": "یہ ٹرپ بک کرنے کی درخواست", "detail.day": "دن", "detail.backToTrips": "تمام ٹرپس پر واپس",
+  "detail.duration": "دورانیہ", "detail.style": "انداز", "detail.seasons": "بہترین موسم", "detail.groupSize": "گروپ کا حجم",
+  "detail.total": "آپ کے گروپ کی کل قیمت", "detail.table": "گروپ کے حساب سے قیمت",
+  "detail.priceNote": "گاڑی اور مشترکہ اخراجات گروپ میں تقسیم ہوتے ہیں، اس لیے گروپ بڑا ہونے پر فی کس قیمت کم ہو جاتی ہے۔",
+  "detail.seatsLeft": "نشستیں باقی", "detail.full": "مکمل", "detail.noDates": "ابھی کوئی تاریخ نہیں۔ درخواست بھیجیں، ہم تاریخ طے کر دیں گے۔",
+  "detail.nextDate": "اگلی روانگی", "detail.requestCta": "ٹرپ کی درخواست دیں",
+  "detail.requestFallback": "بکنگ کی درخواستیں جلد کھل رہی ہیں۔ فی الحال ہم سے رابطہ کریں، ہم آپ کا ٹرپ پلان کرنے میں مدد کریں گے۔", "detail.contactUs": "رابطہ کریں",
+  "detail.sections": "حصے",
+  "review.none": "اس ٹرپ کا ابھی کوئی تبصرہ نہیں۔ پہلے آپ لکھیں!", "review.write": "اپنا تبصرہ لکھیں", "review.name": "آپ کا نام",
+  "review.role": "اپنے بارے میں (مثلاً مسافر، طالب علم)", "review.rating": "آپ کی ریٹنگ", "review.comment": "آپ کا تبصرہ",
+  "review.submit": "تبصرہ بھیجیں", "review.sending": "بھیجا جا رہا ہے…", "review.thanks": "شکریہ! مالک کی منظوری کے بعد آپ کا تبصرہ ظاہر ہو جائے گا۔",
+  "review.errName": "براہ کرم اپنا نام لکھیں۔", "review.errRating": "براہ کرم 1 سے 5 ستارے چنیں۔", "review.errComment": "براہ کرم مختصر تبصرہ لکھیں۔",
+};

@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLang } from "../../hooks/useLang";
-import { REGIONS } from "../../utils/constants";
+import { REGIONS, SEASONS } from "../../utils/constants";
 import { MIN_GROUP_SIZE, MAX_GROUP_SIZE } from "../../utils/pricing";
 
-const SEASONS = ["spring", "summer", "autumn", "winter"];
 const GROUP_SIZES = Array.from({ length: MAX_GROUP_SIZE - MIN_GROUP_SIZE + 1 }, (_, i) => MIN_GROUP_SIZE + i);
 
 // Place / Season / Group size -> opens /trips with the filters from SHARED.md (region, season).

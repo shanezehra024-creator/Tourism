@@ -3,6 +3,8 @@ import FaqPage from "./features/content/pages/FaqPage.jsx";
 import NoticeBanner from "./features/content/components/NoticeBanner.jsx";
 import WhatsAppFloat from "./features/content/components/WhatsAppFloat.jsx";
 import ChatWidget from "./features/content/components/ChatWidget.jsx";
+import TripsPage from "./features/trips/pages/TripsPage";
+import TripDetailPage from "./features/trips/pages/TripDetailPage";
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./styles/common.css";
@@ -36,6 +38,8 @@ function Layout() {
             <main>
                 <Routes>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/trips" element={<TripsPage />} />
+                    <Route path="/trips/:slug" element={<TripDetailPage />} />
                     <Route path="/style-guide" element={<StyleGuidePage />} />
 
                     {/* Day 2+ (P1): /trips, /trips/:slug, /destinations, /gallery, /about */}

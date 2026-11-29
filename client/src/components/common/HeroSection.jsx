@@ -25,7 +25,7 @@ export default function HeroSection({ title, subtitle, backgroundImage, tag, com
       ) : (
         <div
           className="hero-bg anim-hero-zoom"
-          style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : undefined}
+          style={{ backgroundImage: backgroundImage ? `url(${backgroundImage}), var(--gradient-slide-1)` : "var(--gradient-slide-1)" }}
           aria-hidden="true"
         />
       )}

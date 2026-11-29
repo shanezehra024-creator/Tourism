@@ -3,3 +3,4 @@ export const REGIONS = ["hunza", "skardu", "ghizer", "astore", "diamer", "swat",
 export const NAV_REGIONS = ["hunza", "skardu", "ghizer", "astore", "diamer", "swat", "neelum", "naran"];
 export const TRIP_TYPES = ["adventure", "trekking", "cultural", "wildlife"];
 export const CATEGORIES = ["family", "honeymoon", "corporate", "university", "friends"];
+export const SEASONS = ["spring", "summer", "autumn", "winter"];

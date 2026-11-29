@@ -135,3 +135,10 @@ main { min-height: 60vh; }
 .guide-block > h2 { font-size: var(--text-xl); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
 .motion-demo { padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 .pulse-dot { width: var(--space-6); height: var(--space-6); border-radius: 50%; background: var(--color-success); }
+
+/* ---------- Bootstrap form controls follow our tokens ---------- */
+.form-control, .form-select { background-color: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.form-check-input:checked { background-color: var(--color-primary); border-color: var(--color-primary); }
+.form-control:focus, .form-select:focus, .form-check-input:focus, .form-range:focus { border-color: var(--color-primary); box-shadow: var(--shadow-focus); }
+.form-range::-webkit-slider-thumb { background-color: var(--color-primary); }
+.form-range::-moz-range-thumb { background-color: var(--color-primary); }
