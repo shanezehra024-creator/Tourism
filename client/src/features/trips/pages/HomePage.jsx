@@ -6,6 +6,7 @@ import {
 import { useLang } from "../../../hooks/useLang";
 import { useAsync } from "../../../hooks/useAsync";
 import { useReveal } from "../../../hooks/useReveal";
+import { asList } from "../../../utils/format";
 import { HERO_SLIDES } from "../../../utils/heroSlides";
 import { getTrips, getDestinations, getGallery, getReviews } from "../tripsApi";
 import { loadSettings } from "../homeData";
@@ -39,10 +40,12 @@ export default function HomePage() {
   const reviews = useAsync(() => getReviews(), []);
 
   const stats = settings.data?.stats || {};
-  const allTrips = trips.data || [];
+  const allTrips = asList(trips.data);
+  const destList = asList(destinations.data);
+  const galleryList = asList(gallery.data);
   const popular = allTrips.filter((x) => !x.isByAir && (tab === "all" || x.tripType === tab)).slice(0, 6);
   const airTrips = allTrips.filter((x) => x.isByAir).slice(0, 3);
-  const reviewList = reviews.data || [];
+  const reviewList = asList(reviews.data);
 
   return (
     <>
@@ -118,10 +121,10 @@ export default function HomePage() {
           <SectionHeading align="center" eyebrow={t("home.dest.eyebrow")} title={t("home.dest.title")} subtitle={t("home.dest.subtitle")} />
           {destinations.loading && <LoadingState />}
           {destinations.error && <ErrorState message={destinations.error} onRetry={destinations.reload} />}
-          {destinations.data?.length > 0 && (
+          {destList.length > 0 && (
             <Reveal>
               <div className="row g-4">
-                {destinations.data.slice(0, 8).map((d) => <div className="col-6 col-lg-3" key={d._id}><DestinationCard destination={d} /></div>)}
+                {destList.slice(0, 8).map((d) => <div className="col-6 col-lg-3" key={d._id}><DestinationCard destination={d} /></div>)}
               </div>
             </Reveal>
           )}
@@ -138,8 +141,8 @@ export default function HomePage() {
           <SectionHeading align="center" eyebrow={t("gallery.eyebrow")} title={t("gallery.title")} subtitle={t("gallery.subtitle")} />
           {gallery.loading && <LoadingState />}
           {gallery.error && <ErrorState message={gallery.error} onRetry={gallery.reload} />}
-          {gallery.data && gallery.data.length === 0 && <EmptyState message={t("gallery.empty")} />}
-          {gallery.data?.length > 0 && <GalleryGrid images={gallery.data.slice(0, 8)} />}
+          {!gallery.loading && !gallery.error && galleryList.length === 0 && <EmptyState message={t("gallery.empty")} />}
+          {galleryList.length > 0 && <GalleryGrid images={galleryList.slice(0, 8)} />}
           <div className="section-actions"><Link className="btn btn-outline-primary" to="/gallery">{t("gallery.full")}</Link></div>
         </div>
       </section>

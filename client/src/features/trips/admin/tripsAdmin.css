@@ -1,0 +1,20 @@
+/* Owner screens for trips, dates, reviews, destinations and gallery (Person 1). Tokens + Bootstrap only. */
+.tadmin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.tadmin-head h1 { margin: 0; }
+.tadmin-section { margin-bottom: var(--space-5); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.tadmin-section > h2 { margin-bottom: var(--space-4); font-size: var(--text-lg); }
+.tadmin-hint { color: var(--color-text-muted); font-size: var(--text-sm); }
+.tadmin-price { padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-primary-soft); font-size: var(--text-sm); }
+.tadmin-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tadmin-badge { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-bg-muted); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+.tadmin-badge.is-good { background: var(--color-primary-soft); color: var(--color-primary); }
+.tadmin-badge.is-warn { background: color-mix(in srgb, var(--color-warning) 22%, transparent); }
+.tadmin-badge.is-bad { background: color-mix(in srgb, var(--color-danger) 18%, transparent); }
+.tadmin-thumb { width: var(--space-8); height: var(--space-7); object-fit: cover; border-radius: var(--radius-sm); background: var(--gradient-slide-1); }
+.tadmin-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.tadmin-stars { color: var(--color-warning); white-space: nowrap; }
+.repeater-row { display: flex; gap: var(--space-3); align-items: flex-start; margin-bottom: var(--space-3); padding: var(--space-3); background: var(--color-bg-muted); border-radius: var(--radius-md); }
+.repeater-num { flex: none; padding-top: var(--space-2); font-weight: var(--weight-bold); color: var(--color-primary); }
+.repeater-fields { flex: 1; display: grid; gap: var(--space-2); }
+.repeater-actions { flex: none; display: flex; flex-direction: column; gap: var(--space-1); }
+.tadmin-sticky-save { position: sticky; bottom: 0; z-index: 3; display: flex; gap: var(--space-3); padding: var(--space-4); margin-top: var(--space-5); background: var(--color-surface); border-top: 1px solid var(--color-border); }

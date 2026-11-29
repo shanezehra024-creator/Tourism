@@ -4,6 +4,7 @@ import { useLang } from "../../../hooks/useLang";
 import { calculatePricePerPerson } from "../../../utils/pricing";
 import { formatPKR } from "../../../utils/format";
 import "../trips.css";
+import { resolveImageUrl } from "../../../services/uploadApi";
 
 // props: trip (from GET /api/trips), groupSize (optional: shows the price for that group instead of "From")
 export default function TripCard({ trip, groupSize }) {
@@ -19,7 +20,7 @@ export default function TripCard({ trip, groupSize }) {
       <Link to={to} className="trip-card-link" aria-label={trip.title}>
         <div className="trip-card-media hover-card-media">
           {image && !imageFailed ? (
-            <img src={image} alt={trip.title} loading="lazy" onError={() => setImageFailed(true)} />
+            <img src={resolveImageUrl(image)} alt={trip.title} loading="lazy" onError={() => setImageFailed(true)} />
           ) : (
             <div className="trip-card-fallback" aria-hidden="true" />
           )}

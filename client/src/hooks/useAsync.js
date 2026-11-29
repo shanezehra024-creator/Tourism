@@ -9,7 +9,8 @@ export function useAsync(fn, deps = []) {
   useEffect(() => {
     let cancelled = false;
     setState((s) => ({ ...s, loading: true, error: null }));
-    fn()
+    Promise.resolve()
+      .then(fn)
       .then((data) => { if (!cancelled) setState({ data, loading: false, error: null }); })
       .catch((err) => { if (!cancelled) setState({ data: null, loading: false, error: err.message }); });
     return () => { cancelled = true; };

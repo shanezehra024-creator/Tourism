@@ -11,6 +11,7 @@ import DepartureList from "../components/DepartureList";
 import ReviewCard from "../components/ReviewCard";
 import ReviewForm from "../components/ReviewForm";
 import "../trips.css";
+import { resolveImageUrl } from "../../../services/uploadApi";
 
 // The booking form belongs to Person 2 (features/bookings). If their file exists we use it,
 // otherwise a plain "contact us" box shows, so this page works either way.
@@ -56,7 +57,7 @@ export default function TripDetailPage() {
         compact
         title={trip.title}
         subtitle={`${t("trips.from")} ${formatPKR(trip.fromPrice)} ${t("trips.perPerson")}`}
-        backgroundImage={trip.images?.[0]}
+        backgroundImage={resolveImageUrl(trip.images?.[0])}
         tag={`${t(`region.${trip.region}`)} · ${trip.durationDays} ${t("trips.days")}`}
       />
 

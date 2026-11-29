@@ -1,12 +1,14 @@
 import { PageHeader, LoadingState, ErrorState, EmptyState } from "../../../components/common";
 import { useLang } from "../../../hooks/useLang";
 import { useAsync } from "../../../hooks/useAsync";
+import { asList } from "../../../utils/format";
 import { getDestinations } from "../tripsApi";
 import DestinationCard from "../components/DestinationCard";
 
 export default function DestinationsPage() {
   const { t } = useLang();
-  const { data, loading, error, reload } = useAsync(getDestinations, []);
+  const { data: raw, loading, error, reload } = useAsync(getDestinations, []);
+  const data = raw ? asList(raw) : null;
   return (
     <>
       <PageHeader title={t("dest.page.title")} subtitle={t("dest.page.subtitle")} />

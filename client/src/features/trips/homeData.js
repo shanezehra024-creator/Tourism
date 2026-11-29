@@ -5,4 +5,8 @@ import http from "../../services/http";
 const contentApis = import.meta.glob("../content/contentApi.js", { eager: true });
 const contentApi = Object.values(contentApis)[0];
 
-export const loadSettings = () => (contentApi?.getSettings ? contentApi.getSettings() : http.get("/settings"));
+export const loadSettings = () =>
+  Promise.resolve()
+    .then(() => (contentApi?.getSettings ? contentApi.getSettings() : http.get("/settings")))
+    .then((s) => (s && typeof s === "object" ? s : {}))
+    .catch(() => ({})); // if settings fail, the Home page just skips the numbers

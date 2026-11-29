@@ -8,6 +8,7 @@ import TripDetailPage from "./features/trips/pages/TripDetailPage";
 import DestinationsPage from "./features/trips/pages/DestinationsPage";
 import GalleryPage from "./features/trips/pages/GalleryPage";
 import AboutPage from "./features/trips/pages/AboutPage";
+import ErrorBoundary from "./components/common/ErrorBoundary";
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./styles/common.css";
@@ -33,29 +34,31 @@ function ScrollManager() {
 }
 
 function Layout() {
-    const isAdmin = useLocation().pathname.startsWith("/admin"); // admin pages use P2's AdminLayout instead
+    const location = useLocation();
+    const isAdmin = location.pathname.startsWith("/admin"); // admin pages use P2's AdminLayout instead
     return (
         <>
             <ScrollManager />
             {!isAdmin && <Navbar />}
             <main>
-                <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/trips" element={<TripsPage />} />
-                    <Route path="/trips/:slug" element={<TripDetailPage />} />
-                    <Route path="/style-guide" element={<StyleGuidePage />} />
-                    <Route path="/destinations" element={<DestinationsPage />} />
-                    <Route path="/gallery" element={<GalleryPage />} />
-                    <Route path="/about" element={<AboutPage />} />
+                <ErrorBoundary resetKey={location.key}>
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/trips" element={<TripsPage />} />
+                        <Route path="/trips/:slug" element={<TripDetailPage />} />
+                        <Route path="/style-guide" element={<StyleGuidePage />} />
+                        <Route path="/destinations" element={<DestinationsPage />} />
+                        <Route path="/gallery" element={<GalleryPage />} />
+                        <Route path="/about" element={<AboutPage />} />
 
-                    {/* Day 2+ (P1): /trips, /trips/:slug, /destinations, /gallery, /about */}
-                    {/* P2 adds: /contact, /faq */}
-                    <Route path="/contact" element={<ContactPage />} />
-                    <Route path="/faq" element={<FaqPage />} />
-                    <Route path="/admin/*" element={<AdminRoutes />} />
+                        {/* P2 routes */}
+                        <Route path="/contact" element={<ContactPage />} />
+                        <Route path="/faq" element={<FaqPage />} />
+                        <Route path="/admin/*" element={<AdminRoutes />} />
 
-                    <Route path="*" element={<NotFoundPage />} />
-                </Routes>
+                        <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                </ErrorBoundary>
             </main>
             <NoticeBanner />
             <WhatsAppFloat />

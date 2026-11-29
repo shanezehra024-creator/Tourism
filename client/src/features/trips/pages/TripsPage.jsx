@@ -3,6 +3,7 @@ import { PageHeader, LoadingState, ErrorState, EmptyState } from "../../../compo
 import { useLang } from "../../../hooks/useLang";
 import { useAsync } from "../../../hooks/useAsync";
 import { CATEGORIES, REGIONS, SEASONS } from "../../../utils/constants";
+import { asList } from "../../../utils/format";
 import { getTrips } from "../tripsApi";
 import TripCard from "../components/TripCard";
 import TripFilterTabs from "../components/TripFilterTabs";
@@ -19,7 +20,8 @@ export default function TripsPage() {
   const filters = Object.fromEntries(FILTER_KEYS.map((k) => [k, params.get(k) || ""]));
   const groupSize = params.get("groupSize") || "";
 
-  const { data: trips, loading, error, reload } = useAsync(() => getTrips(filters), [key]);
+  const { data: rawTrips, loading, error, reload } = useAsync(() => getTrips(filters), [key]);
+  const trips = rawTrips ? asList(rawTrips) : null;
 
   const setFilter = (name, value) => {
     const next = new URLSearchParams(params);

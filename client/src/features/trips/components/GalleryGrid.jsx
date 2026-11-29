@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../../../hooks/useLang";
+import { resolveImageUrl } from "../../../services/uploadApi";
 import "../trips.css";
 
 function Thumb({ image, onOpen }) {
   const [failed, setFailed] = useState(false);
   return (
     <button type="button" className="gallery-item" onClick={onOpen} aria-label={image.caption || "Open photo"}>
-      {!failed && <img src={image.url} alt={image.caption || ""} loading="lazy" onError={() => setFailed(true)} />}
+      {!failed && <img src={resolveImageUrl(image.url)} alt={image.caption || ""} loading="lazy" onError={() => setFailed(true)} />}
     </button>
   );
 }
@@ -46,7 +47,7 @@ export default function GalleryGrid({ images }) {
           <button ref={closeRef} type="button" className="lightbox-btn lightbox-close" aria-label={t("gallery.close")} onClick={(e) => { e.stopPropagation(); setOpen(-1); }}>✕</button>
           {count > 1 && <button type="button" className="lightbox-btn lightbox-prev" aria-label={t("gallery.prev")} onClick={(e) => step(e, -1)}>‹</button>}
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={current.url} alt={current.caption || ""} />
+            <img src={resolveImageUrl(current.url)} alt={current.caption || ""} />
             {current.caption && <figcaption>{current.caption}</figcaption>}
           </figure>
           {count > 1 && <button type="button" className="lightbox-btn lightbox-next" aria-label={t("gallery.next")} onClick={(e) => step(e, 1)}>›</button>}

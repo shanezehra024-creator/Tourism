@@ -7,9 +7,8 @@ import Review from "../../models/Review.js";
 import Destination from "../../models/Destination.js";
 import GalleryImage from "../../models/GalleryImage.js";
 import { ok, fail } from "../../utils/respond.js";
-
-const BUSINESS_ID = "main"; // TODO: swap for Person 2's helper in utils/business.js once we agree on it
-const MAX_GROUP_SIZE = 12;
+import { businessIdFor } from "../../utils/business.js";
+import { calculatePricePerPerson } from "../../utils/pricing.js";
 
 // Fields the trip LIST does not need (kept for the detail page only).
 const LIST_HIDE = "-businessId -__v -overview -itinerary -faqs -inclusions -exclusions";
@@ -24,10 +23,8 @@ const num = (v) => {
 };
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-// "From Rs. X per person" = the price for the biggest group (12). Same formula as SHARED.md section 5.
-const startingPrice = (t) =>
-  Math.round((Number(t.basePricePerPerson) + (Number(t.sharedCost) || 0) / MAX_GROUP_SIZE) / 500) * 500;
-const withPrice = (t) => ({ ...t, fromPrice: startingPrice(t) });
+// "From Rs. X per person" = the price for the biggest group (12). Uses Person 2's formula (utils/pricing.js).
+const withPrice = (t) => ({ ...t, fromPrice: calculatePricePerPerson(t, 12) });
 
 const byNewest = (a, b) => new Date(b.createdAt) - new Date(a.createdAt);
 const SORTS = {
@@ -44,7 +41,7 @@ const SORTS = {
 // maxPrice compares with fromPrice. Small data set, so filtering and sorting prices in JS is fine.
 export async function listTrips(req, res) {
   const q = req.query;
-  const filter = { businessId: BUSINESS_ID, isActive: true };
+  const filter = { businessId: businessIdFor(req), isActive: true };
 
   for (const key of ["region", "tripType", "category"]) {
     const v = str(q[key]).toLowerCase();
@@ -74,7 +71,7 @@ export async function listTrips(req, res) {
 // GET /api/trips/:slug
 export async function getTrip(req, res) {
   const slug = str(req.params.slug).toLowerCase();
-  const trip = await Trip.findOne({ businessId: BUSINESS_ID, slug, isActive: true }).select(HIDE).lean();
+  const trip = await Trip.findOne({ businessId: businessIdFor(req), slug, isActive: true }).select(HIDE).lean();
   if (!trip) return fail(res, "Trip not found", 404);
   return ok(res, withPrice(trip));
 }
@@ -83,7 +80,7 @@ export async function getTrip(req, res) {
 export async function listDepartures(req, res) {
   const startOfToday = new Date();
   startOfToday.setHours(0, 0, 0, 0);
-  const filter = { businessId: BUSINESS_ID, status: { $ne: "closed" }, startDate: { $gte: startOfToday } };
+  const filter = { businessId: businessIdFor(req), status: { $ne: "closed" }, startDate: { $gte: startOfToday } };
 
   const tripId = str(req.query.tripId);
   if (tripId) {
@@ -96,13 +93,13 @@ export async function listDepartures(req, res) {
 
 // GET /api/destinations
 export async function listDestinations(req, res) {
-  const items = await Destination.find({ businessId: BUSINESS_ID }).select(HIDE).sort({ _id: 1 }).lean();
+  const items = await Destination.find({ businessId: businessIdFor(req) }).select(HIDE).sort({ _id: 1 }).lean();
   return ok(res, items);
 }
 
 // GET /api/gallery?region=
 export async function listGallery(req, res) {
-  const filter = { businessId: BUSINESS_ID, isActive: true };
+  const filter = { businessId: businessIdFor(req), isActive: true };
   const region = str(req.query.region).toLowerCase();
   if (region) filter.region = region;
   const items = await GalleryImage.find(filter).select(HIDE).sort({ createdAt: -1 }).lean();
@@ -111,7 +108,7 @@ export async function listGallery(req, res) {
 
 // GET /api/reviews?tripId=   (approved only)
 export async function listReviews(req, res) {
-  const filter = { businessId: BUSINESS_ID, isApproved: true };
+  const filter = { businessId: businessIdFor(req), isApproved: true };
   const tripId = str(req.query.tripId);
   if (tripId) {
     if (!mongoose.isValidObjectId(tripId)) return fail(res, "Invalid tripId", 400);
@@ -139,9 +136,9 @@ export async function createReview(req, res) {
   const rawTripId = str(b.tripId);
   if (rawTripId) {
     if (!mongoose.isValidObjectId(rawTripId)) return fail(res, "Invalid tripId", 400);
-    if (!(await Trip.exists({ _id: rawTripId, businessId: BUSINESS_ID }))) return fail(res, "Trip not found", 404);
+    if (!(await Trip.exists({ _id: rawTripId, businessId: businessIdFor(req) }))) return fail(res, "Trip not found", 404);
     tripId = rawTripId;
   }
-  await Review.create({ businessId: BUSINESS_ID, tripId, authorName, authorRole, rating, comment, isApproved: false });
+  await Review.create({ businessId: businessIdFor(req), tripId, authorName, authorRole, rating, comment, isApproved: false });
   return ok(res, { message: "Thank you! Your review will appear once the owner approves it." }, 201);
 }

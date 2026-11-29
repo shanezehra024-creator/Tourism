@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../../../hooks/useLang";
 import "../trips.css";
+import { resolveImageUrl } from "../../../services/uploadApi";
 
 // props: destination ({ slug, name, tagline, image, highlights, region }). Opens the trips for that region.
 export default function DestinationCard({ destination }) {
@@ -13,7 +14,7 @@ export default function DestinationCard({ destination }) {
       <Link to={`/trips?region=${d.region}`} className="dest-card-link" aria-label={`${d.name}: ${t("dest.explore")}`}>
         <div className="dest-card-media hover-card-media">
           {d.image && !failed ? (
-            <img src={d.image} alt="" loading="lazy" onError={() => setFailed(true)} />
+            <img src={resolveImageUrl(d.image)} alt="" loading="lazy" onError={() => setFailed(true)} />
           ) : (
             <div className="trip-card-fallback" aria-hidden="true" />
           )}
