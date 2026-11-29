@@ -5,6 +5,9 @@ import WhatsAppFloat from "./features/content/components/WhatsAppFloat.jsx";
 import ChatWidget from "./features/content/components/ChatWidget.jsx";
 import TripsPage from "./features/trips/pages/TripsPage";
 import TripDetailPage from "./features/trips/pages/TripDetailPage";
+import DestinationsPage from "./features/trips/pages/DestinationsPage";
+import GalleryPage from "./features/trips/pages/GalleryPage";
+import AboutPage from "./features/trips/pages/AboutPage";
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "./styles/common.css";
@@ -41,6 +44,9 @@ function Layout() {
                     <Route path="/trips" element={<TripsPage />} />
                     <Route path="/trips/:slug" element={<TripDetailPage />} />
                     <Route path="/style-guide" element={<StyleGuidePage />} />
+                    <Route path="/destinations" element={<DestinationsPage />} />
+                    <Route path="/gallery" element={<GalleryPage />} />
+                    <Route path="/about" element={<AboutPage />} />
 
                     {/* Day 2+ (P1): /trips, /trips/:slug, /destinations, /gallery, /about */}
                     {/* P2 adds: /contact, /faq */}

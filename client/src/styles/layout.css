@@ -1,0 +1,19 @@
+/* =====================================================================
+   layout.css — OWNER: Developer A (Person 1). Navbar-on-scroll behaviour and sticky offsets.
+   Imported by Navbar.jsx, so it is loaded on every public page.
+   ===================================================================== */
+
+/* The floating navbar slides away while scrolling down and returns when scrolling up (Navbar adds "is-hidden") */
+.navbar-main { transition: transform var(--duration-base) var(--ease-standard); }
+.navbar-main.is-hidden { transform: translateY(-120%); }
+
+/* Sticky bars on a page move up into the freed space when the navbar is hidden */
+:root { --sticky-top: calc(var(--navbar-height) + var(--space-1)); }
+html[data-nav-hidden="true"] { --sticky-top: 0px; }
+
+/* Links use our teal (Bootstrap needs the rgb form of the variable) */
+:root { --bs-link-color-rgb: 47, 122, 119; --bs-link-hover-color-rgb: 37, 98, 95; }
+[data-theme="dark"] { --bs-link-color-rgb: 63, 184, 177; --bs-link-hover-color-rgb: 102, 205, 199; }
+
+/* The compact hero (trip pages) keeps its label clear of the floating navbar */
+.hero.is-compact .hero-content { padding-top: calc(var(--navbar-height) + var(--space-7)); }

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../../hooks/useLang";
 import { NAV_REGIONS, TRIP_TYPES } from "../../utils/constants";
+import "../../styles/layout.css";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 
@@ -48,16 +49,34 @@ export default function Navbar({ brandName = "Northern Trails" }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const [hidden, setHidden] = useState(false);
+  const menuOpenRef = useRef(false);
+  menuOpenRef.current = menuOpen;
+
+  // The bar slides away when you scroll down and comes back when you scroll up (or are near the top).
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let lastY = window.scrollY;
+    let waiting = false;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (y < 80) setHidden(false);
+      else if (y > lastY + 4 && !menuOpenRef.current) setHidden(true);   // scrolling down
+      else if (y < lastY - 4) setHidden(false);                           // scrolling up
+      lastY = y;
+      waiting = false;
+    };
+    const onScroll = () => { if (!waiting) { waiting = true; requestAnimationFrame(update); } };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  useEffect(() => setMenuOpen(false), [location.key]);
+  useEffect(() => { setMenuOpen(false); setHidden(false); }, [location.key]);
+  // lets sticky bars on a page (like the trip section links) move up into the freed space
+  useEffect(() => { document.documentElement.dataset.navHidden = hidden ? "true" : "false"; }, [hidden]);
 
   return (
-    <header className={`navbar-main ${scrolled ? "is-scrolled" : ""}`}>
+    <header className={`navbar-main ${scrolled ? "is-scrolled" : ""} ${hidden ? "is-hidden" : ""}`} onFocusCapture={() => setHidden(false)}>
       <div className="navbar-pill">
       <div className="navbar-inner">
         <Link to="/" className="navbar-brand-main">{brandName}</Link>
