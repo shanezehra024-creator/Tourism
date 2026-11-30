@@ -110,3 +110,101 @@ export const deleteKnowledge = asyncHandler(async (req, res) => {
   if (!entry) return fail(res, "FAQ entry not found.", 404);
   return ok(res, { deleted: true });
 });
+
+// ---------------------------------------------------------------------------
+// Business settings (login required). Feeds the Contact page, WhatsApp button, footer and home stats.
+// ---------------------------------------------------------------------------
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const URL_RE = /^https?:\/\/\S+$/;
+const str = (v) => (typeof v === "string" ? v.trim() : "");
+
+function parseSettings(body = {}) {
+  const errors = [];
+  const businessName = str(body.businessName);
+  const tagline = str(body.tagline);
+  const phone = str(body.phone);
+  const whatsapp = str(body.whatsapp);
+  const email = str(body.email);
+  const address = str(body.address);
+  const socials = { instagram: str(body.socials?.instagram), facebook: str(body.socials?.facebook), tiktok: str(body.socials?.tiktok) };
+
+  if (!businessName || businessName.length > 100) errors.push("Business name is required (up to 100 characters).");
+  if (tagline.length > 200) errors.push("The tagline must be 200 characters or fewer.");
+  if (phone && !/^[0-9+\-\s()]{7,30}$/.test(phone)) errors.push("Phone number can only contain digits, spaces, + - ( ).");
+  if (whatsapp && !/^[0-9]{10,15}$/.test(whatsapp)) errors.push("WhatsApp number must be digits only with the country code, like 923001234567.");
+  if (email && (!EMAIL_RE.test(email) || email.length > 120)) errors.push("Please enter a valid email address.");
+  if (address.length > 200) errors.push("The address must be 200 characters or fewer.");
+  for (const [name, link] of Object.entries(socials)) {
+    if (link && (!URL_RE.test(link) || link.length > 200)) errors.push(`The ${name} link must start with http:// or https://.`);
+  }
+
+  const stats = {};
+  for (const key of ["happyTravelers", "toursDone", "positivePercent", "yearsExperience"]) {
+    const raw = body.stats?.[key];
+    const n = raw === undefined || raw === "" || raw === null ? 0 : Number(raw);
+    if (!Number.isInteger(n) || n < 0 || n > 10000000) errors.push(`${key} must be a whole number from 0 to 10,000,000.`);
+    stats[key] = n;
+  }
+  if (stats.positivePercent > 100) errors.push("positivePercent cannot be more than 100.");
+
+  return { errors, value: { businessName, tagline, phone, whatsapp, email, address, socials, stats } };
+}
+
+// PUT /api/admin/settings   (send ALL the fields, like the editor does)
+export const saveSettings = asyncHandler(async (req, res) => {
+  const { errors, value } = parseSettings(req.body);
+  if (errors.length) return fail(res, errors.join(" "), 400);
+  const settings = await Settings.findOneAndUpdate(
+    { businessId: businessIdFor(req) },
+    { $set: value },
+    { new: true, upsert: true, setDefaultsOnInsert: true }
+  ).lean();
+  return ok(res, settings);
+});
+
+// ---------------------------------------------------------------------------
+// Team members (login required). Public list is GET /api/team.
+// ---------------------------------------------------------------------------
+function parseMember(body = {}) {
+  const errors = [];
+  const name = str(body.name);
+  const role = str(body.role);
+  const bio = str(body.bio);
+  const photo = str(body.photo);
+
+  if (!name || name.length > 100) errors.push("Name is required (up to 100 characters).");
+  if (role.length > 100) errors.push("The role must be 100 characters or fewer.");
+  if (bio.length > 500) errors.push("The bio must be 500 characters or fewer.");
+  // Only our own image folders or a normal https link. Blocks things like javascript: in an <img> address.
+  const photoOk = !photo || ((/^\/(uploads|images)\/[A-Za-z0-9_\-./]+$/.test(photo) || /^https:\/\/\S+$/.test(photo)) && !photo.includes("..") && photo.length <= 300);
+  if (!photoOk) errors.push("The photo must be an uploaded image or a https link.");
+
+  return { errors, value: { name, role, bio, photo } };
+}
+
+// POST /api/admin/team
+export const createMember = asyncHandler(async (req, res) => {
+  const { errors, value } = parseMember(req.body);
+  if (errors.length) return fail(res, errors.join(" "), 400);
+  return ok(res, await TeamMember.create({ ...value, businessId: businessIdFor(req) }), 201);
+});
+
+// PUT /api/admin/team/:id
+export const updateMember = asyncHandler(async (req, res) => {
+  const { errors, value } = parseMember(req.body);
+  if (errors.length) return fail(res, errors.join(" "), 400);
+  const member = await TeamMember.findOneAndUpdate(
+    { _id: req.params.id, businessId: businessIdFor(req) },
+    { $set: value },
+    { new: true }
+  ).lean();
+  if (!member) return fail(res, "Team member not found.", 404);
+  return ok(res, member);
+});
+
+// DELETE /api/admin/team/:id
+export const deleteMember = asyncHandler(async (req, res) => {
+  const member = await TeamMember.findOneAndDelete({ _id: req.params.id, businessId: businessIdFor(req) }).lean();
+  if (!member) return fail(res, "Team member not found.", 404);
+  return ok(res, { deleted: true });
+});

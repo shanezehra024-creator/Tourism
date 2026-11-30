@@ -5,6 +5,11 @@ import { getSettings } from "./contentApi.js";
 // components ask for it. Returns {} until loaded, and stays {} if the server is unreachable.
 let cached = null;
 
+// Call after saving new settings so the next page that asks gets the fresh values.
+export function clearSettingsCache() {
+  cached = null;
+}
+
 export function useSettings() {
   const [settings, setSettings] = useState({});
   useEffect(() => {

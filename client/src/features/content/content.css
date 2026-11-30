@@ -88,5 +88,20 @@ html .navbar-main { top: var(--notice-offset, 0px); transition: top var(--durati
 .faq-question-cell { max-width: 420px; }
 
 .faq-page { max-width: calc(var(--container-max) * 2 / 3); }
-/* Keep the page itself clear of the fixed notice banner. */
+
+/* Keep the page itself clear of the fixed notice banner. NoticeBanner sets --notice-offset to the
+   banner's height (and back to 0 when there is no banner), the navbar already moves down by that amount. */
 body { padding-top: var(--notice-offset, 0px); transition: padding-top var(--duration-base) var(--ease-standard); }
+
+/* ---------- Team (public cards + admin list) ---------- */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-5); }
+.team-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: var(--space-5); text-align: center; }
+.team-photo { width: calc(var(--space-8) * 2); height: calc(var(--space-8) * 2); border-radius: var(--radius-pill); object-fit: cover; margin: 0 auto var(--space-4); display: block; background: var(--color-bg-muted); }
+.team-photo-fallback { display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: var(--text-3xl); color: var(--color-primary); background: var(--color-primary-soft); }
+.team-name { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+.team-role { color: var(--color-primary); font-weight: var(--weight-medium); font-size: var(--text-sm); margin-bottom: var(--space-3); }
+.team-bio { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0; }
+.team-thumb { width: var(--space-7); height: var(--space-7); border-radius: var(--radius-pill); object-fit: cover; background: var(--color-bg-muted); }
+.settings-section-title { font-size: var(--text-lg); margin-bottom: var(--space-4); }
+
+.settings-capitalize { text-transform: capitalize; }

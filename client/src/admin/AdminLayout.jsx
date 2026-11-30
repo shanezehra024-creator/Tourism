@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { to: "/admin/content", label: "Destinations & gallery" },
   { to: "/admin/notice", label: "Notice banner" },
   { to: "/admin/knowledge", label: "FAQs" },
+  { to: "/admin/team", label: "Team" },
   { to: "/admin/settings", label: "Settings" },
 ];
 

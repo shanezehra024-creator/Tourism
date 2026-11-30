@@ -56,3 +56,33 @@ export async function deleteKnowledgeEntry(id) {
     throw toError(err);
   }
 }
+
+// ---- Business settings + team (admin: needs login) ----
+// saveSettings(settings) -> the saved settings. Send ALL fields (the editor does).
+export async function saveSettings(settings) {
+  try {
+    return unwrap(await http.put("/admin/settings", settings));
+  } catch (err) {
+    throw toError(err);
+  }
+}
+
+// saveTeamMember(member): creates it, or updates it when member has an _id
+// member: { _id?, name, role, bio, photo }
+export async function saveTeamMember(member) {
+  const { _id, ...fields } = member;
+  try {
+    return unwrap(_id ? await http.put(`/admin/team/${_id}`, fields) : await http.post("/admin/team", fields));
+  } catch (err) {
+    throw toError(err);
+  }
+}
+
+// deleteTeamMember(id) -> { deleted: true }
+export async function deleteTeamMember(id) {
+  try {
+    return unwrap(await http.delete(`/admin/team/${id}`));
+  } catch (err) {
+    throw toError(err);
+  }
+}

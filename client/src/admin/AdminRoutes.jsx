@@ -8,10 +8,8 @@ import OverviewPage from "../features/bookings/admin/OverviewPage.jsx";
 import RequestsManagerPage from "../features/bookings/admin/RequestsManagerPage.jsx";
 import NoticeEditorPage from "../features/content/admin/NoticeEditorPage.jsx";
 import KnowledgeEditorPage from "../features/content/admin/KnowledgeEditorPage.jsx";
-import TripsManagerPage from "../features/trips/admin/TripsManagerPage.jsx";
-import DeparturesManagerPage from "../features/trips/admin/DeparturesManagerPage.jsx";
-import ReviewsManagerPage from "../features/trips/admin/ReviewsManagerPage.jsx";
-import ContentManagerPage from "../features/trips/admin/ContentManagerPage.jsx";
+import SettingsEditorPage from "../features/content/admin/SettingsEditorPage.jsx";
+import TeamEditorPage from "../features/content/admin/TeamEditorPage.jsx";
 
 // Mounted in App.jsx with ONE line:   <Route path="/admin/*" element={<AdminRoutes />} />
 //
@@ -28,13 +26,14 @@ export default function AdminRoutes() {
         <Route element={<RequireAuth><AdminLayout /></RequireAuth>}>
           <Route index element={<OverviewPage />} />
           <Route path="requests" element={<RequestsManagerPage />} />
-          <Route path="trips" element={<TripsManagerPage />} />
-          <Route path="departures" element={<DeparturesManagerPage />} />
-          <Route path="reviews" element={<ReviewsManagerPage />} />
-          <Route path="content" element={<ContentManagerPage />} />
+          <Route path="trips" element={<ComingSoonPage title="Trips" owner="Person 1" />} />
+          <Route path="departures" element={<ComingSoonPage title="Departures" owner="Person 1" />} />
+          <Route path="reviews" element={<ComingSoonPage title="Reviews" owner="Person 1" />} />
+          <Route path="content" element={<ComingSoonPage title="Destinations & gallery" owner="Person 1" />} />
           <Route path="notice" element={<NoticeEditorPage />} />
           <Route path="knowledge" element={<KnowledgeEditorPage />} />
-          <Route path="settings" element={<ComingSoonPage title="Settings" owner="Person 2" />} />
+          <Route path="settings" element={<SettingsEditorPage />} />
+          <Route path="team" element={<TeamEditorPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/admin" replace />} />
