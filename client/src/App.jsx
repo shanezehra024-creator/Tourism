@@ -1,4 +1,5 @@
 // OWNER: Person 1. Person 2 may add ONE line per route (admin routes, contact, faq) and must tell Person 1.
+import AdminShortcut from "./features/content/components/AdminShortcut.jsx";
 import FaqPage from "./features/content/pages/FaqPage.jsx";
 import NoticeBanner from "./features/content/components/NoticeBanner.jsx";
 import WhatsAppFloat from "./features/content/components/WhatsAppFloat.jsx";
@@ -63,6 +64,7 @@ function Layout() {
             <NoticeBanner />
             <WhatsAppFloat />
             <ChatWidget />
+            <AdminShortcut/>
             {!isAdmin && <Footer />}
         </>
     );
