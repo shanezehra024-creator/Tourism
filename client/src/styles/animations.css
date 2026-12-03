@@ -117,3 +117,51 @@
 .anim-fade-up { animation: fade-up var(--duration-slow) var(--ease-standard) both; }
 .anim-fade-up:nth-child(2) { animation-delay: 120ms; }
 .anim-fade-up:nth-child(3) { animation-delay: 240ms; }
+
+
+/* 11. STAGGERED REVEAL: put "reveal-stagger" on a wrapper around a Bootstrap .row; the cards fade up one after another */
+.reveal-stagger > .row > * { opacity: 0; transform: translateY(28px);
+  transition: opacity var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard); }
+.reveal-stagger.is-visible > .row > * { opacity: 1; transform: none; }
+.reveal-stagger.is-visible > .row > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(2) { transition-delay: 80ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(3) { transition-delay: 160ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(5) { transition-delay: 320ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(6) { transition-delay: 400ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(7) { transition-delay: 480ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(8) { transition-delay: 560ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(9) { transition-delay: 640ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(10) { transition-delay: 720ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(11) { transition-delay: 800ms; }
+.reveal-stagger.is-visible > .row > *:nth-child(12) { transition-delay: 880ms; }
+
+/* 12. PAGE ENTER: the page fades up when you move to another page (class on <main>, keyed by the path) */
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-in var(--duration-base) var(--ease-standard) both; }
+
+/* 13. NAVBAR ENTRANCE */
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+.navbar-pill { animation: nav-drop var(--duration-slow) var(--ease-standard) both; }
+
+/* 14. SECTION HEADING: a small ombre bar grows under the title when it scrolls into view */
+.section-heading::after { content: ""; display: block; width: 0; height: var(--space-1); margin-top: var(--space-3);
+  border-radius: var(--radius-pill); background: var(--gradient-ombre);
+  transition: width var(--duration-slow) var(--ease-standard) 200ms; }
+.section-heading.is-visible::after { width: var(--space-8); }
+.section-heading.is-center::after { margin-inline: auto; }
+
+/* 15. BUTTON PRESS */
+.btn:active, .btn-accent:active, .btn-glass:active { transform: translateY(0) scale(0.97); }
+
+/* 16. PRICE CHANGE: the number pops in when the group size changes */
+@keyframes price-pop { from { opacity: 0.4; transform: translateY(4px) scale(0.97); } to { opacity: 1; transform: none; } }
+.anim-price-pop { animation: price-pop var(--duration-base) var(--ease-standard) both; }
+
+/* 17. HERO DOTS: the active dot fills while the slide is showing */
+@keyframes dot-fill { from { width: 0; } to { width: 100%; } }
+
+/* 18. PHONE MENU: dimmed background fades in, the panel slides in */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawer-in-rtl { from { transform: translateX(-100%); } to { transform: none; } }

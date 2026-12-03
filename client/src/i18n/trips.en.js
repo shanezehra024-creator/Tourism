@@ -38,4 +38,5 @@ export default {
   "gallery.viewer": "Photo viewer", "gallery.close": "Close", "gallery.prev": "Previous photo", "gallery.next": "Next photo",
   "gallery.empty": "Photos will appear here soon.", "gallery.page.title": "Gallery", "gallery.page.subtitle": "A look at the places and people on our trips.",
   "reviews.eyebrow": "Reviews", "reviews.title": "What travellers say", "reviews.showMore": "Show more reviews", "reviews.showLess": "Show fewer reviews",
+  "hero.pause": "Pause slideshow", "hero.play": "Play slideshow", "nav.close": "Close menu",
 };

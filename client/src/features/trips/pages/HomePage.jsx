@@ -24,7 +24,7 @@ const ACTIVITIES = [["⛺", "camping"], ["🧭", "adventure"], ["🚵", "biking"
 // Fades its content in when it scrolls into view (used on card grids).
 function Reveal({ children }) {
   const ref = useReveal();
-  return <div ref={ref} className="reveal">{children}</div>;
+  return <div ref={ref} className="reveal-stagger">{children}</div>;
 }
 
 // Sections follow DESIGN_BRIEF.md. Team, FAQ and Contact (Person 2's components) are added to the bottom later.

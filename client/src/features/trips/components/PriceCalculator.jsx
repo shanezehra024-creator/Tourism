@@ -22,11 +22,11 @@ export default function PriceCalculator({ trip, groupSize, onGroupSizeChange }) 
       <div className="price-calc-result">
         <div>
           <div className="trip-card-from">{t("trips.perPerson")}</div>
-          <div className="price-calc-big">{formatPKR(price)}</div>
+          <div key={price} className="price-calc-big anim-price-pop">{formatPKR(price)}</div>
         </div>
         <div>
           <div className="trip-card-from">{t("detail.total")}</div>
-          <div className="price-calc-total">{formatPKR(price * groupSize)}</div>
+          <div key={price * groupSize} className="price-calc-total anim-price-pop">{formatPKR(price * groupSize)}</div>
         </div>
       </div>
       <p className="price-calc-note">{t("detail.priceNote")}</p>

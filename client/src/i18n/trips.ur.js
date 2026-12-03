@@ -37,4 +37,5 @@ export default {
   "gallery.viewer": "تصویر دیکھنے والا", "gallery.close": "بند کریں", "gallery.prev": "پچھلی تصویر", "gallery.next": "اگلی تصویر",
   "gallery.empty": "تصاویر جلد یہاں نظر آئیں گی۔", "gallery.page.title": "گیلری", "gallery.page.subtitle": "ہمارے ٹرپس کی جگہوں اور لوگوں کی ایک جھلک۔",
   "reviews.eyebrow": "تبصرے", "reviews.title": "مسافر کیا کہتے ہیں", "reviews.showMore": "مزید تبصرے دکھائیں", "reviews.showLess": "کم تبصرے دکھائیں",
+  "hero.pause": "سلائیڈ شو روکیں", "hero.play": "سلائیڈ شو چلائیں", "nav.close": "مینو بند کریں",
 };

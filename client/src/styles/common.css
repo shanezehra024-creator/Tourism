@@ -89,7 +89,7 @@ main { min-height: 60vh; }
 }
 
 /* ---------- Page header (inner pages) ---------- */
-.page-header { background: var(--gradient-primary); color: var(--color-text-on-dark); padding-top: calc(var(--navbar-height) + var(--space-6)); padding-bottom: var(--space-7); }
+.page-header { background: var(--gradient-ombre); color: var(--color-on-ombre); padding-top: calc(var(--navbar-height) + var(--space-6)); padding-bottom: var(--space-7); }
 .page-header h1 { font-size: var(--text-3xl); margin-bottom: var(--space-2); }
 .page-header p { max-width: var(--measure); margin: 0; opacity: 0.9; }
 
@@ -142,3 +142,15 @@ main { min-height: 60vh; }
 .form-control:focus, .form-select:focus, .form-check-input:focus, .form-range:focus { border-color: var(--color-primary); box-shadow: var(--shadow-focus); }
 .form-range::-webkit-slider-thumb { background-color: var(--color-primary); }
 .form-range::-moz-range-thumb { background-color: var(--color-primary); }
+
+/* ---------- Twilight: soft page glow, buttons and text that follow the palette in light AND dark mode ---------- */
+body { background: var(--gradient-page) no-repeat, var(--color-bg); }
+.text-muted { color: var(--color-text-muted) !important; }
+.btn-primary { --bs-btn-color: var(--color-on-primary); --bs-btn-hover-color: var(--color-on-primary); --bs-btn-active-color: var(--color-on-primary);
+  --bs-btn-disabled-color: var(--color-on-primary); --bs-btn-disabled-bg: var(--color-primary); --bs-btn-disabled-border-color: var(--color-primary); }
+.btn-outline-primary { --bs-btn-color: var(--color-primary); --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary); --bs-btn-hover-border-color: var(--color-primary); --bs-btn-hover-color: var(--color-on-primary);
+  --bs-btn-active-bg: var(--color-primary-hover); --bs-btn-active-border-color: var(--color-primary-hover); --bs-btn-active-color: var(--color-on-primary);
+  --bs-btn-focus-shadow-rgb: 61, 90, 153; --bs-btn-disabled-color: var(--color-primary); --bs-btn-disabled-border-color: var(--color-primary);
+  --bs-btn-border-radius: var(--radius-pill); }
+[data-theme="dark"] .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23eceef8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }

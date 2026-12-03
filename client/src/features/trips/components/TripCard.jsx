@@ -25,7 +25,7 @@ export default function TripCard({ trip, groupSize }) {
             <div className="trip-card-fallback" aria-hidden="true" />
           )}
           <div className="trip-card-badges">
-            <span className="trip-badge">{t(`type.${trip.tripType}`)}</span>
+            <span className={`trip-badge type-${trip.tripType}`}>{t(`type.${trip.tripType}`)}</span>
             {trip.isByAir && <span className="trip-badge is-air">{t("trips.byAir")}</span>}
           </div>
         </div>

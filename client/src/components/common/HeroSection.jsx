@@ -1,17 +1,37 @@
+import { useEffect, useState } from "react";
 import { useLang } from "../../hooks/useLang";
 import { useSlideshow } from "../../hooks/useSlideshow";
 
 // Contract props (SHARED.md): title, subtitle, backgroundImage.
-// Optional extras: tag, compact, children (buttons),
-//   slides = [{ id, image, place, region, description }]  -> photo slideshow with changing captions
-//   dock   = a node shown at the bottom of the hero (the search bar)
-export default function HeroSection({ title, subtitle, backgroundImage, tag, compact = false, slides, dock, children }) {
+// Optional extras: tag (location chip), compact, children (buttons),
+//   slides   = [{ id, image, place, region, description }]  -> photo slideshow with changing captions
+//   interval = milliseconds each photo stays (default 5000)
+//   dock     = a node shown at the bottom of the hero (the search bar)
+// The slideshow pauses while the visitor hovers or focuses inside the hero, and has its own pause button.
+export default function HeroSection({ title, subtitle, backgroundImage, tag, compact = false, slides, dock, interval = 5000, children }) {
   const { t } = useLang();
   const hasSlides = Array.isArray(slides) && slides.length > 0;
-  const { index, goTo } = useSlideshow(hasSlides ? slides.length : 0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [engaged, setEngaged] = useState(false); // mouse over or focus inside the hero
+  const paused = userPaused || engaged;
+  const { index, goTo } = useSlideshow(hasSlides ? slides.length : 0, interval, paused);
+
+  // Restart the dot's progress bar together with the timer whenever playback resumes.
+  const [runId, setRunId] = useState(0);
+  useEffect(() => { if (!paused) setRunId((r) => r + 1); }, [paused]);
+
+  const slideProps = hasSlides
+    ? {
+        style: { "--slide-interval": `${interval}ms` },
+        onMouseEnter: () => setEngaged(true),
+        onMouseLeave: () => setEngaged(false),
+        onFocus: () => setEngaged(true),
+        onBlur: () => setEngaged(false),
+      }
+    : {};
 
   return (
-    <section className={`hero ${compact ? "is-compact" : ""} ${hasSlides ? "is-slides" : ""}`}>
+    <section className={`hero ${compact ? "is-compact" : ""} ${hasSlides ? "is-slides" : ""} ${paused ? "is-paused" : ""}`} {...slideProps}>
       {hasSlides ? (
         <div className="hero-slides" aria-hidden="true">
           {slides.map((s, i) => (
@@ -57,7 +77,7 @@ export default function HeroSection({ title, subtitle, backgroundImage, tag, com
           <div className="hero-dots">
             {slides.map((s, i) => (
               <button
-                key={s.id || i}
+                key={`${s.id || i}-${runId}`}
                 type="button"
                 className={`hero-dot ${i === index ? "is-active" : ""}`}
                 aria-label={`${t("hero.slide")} ${i + 1}: ${s.place}`}
@@ -65,6 +85,19 @@ export default function HeroSection({ title, subtitle, backgroundImage, tag, com
                 onClick={() => goTo(i)}
               />
             ))}
+            <button
+              type="button"
+              className="hero-pause"
+              aria-pressed={userPaused}
+              aria-label={userPaused ? t("hero.play") : t("hero.pause")}
+              onClick={() => setUserPaused((p) => !p)}
+            >
+              {userPaused ? (
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor" /></svg>
+              )}
+            </button>
           </div>
         )}
       </div>

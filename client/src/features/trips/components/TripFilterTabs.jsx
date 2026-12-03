@@ -17,6 +17,7 @@ export default function TripFilterTabs({ active = "all", onChange }) {
           className={`filter-tab ${active === tab.value ? "is-active" : ""}`}
           onClick={() => onChange(tab.value)}
         >
+          {tab.value !== "all" && <span className={`tab-dot dot-${tab.value}`} aria-hidden="true" />}
           {tab.label}
         </button>
       ))}

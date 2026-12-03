@@ -1,9 +1,9 @@
 /* =====================================================================
-   layout.css — OWNER: Developer A (Person 1). Navbar-on-scroll behaviour and sticky offsets.
-   Imported by Navbar.jsx, so it is loaded on every public page.
+   layout.css — OWNER: Developer A (Person 1). Loaded by Navbar.jsx, after the other style files,
+   so the responsive rules below can override them. Tokens only.
    ===================================================================== */
 
-/* The floating navbar slides away while scrolling down and returns when scrolling up (Navbar adds "is-hidden") */
+/* ---------- Navbar slides away while scrolling down, returns when scrolling up ---------- */
 .navbar-main { transition: transform var(--duration-base) var(--ease-standard); }
 .navbar-main.is-hidden { transform: translateY(-120%); }
 
@@ -11,9 +11,87 @@
 :root { --sticky-top: calc(var(--navbar-height) + var(--space-1)); }
 html[data-nav-hidden="true"] { --sticky-top: 0px; }
 
-/* Links use our teal (Bootstrap needs the rgb form of the variable) */
-:root { --bs-link-color-rgb: 47, 122, 119; --bs-link-hover-color-rgb: 37, 98, 95; }
-[data-theme="dark"] { --bs-link-color-rgb: 63, 184, 177; --bs-link-hover-color-rgb: 102, 205, 199; }
+/* Links use our palette (Bootstrap needs the rgb form of the variable) */
+:root { --bs-link-color-rgb: 61, 90, 153; --bs-link-hover-color-rgb: 50, 75, 130; }
+[data-theme="dark"] { --bs-link-color-rgb: 157, 179, 238; --bs-link-hover-color-rgb: 185, 201, 243; }
 
 /* The compact hero (trip pages) keeps its label clear of the floating navbar */
 .hero.is-compact .hero-content { padding-top: calc(var(--navbar-height) + var(--space-7)); }
+
+/* Phones: 100vh includes the browser's address bar; svh does not, so the hero fits the visible screen */
+@supports (height: 100svh) { .hero { min-height: 100svh; } }
+
+/* ---------- Phone menu: a side panel with a dimmed background (hidden on laptops) ---------- */
+.nav-drawer-root { position: fixed; inset: 0; z-index: var(--z-modal); }
+.nav-backdrop { position: absolute; inset: 0; background: var(--color-overlay); animation: fade-in var(--duration-base) var(--ease-standard) both; }
+.nav-drawer { position: absolute; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: var(--space-4); width: min(86vw, 22rem); padding: var(--space-4); overflow-y: auto; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-lg); animation: drawer-in var(--duration-base) var(--ease-standard) both; }
+.nav-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.nav-drawer .nav-tools { margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.nav-drawer .nav-tools .btn { flex: 1 1 100%; justify-content: center; }
+[dir="rtl"] .nav-drawer { right: auto; left: 0; animation-name: drawer-in-rtl; }
+@media (min-width: 992px) { .nav-drawer-root { display: none; } }
+
+/* ---------- Hero slideshow controls ---------- */
+.hero-dots { align-items: center; }
+.hero-dot::before { opacity: 0.4; }
+.hero-dot.is-active::before { opacity: 0.4; }
+.hero-dot::after { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: var(--space-1); border-radius: var(--radius-pill); background: var(--color-text-on-dark); }
+.hero-dot.is-active::after { animation: dot-fill var(--slide-interval, 5000ms) linear forwards; }
+.hero.is-paused .hero-dot.is-active::after { animation-play-state: paused; }
+.hero-pause { display: inline-flex; align-items: center; justify-content: center; min-width: var(--touch-target); min-height: var(--touch-target); margin-inline-start: var(--space-2); border-radius: 50%; color: var(--color-text-on-dark); background: color-mix(in srgb, var(--color-text-on-dark) 20%, transparent); border: 1px solid color-mix(in srgb, var(--color-text-on-dark) 55%, transparent); transition: background var(--duration-base) var(--ease-standard); }
+.hero-pause:hover { background: color-mix(in srgb, var(--color-text-on-dark) 32%, transparent); }
+
+/* ---------- Touch screens: no "stuck" hover effects after a tap ---------- */
+@media (hover: none) {
+  .hover-card:hover { transform: none; box-shadow: var(--shadow-sm); }
+  .hover-card:hover .hover-card-media img, .gallery-item:hover img { transform: none; }
+}
+
+/* ---------- Tablets and small laptops ---------- */
+@media (max-width: 991.98px) {
+  .page-header h1 { font-size: var(--text-2xl); }
+  .detail-section h2 { font-size: var(--text-lg); }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 575.98px) {
+  .navbar-main { padding-inline: var(--space-3); }
+  .navbar-inner { padding-inline-start: var(--space-4); }
+  .navbar-brand-main { font-size: var(--text-lg); }
+  .page-header h1 { font-size: var(--text-xl); }
+  .section-heading h2 { font-size: var(--text-xl); }
+  .stat-value { font-size: var(--text-2xl); }
+  .hero-subtitle { font-size: var(--text-base); }
+  .hero.is-slides .hero-actions { width: 100%; }
+  .hero.is-slides .hero-actions > * { flex: 1 1 100%; }          /* full-width buttons */
+  .hero-dock-wrap { padding-inline: var(--space-3); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }   /* two photos per row */
+  .dest-card-text { padding: var(--space-3); }
+  .dest-card-text h3 { font-size: var(--text-base); }
+  .dest-card-text p, .dest-chips { display: none; }              /* only the name on small cards */
+  .trip-card-body { padding: var(--space-4); }
+  .price-calc, .book-card, .review-form, .filter-panel { padding: var(--space-4); }
+  .price-calc-big { font-size: var(--text-xl); }
+  .repeater-row { flex-direction: column; }
+  .repeater-actions { flex-direction: row; }
+  .lightbox { padding: var(--space-3); }
+  .lightbox-btn { min-width: var(--touch-target); }
+  .footer-main { padding-top: var(--space-7); }
+}
+
+/* ---------- Phone held sideways: a full-height hero would be taller than the screen ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero, .hero.is-compact { min-height: auto; }
+  .hero-content, .hero.is-compact .hero-content { padding-top: calc(var(--navbar-height) + var(--space-4)); padding-bottom: var(--space-4); }
+  .hero-dock-wrap { padding-bottom: var(--space-3); }
+}
+
+/* ---------- Very large screens: keep the hero text from stretching ---------- */
+@media (min-width: 1600px) {
+  .hero-subtitle { max-width: 48rem; }
+}
+
+/* ---------- Printing a page: no navigation or floating buttons ---------- */
+@media print {
+  .navbar-main, .nav-drawer-root, .hero-dock-wrap, .hero-dots, .hero-scroll { display: none !important; }
+}

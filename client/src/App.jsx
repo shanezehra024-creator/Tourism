@@ -41,7 +41,7 @@ function Layout() {
         <>
             <ScrollManager />
             {!isAdmin && <Navbar />}
-            <main>
+            <main key={location.pathname} className="page-enter">
                 <ErrorBoundary resetKey={location.key}>
                     <Routes>
                         <Route path="/" element={<HomePage />} />
