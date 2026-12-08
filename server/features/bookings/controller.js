@@ -7,6 +7,7 @@ import { ok, fail, asyncHandler } from "../../utils/respond.js";
 import { businessIdFor } from "../../utils/business.js";
 import { calculatePricePerPerson } from "../../utils/pricing.js";
 import { notifyOwnerOfNewRequest } from "./notify.js";
+import { onRequestCreated, onRequestStatusChanged, onSeatsChanged } from "../automation/hooks.js";
 
 const STATUSES = ["pending", "approved", "declined", "contacted"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -106,6 +107,7 @@ export const createTripRequest = asyncHandler(async (req, res) => {
   notifyOwnerOfNewRequest(request.toObject(), trip, departure).catch((err) =>
     console.error("Owner email failed:", err.message)
   );
+  onRequestCreated(request); // n8n alert, never blocks or fails the request
 
   return ok(res, request, 201);
 });
@@ -165,6 +167,7 @@ async function takeSeats(departureId, businessId, count) {
   if (departure.seatsLeft === 0) {
     await Departure.updateOne({ _id: departureId, businessId, seatsLeft: 0 }, { $set: { status: "full" } });
   }
+  onSeatsChanged(departure, departure.seatsLeft + count); // n8n low-seats alert when it drops to 3 or fewer
 }
 
 async function giveSeatsBack(departureId, businessId, count) {
@@ -213,6 +216,7 @@ export const updateRequestStatus = asyncHandler(async (req, res) => {
   }
 
   const updated = await TripRequest.findById(request._id).lean();
+  if (oldStatus !== newStatus) onRequestStatusChanged(updated, oldStatus); // n8n: message the customer
   const [result] = await withTripAndDeparture([updated], businessId);
   return ok(res, result);
 });

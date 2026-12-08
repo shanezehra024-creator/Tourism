@@ -1,0 +1,297 @@
+{
+  "name": "NT 5 · Chatbot couldn't answer → FAQ suggestion",
+  "nodes": [
+    {
+      "id": "584a1602-4935-41cd-a565-065dcba0f6b7",
+      "name": "Chat handoff webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "8b08e030-23cd-4074-85d6-059960764529",
+      "notes": "Header Auth credential: Name = x-n8n-secret, Value = the same N8N_SECRET as server/.env",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northern-trails/chat-handoff",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "6e84d15c-6813-44df-bc3d-5da44a7153cc",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e3bc82ae-e15d-4894-88c3-1d9a4f6f4667",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "f2f5c045-53a9-4435-b8e8-7d4f52fc841c",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "8f1d6804-f190-49de-95a3-cd3aef01d426",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "fa8aa373-008b-43cb-89e7-011af8277773",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5a6db49e-e617-49df-bedc-53787dd9f614",
+      "name": "Config (evening)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        480
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11ea45d6-bbad-427d-8e21-3b07eb3ed1c9",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "e9c40b68-6a50-41b9-a46c-ea56f34a5c94",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "1c537a34-1e78-4365-8f9d-e4695ecabdef",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "e878be41-82cd-4e6d-b9a6-c5bcf8ccb392",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "41404f09-3d3f-48dc-a01e-79d2ddc258c6",
+      "name": "Build alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Chat handoff webhook').first().json.body.data;\nconst lines = [\n  `❓ The chatbot couldn't answer${d.timesAsked > 1 ? ` (asked ${d.timesAsked} times)` : ''}:`,\n  `\"${d.question}\"`,\n  '',\n  d.afterHours ? '🌙 Asked after office hours.' : null,\n  'It is saved in FAQ suggestions. Write an answer and approve it, and the chatbot will know it next time:',\n  d.adminUrl,\n].filter((l) => l !== null);\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text: lines.join('\\n') } }];\n"
+      }
+    },
+    {
+      "id": "21df7317-682a-4cc9-961c-04f9316f775c",
+      "name": "Telegram the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    },
+    {
+      "id": "6a6f68e8-dac8-471f-90f8-15878750da38",
+      "name": "Every evening 7 PM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 19
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cb4d9099-7049-4a61-b767-f1a160e311ce",
+      "name": "Get open suggestions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        480
+      ],
+      "notes": "Header Auth credential 'Northern Trails API key': Name = Authorization, Value = Bearer <N8N_SERVICE_TOKEN>",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config (evening)').first().json.apiBaseUrl }}/api/automation/faq-suggestions?status=new",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      }
+    },
+    {
+      "id": "d07116c5-37ef-4c68-8d60-fb7c10ce10ec",
+      "name": "Build daily list",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        480
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config (evening)').first().json;\nconst items = $('Get open suggestions').first().json.data?.items || [];\nif (items.length === 0) return [];\nconst lines = [`📋 ${items.length} FAQ suggestion${items.length > 1 ? 's' : ''} waiting for your answer:`, ''];\nitems.slice(0, 15).forEach((s, i) => lines.push(`${i + 1}. \"${s.question}\"${s.timesAsked > 1 ? ` ×${s.timesAsked}` : ''}`));\nlines.push('', 'Approve them in the admin panel → FAQ suggestions.');\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text: lines.join('\\n') } }];\n"
+      }
+    },
+    {
+      "id": "9eabe57a-1d0b-4fa9-93ae-990a710dfa29",
+      "name": "Telegram the list",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        480
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chat handoff webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Build alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build alert": {
+      "main": [
+        [
+          {
+            "node": "Telegram the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every evening 7 PM": {
+      "main": [
+        [
+          {
+            "node": "Config (evening)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config (evening)": {
+      "main": [
+        [
+          {
+            "node": "Get open suggestions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get open suggestions": {
+      "main": [
+        [
+          {
+            "node": "Build daily list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build daily list": {
+      "main": [
+        [
+          {
+            "node": "Telegram the list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

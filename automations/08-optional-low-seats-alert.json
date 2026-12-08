@@ -1,0 +1,172 @@
+{
+  "name": "NT 8 (optional) · Low seats → owner alert",
+  "nodes": [
+    {
+      "id": "84fbcd82-6023-452e-b6fb-dc5767da51b2",
+      "name": "Low seats webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "2b7a9019-6f89-4c2c-adbc-e17c4a458704",
+      "notes": "Header Auth credential: Name = x-n8n-secret, Value = the same N8N_SECRET as server/.env",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northern-trails/departure-low-seats",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "4803a1c3-616e-49dd-a71a-458898c08d9a",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ba79ac01-f35d-4c6e-abcc-ffb01dda3131",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "c496decf-caa3-448d-a6fe-2f65e5db280a",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "24a21dd9-1d9d-41bb-ad45-b6cf9a434851",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "3971f6b6-23b5-4992-a18e-99fea945c20e",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            },
+            {
+              "id": "8e85ae68-fa23-4cf8-9167-e83d27ed3597",
+              "name": "publicChannelId",
+              "value": "@your_channel",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "813ac32e-561f-4b4a-9611-b3ecb4dc5f2b",
+      "name": "Build alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Low seats webhook').first().json.body.data;\nreturn [{ json: {\n  chatId: cfg.ownerTelegramChatId,\n  channelId: cfg.publicChannelId,\n  text: `🔥 Only ${d.seatsLeft} seat${d.seatsLeft === 1 ? '' : 's'} left: ${d.trip.title}, ${d.startDateText}.`,\n} }];\n"
+      }
+    },
+    {
+      "id": "bb8e4bc4-d27f-47a1-8717-b0db57b75e7f",
+      "name": "Telegram the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        220
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    },
+    {
+      "id": "219b359c-e1e0-4365-a879-70378bf44ecf",
+      "name": "Post to Telegram channel",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        400
+      ],
+      "parameters": {
+        "chatId": "={{ $json.channelId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      },
+      "disabled": true,
+      "notes": "Optional: add the bot as admin of your public channel, set publicChannelId in Config, then enable."
+    }
+  ],
+  "connections": {
+    "Low seats webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Build alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build alert": {
+      "main": [
+        [
+          {
+            "node": "Telegram the owner",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post to Telegram channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

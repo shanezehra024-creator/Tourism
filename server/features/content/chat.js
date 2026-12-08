@@ -62,5 +62,5 @@ export async function answer(message) {
   // 3) Don't guess. Hand over to the owner.
   const settings = await Settings.findOne({ businessId: DEFAULT_BUSINESS_ID }).lean();
   const wa = settings?.whatsapp ? ` You can also WhatsApp us on +${settings.whatsapp}.` : "";
-  return { reply: `I am not sure about that one, so I will leave it to the team.${wa}` };
+  return { reply: `I am not sure about that one, so I will leave it to the team.${wa}`, handedOff: true };
 }

@@ -1,0 +1,166 @@
+{
+  "name": "NT 1 · New booking request → owner alert",
+  "nodes": [
+    {
+      "id": "52e2612a-3d0d-4c87-9460-044f73873ff1",
+      "name": "New request webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "1380ac13-6a90-4658-92f1-828af5d8b394",
+      "notes": "Header Auth credential: Name = x-n8n-secret, Value = the same N8N_SECRET as server/.env",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northern-trails/request-created",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "ac84f287-1a4c-4ec7-9e4d-b3b3f01db38b",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ac086806-a801-4c7e-8b21-7907f3991186",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "3e103189-ba98-4776-b795-511d0ba00c3c",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "d36ccb53-bd25-4959-acd4-cfb36014ffa7",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "743c7c57-d9c9-4178-8316-ccc00ed3b07b",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e2362074-033f-47f0-9aaf-367d1e681414",
+      "name": "Build alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst e = $('New request webhook').first().json.body;\nconst d = e.data;\nconst pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-US');\nconst lines = [\n  '🧳 New booking request',\n  '',\n  `👤 ${d.customerName} (${d.groupSize} ${d.groupSize === 1 ? 'person' : 'people'})`,\n  `🗺️ ${d.trip.title}${d.departure ? ' · ' + d.departure.startDateText + ' (' + d.departure.seatsLeft + ' seats left)' : ''}`,\n  d.estimatedTotal ? `💰 about ${pkr(d.estimatedTotal)} (${pkr(d.estimatedPricePerPerson)} per person)` : null,\n  `📞 ${d.phone}${d.email ? ' · ' + d.email : ''}`,\n  d.notes ? `📝 ${d.notes}` : null,\n  '',\n  d.whatsappLink ? `WhatsApp them in one tap: ${d.whatsappLink}` : null,\n  `Approve or decline: ${d.adminUrl}`,\n].filter((l) => l !== null);\nreturn [{ json: {\n  chatId: cfg.ownerTelegramChatId,\n  to: cfg.ownerEmail, from: cfg.fromEmail,\n  subject: `New request: ${d.customerName}, ${d.trip.title}`,\n  text: lines.join('\\n'),\n} }];\n"
+      }
+    },
+    {
+      "id": "e5cd5e16-4970-41aa-8570-d252fdd2910e",
+      "name": "Telegram the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        220
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    },
+    {
+      "id": "54e492c5-0855-478f-adf9-0d76a4b7eba3",
+      "name": "Email the owner",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        400
+      ],
+      "parameters": {
+        "fromEmail": "={{ $json.from }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      },
+      "disabled": true,
+      "notes": "Optional: enable this if the owner prefers email (needs an SMTP credential, e.g. Gmail app password)."
+    }
+  ],
+  "connections": {
+    "New request webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Build alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build alert": {
+      "main": [
+        [
+          {
+            "node": "Telegram the owner",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

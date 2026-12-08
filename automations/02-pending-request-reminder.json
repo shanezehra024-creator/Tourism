@@ -1,0 +1,183 @@
+{
+  "name": "NT 2 · Request pending over 2 hours → remind owner",
+  "nodes": [
+    {
+      "id": "b71eddc1-d5a4-40bc-8766-cc8ef2c67834",
+      "name": "Every hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "40672da3-517b-46e4-b676-6125befe4d8d",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0c059cca-12af-4690-a1fe-0b612dbeeaeb",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "d3223c96-30f3-4664-8a10-b706f9618475",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "46666dbf-73c4-4122-8805-dbc013cfeb7b",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "0cc2bbd3-8001-46db-b2c1-085b8b885734",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            },
+            {
+              "id": "3b39a64e-8795-4c99-8c13-f8723a884dde",
+              "name": "quietFromHour",
+              "value": "22",
+              "type": "string"
+            },
+            {
+              "id": "21ce9e78-9c2f-4b5a-a6bb-aac3cb2ed57b",
+              "name": "quietUntilHour",
+              "value": "8",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "77bf1247-f876-487b-a25a-70b993420a68",
+      "name": "Get pending requests",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "notes": "Header Auth credential 'Northern Trails API key': Name = Authorization, Value = Bearer <N8N_SERVICE_TOKEN>",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/requests?status=pending&olderThanMinutes=120",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      }
+    },
+    {
+      "id": "a95a6af7-4204-4163-b4b0-dff7a7093a1e",
+      "name": "Build reminder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\n// Don't wake the owner at night. Requests stay pending, so the first run after quiet hours reminds them.\nconst hour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Karachi' }).format(new Date()));\nconst from = Number(cfg.quietFromHour), until = Number(cfg.quietUntilHour);\nif (hour >= from || hour < until) return [];\n\nconst items = $('Get pending requests').first().json.data?.items || [];\nif (items.length === 0) return []; // nothing waiting: stay silent\n\nconst ago = (m) => (m >= 120 ? Math.floor(m / 60) + 'h' : m + ' min');\nconst lines = [`⏰ ${items.length} booking request${items.length > 1 ? 's are' : ' is'} still waiting`, ''];\nfor (const r of items.slice(0, 10)) {\n  lines.push(`• ${r.customerName}, ${r.trip.title}, ${r.groupSize} ppl, waiting ${ago(r.waitingMinutes)}`);\n  if (r.whatsappLink) lines.push(`  ${r.whatsappLink}`);\n}\nif (items.length > 10) lines.push(`…and ${items.length - 10} more`);\nlines.push('', 'Approve, decline or mark \"contacted\" to stop these reminders: ' + items[0].adminUrl);\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text: lines.join('\\n') } }];\n"
+      }
+    },
+    {
+      "id": "64f064e7-4373-4c62-ae13-272ad8a72081",
+      "name": "Telegram the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every hour": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Get pending requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get pending requests": {
+      "main": [
+        [
+          {
+            "node": "Build reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build reminder": {
+      "main": [
+        [
+          {
+            "node": "Telegram the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

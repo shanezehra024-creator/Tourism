@@ -1,0 +1,213 @@
+{
+  "name": "NT 3 · Request approved/declined → message the customer",
+  "nodes": [
+    {
+      "id": "18a20073-e99b-4047-abc7-4eea2c4dc1ce",
+      "name": "Status changed webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "d164b55f-d355-49ef-bc1f-a69abd987e84",
+      "notes": "Header Auth credential: Name = x-n8n-secret, Value = the same N8N_SECRET as server/.env",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northern-trails/request-status-changed",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "05f9ce67-828f-448e-ab40-3e67651a2bb9",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2c6a6a2-65db-4a6e-985c-e64356324d2e",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "87c32fcb-69de-4a03-8fb8-8317a69d93a1",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "6cd62b2d-58db-4304-9dd4-23ad289d9cf5",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "2b3eb936-7462-43e0-a980-6fb3b033c10d",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4cb380ed-7e2c-47fa-9e12-ba13522b59d3",
+      "name": "Build customer email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Status changed webhook').first().json.body.data;\nif (!['approved', 'declined'].includes(d.status) || !d.email) return [];\nconst b = d.business || {};\nconst contact = [b.phone && `Call: ${b.phone}`, b.whatsapp && `WhatsApp: https://wa.me/${b.whatsapp}`].filter(Boolean).join('\\n');\nconst when = d.departure ? ` on ${d.departure.startDateText}` : '';\nconst text = d.status === 'approved'\n  ? `Assalam o Alaikum ${d.customerName},\\n\\nGood news! Your request for ${d.trip.title}${when} for ${d.groupSize} ${d.groupSize === 1 ? 'person' : 'people'} has been approved and your seats are reserved.\\n\\nWe will contact you shortly with payment and pickup details.\\n\\n${contact}\\n\\n${b.name || 'Northern Trails'}`\n  : `Assalam o Alaikum ${d.customerName},\\n\\nThank you for choosing us. Unfortunately we can't confirm your request for ${d.trip.title}${when} this time (the date may be full or unavailable).\\n\\nReply to this email or message us and we'll gladly suggest another date or trip.\\n\\n${contact}\\n\\n${b.name || 'Northern Trails'}`;\nreturn [{ json: {\n  to: d.email, from: cfg.fromEmail,\n  subject: d.status === 'approved' ? `Your ${d.trip.title} trip is confirmed` : `About your ${d.trip.title} request`,\n  text,\n  phone: d.phone,\n} }];\n"
+      }
+    },
+    {
+      "id": "c43b0ea6-2cc3-4e6a-af92-4c8aa417a2cc",
+      "name": "Email the customer",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        680,
+        200
+      ],
+      "parameters": {
+        "fromEmail": "={{ $json.from }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "0f0574d6-d71f-4db5-ae7d-882012d938a6",
+      "name": "WhatsApp / SMS (later)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        380
+      ],
+      "disabled": true,
+      "notes": "Placeholder: when sir provides the WhatsApp Cloud API or SMS API, put its URL and key here and enable it.",
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.invalid/send-message",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $json.phone, text: $json.text }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "21c6de99-4676-4753-aee5-5f7f1a96910c",
+      "name": "No email? Tell owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        420
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Status changed webhook').first().json.body.data;\nif (!['approved', 'declined'].includes(d.status) || d.email) return [];\nreturn [{ json: { chatId: cfg.ownerTelegramChatId,\n  text: `ℹ️ ${d.customerName} has no email, so they were not told that their ${d.trip.title} request was ${d.status}.\\nWhatsApp them: ${d.whatsappLink}` } }];\n"
+      }
+    },
+    {
+      "id": "32b73571-959d-4683-8d24-af803e0ccf29",
+      "name": "Telegram the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        680,
+        540
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Status changed webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Build customer email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "No email? Tell owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build customer email": {
+      "main": [
+        [
+          {
+            "node": "Email the customer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "WhatsApp / SMS (later)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No email? Tell owner": {
+      "main": [
+        [
+          {
+            "node": "Telegram the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

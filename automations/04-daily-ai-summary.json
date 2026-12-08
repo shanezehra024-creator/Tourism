@@ -1,0 +1,239 @@
+{
+  "name": "NT 4 · Daily AI summary to the owner (8 AM)",
+  "nodes": [
+    {
+      "id": "a20809cc-48cd-4e16-ac8f-72343c4b1974",
+      "name": "Every morning 8 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76d0b069-00f7-4fbf-b4ea-6e948a5eb687",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dbde90ea-ac5e-44a6-9941-02d6decea710",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "eea4a2e8-b60f-40d8-857e-29006d19bb50",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "a9bcbade-fbb2-42aa-98ad-6441c799558f",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "87f95329-d998-45d1-8558-94388a2b674b",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            },
+            {
+              "id": "37123ff2-9094-4ecc-8d39-370a8844467e",
+              "name": "geminiModel",
+              "value": "gemini-3.5-flash-lite",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8861bc62-39c5-4a17-b042-c444d8be8855",
+      "name": "Get last 24h numbers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "notes": "Header Auth credential 'Northern Trails API key': Name = Authorization, Value = Bearer <N8N_SERVICE_TOKEN>",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/summary?hours=24",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      }
+    },
+    {
+      "id": "2b38fc00-d608-4056-9c68-325c66be4995",
+      "name": "Build prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const s = $('Get last 24h numbers').first().json.data;\nconst pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-US');\n// Plain version: used as-is if the AI is down, and given to the AI as the only facts it may use.\nconst facts = [\n  `New requests (last 24h): ${s.newRequests.total} (pending ${s.newRequests.byStatus.pending}, approved ${s.newRequests.byStatus.approved}, declined ${s.newRequests.byStatus.declined}, contacted ${s.newRequests.byStatus.contacted})`,\n  `Approved in last 24h: ${s.approved.requests} requests, ${s.approved.seatsSold} seats sold, about ${pkr(s.approved.estimatedValuePKR)}`,\n  `Still pending: ${s.pending.total} (${s.pending.waitingOver2h} waiting over 2 hours)`,\n  `Most requested trips: ${s.topTrips.length ? s.topTrips.map((t) => `${t.title} (${t.requests})`).join(', ') : 'none'}`,\n  `Questions the chatbot could not answer: ${s.unansweredQuestions.count}${s.unansweredQuestions.top.length ? ' (e.g. ' + s.unansweredQuestions.top.map((q) => `\"${q.question}\"`).join(', ') + ')' : ''}`,\n  `Reviews waiting for approval: ${s.reviewsWaitingApproval}`,\n  `Departures with 3 or fewer seats: ${s.lowSeatDepartures.length ? s.lowSeatDepartures.map((d) => `${d.trip} ${new Date(d.startDate).toDateString()} (${d.seatsLeft} left)`).join(', ') : 'none'}`,\n];\nconst prompt = `You write the morning note for the owner of Northern Trails, a small tour company in northern Pakistan.\nWrite a friendly summary in simple English, under 120 words, as a few short lines (Telegram, plain text, no markdown, at most 3 emojis).\nStart with the most important thing. End with one suggested action for today.\nUse ONLY the facts below. Never invent numbers, prices, names or dates. If a number is 0, say it briefly or skip it.\n\nFACTS:\n${facts.join('\\n')}`;\nreturn [{ json: {\n  fallbackText: '☀️ Good morning! Last 24 hours:\\n\\n' + facts.map((f) => '• ' + f).join('\\n'),\n  geminiBody: { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 400 } },\n} }];\n"
+      }
+    },
+    {
+      "id": "65eb65d5-1d24-4684-93df-3f38be124c4e",
+      "name": "Ask Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "notes": "Header Auth credential 'Gemini API key': Name = x-goog-api-key, Value = your free key from aistudio.google.com. If this fails, the plain summary is sent instead.",
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Config').first().json.geminiModel }}:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.geminiBody) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "ab69d7a6-7fff-4b72-8833-7ceaaa9cce6f",
+      "name": "Pick AI text or fallback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst r = $input.first().json || {};\nconst ai = (r.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();\nconst text = ai ? ai + '\\n\\n(AI summary · numbers from the website database)' : $('Build prompt').first().json.fallbackText;\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text } }];\n"
+      }
+    },
+    {
+      "id": "cfbdb4d2-9253-453e-b404-0d0c0cf4ea28",
+      "name": "Telegram the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every morning 8 AM": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Get last 24h numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get last 24h numbers": {
+      "main": [
+        [
+          {
+            "node": "Build prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build prompt": {
+      "main": [
+        [
+          {
+            "node": "Ask Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Gemini": {
+      "main": [
+        [
+          {
+            "node": "Pick AI text or fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick AI text or fallback": {
+      "main": [
+        [
+          {
+            "node": "Telegram the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

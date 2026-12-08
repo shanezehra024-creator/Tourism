@@ -1,0 +1,141 @@
+{
+  "name": "NT 9 (optional) · New review → owner approves",
+  "nodes": [
+    {
+      "id": "6dde1358-f331-4a87-a1b0-30e6e4c8a772",
+      "name": "New review webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "128ba0d0-e188-4cdd-8173-a585ff87de16",
+      "notes": "Header Auth credential: Name = x-n8n-secret, Value = the same N8N_SECRET as server/.env",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "northern-trails/review-created",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "42d26915-3a07-4237-8885-5c22e7fe3e05",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "notes": "Edit these values once after importing.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "19c1c8e2-f6c6-47be-9b4d-4a21f3023cbe",
+              "name": "ownerTelegramChatId",
+              "value": "PASTE_OWNER_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "496dfd05-79b9-4e24-b27d-fe4d4740d0da",
+              "name": "ownerEmail",
+              "value": "owner@example.com",
+              "type": "string"
+            },
+            {
+              "id": "83f06bb2-35cb-4d9f-963a-2d923531217f",
+              "name": "fromEmail",
+              "value": "Northern Trails <yourgmail@gmail.com>",
+              "type": "string"
+            },
+            {
+              "id": "900b7319-0d9e-4783-8a69-80da9ba91a1a",
+              "name": "apiBaseUrl",
+              "value": "http://localhost:5000",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f6a4c7b5-c94d-49a8-bb4b-0d5cdeef2b74",
+      "name": "Build alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('New review webhook').first().json.body.data;\nreturn [{ json: { chatId: cfg.ownerTelegramChatId,\n  text: `⭐ New ${d.rating}-star review from ${d.authorName}:\\n\"${d.comment}\"\\n\\nApprove it to show it on the site: ${d.adminUrl}` } }];\n"
+      }
+    },
+    {
+      "id": "751f8ff2-e512-42fc-b78a-b87c6e3b25e4",
+      "name": "Telegram the owner",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New review webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Build alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build alert": {
+      "main": [
+        [
+          {
+            "node": "Telegram the owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

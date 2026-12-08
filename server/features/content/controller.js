@@ -5,6 +5,7 @@ import TeamMember from "../../models/TeamMember.js";
 import { ok, fail, asyncHandler } from "../../utils/respond.js";
 import { businessIdFor } from "../../utils/business.js";
 import { answer } from "./chat.js";
+import { onChatMessage } from "../automation/hooks.js";
 
 // GET /api/faqs
 export const getFaqs = asyncHandler(async (req, res) => {
@@ -37,7 +38,10 @@ export const chat = asyncHandler(async (req, res) => {
   const message = req.body?.message;
   if (typeof message !== "string" || !message.trim()) return fail(res, "Message is required", 400);
   if (message.length > 500) return fail(res, "Message is too long (max 500 characters)", 400);
-  return ok(res, await answer(message));
+  const { reply, handedOff } = await answer(message);
+  // n8n: unanswered questions go to the FAQ-suggestion list; night messages count as after-hours
+  onChatMessage({ question: message, answered: !handedOff, businessId: businessIdFor(req), channel: "web" });
+  return ok(res, { reply });
 });
 
 // PUT /api/admin/notice   body: { message, isActive }   (login required)

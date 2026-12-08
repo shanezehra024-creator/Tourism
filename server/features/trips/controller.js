@@ -9,6 +9,7 @@ import GalleryImage from "../../models/GalleryImage.js";
 import { ok, fail } from "../../utils/respond.js";
 import { businessIdFor } from "../../utils/business.js";
 import { calculatePricePerPerson } from "../../utils/pricing.js";
+import { onReviewCreated } from "../automation/hooks.js";
 
 // Fields the trip LIST does not need (kept for the detail page only).
 const LIST_HIDE = "-businessId -__v -overview -itinerary -faqs -inclusions -exclusions";
@@ -139,6 +140,7 @@ export async function createReview(req, res) {
     if (!(await Trip.exists({ _id: rawTripId, businessId: businessIdFor(req) }))) return fail(res, "Trip not found", 404);
     tripId = rawTripId;
   }
-  await Review.create({ businessId: businessIdFor(req), tripId, authorName, authorRole, rating, comment, isApproved: false });
+  const review = await Review.create({ businessId: businessIdFor(req), tripId, authorName, authorRole, rating, comment, isApproved: false });
+  onReviewCreated(review); // n8n: tell the owner there is a review to approve
   return ok(res, { message: "Thank you! Your review will appear once the owner approves it." }, 201);
 }
