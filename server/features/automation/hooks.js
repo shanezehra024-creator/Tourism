@@ -6,6 +6,7 @@ import Departure from "../../models/Departure.js";
 import Settings from "../../models/Settings.js";
 import FaqSuggestion from "../../models/FaqSuggestion.js";
 import { notifyAutomation, whatsAppLink, isAfterHours } from "../../utils/automation.js";
+import { whatsappOwnerNewRequest, whatsappCustomerStatus } from "../whatsapp/notify.js";
 
 const safe = (name, fn) =>
   Promise.resolve()
@@ -55,15 +56,18 @@ export async function requestPayload(request) {
 
 // 1) after a booking request is saved
 export const onRequestCreated = (request) =>
-  safe("request.created", async () =>
-    notifyAutomation("request.created", await requestPayload(request), { businessId: request.businessId || "main" })
-  );
+  safe("request.created", async () => {
+    const data = await requestPayload(request);
+    whatsappOwnerNewRequest(data); // WhatsApp via WAHA, if set up (never throws)
+    return notifyAutomation("request.created", data, { businessId: request.businessId || "main" });
+  });
 
 // 3) after an admin changes a request's status
 export const onRequestStatusChanged = (request, previousStatus) =>
   safe("request.status_changed", async () => {
     if (previousStatus === request.status) return null;
     const data = { ...(await requestPayload(request)), previousStatus };
+    whatsappCustomerStatus(data); // WhatsApp via WAHA, if set up (never throws)
     return notifyAutomation("request.status_changed", data, { businessId: request.businessId || "main" });
   });
 

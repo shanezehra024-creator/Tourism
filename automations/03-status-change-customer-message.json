@@ -95,7 +95,7 @@
     },
     {
       "id": "0f0574d6-d71f-4db5-ae7d-882012d938a6",
-      "name": "WhatsApp / SMS (later)",
+      "name": "SMS (optional, off)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -103,7 +103,7 @@
         380
       ],
       "disabled": true,
-      "notes": "Placeholder: when sir provides the WhatsApp Cloud API or SMS API, put its URL and key here and enable it.",
+      "notes": "Leave this off. WhatsApp to the customer is now sent by the server itself through WAHA (docs/WHATSAPP_WAHA_SETUP.md). Only use this node for an SMS service, or you would send the customer two messages.",
       "parameters": {
         "method": "POST",
         "url": "https://example.invalid/send-message",
@@ -182,7 +182,7 @@
             "index": 0
           },
           {
-            "node": "WhatsApp / SMS (later)",
+            "node": "SMS (optional, off)",
             "type": "main",
             "index": 0
           }

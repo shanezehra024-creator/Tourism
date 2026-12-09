@@ -1,0 +1,20 @@
+# WAHA (WhatsApp HTTP API) for Northern Trails. Start it with:  docker compose up -d
+# Fill in waha.env first (copy waha.env.example to waha.env). See docs/WHATSAPP_WAHA_SETUP.md.
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: northern-trails-waha
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: waha.env
+    environment:
+      # Keep the WhatsApp login after a restart, so you scan the QR code only once.
+      WHATSAPP_RESTART_ALL_SESSIONS: "True"
+      WHATSAPP_START_SESSION: "default"
+      # Only the events our server needs.
+      WHATSAPP_HOOK_EVENTS: "message.any"
+    volumes:
+      - waha_sessions:/app/.sessions
+volumes:
+  waha_sessions:

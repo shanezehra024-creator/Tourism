@@ -7,7 +7,7 @@ with a read-only key. n8n sends the Telegram messages, emails and the AI summary
 |---|---|---|
 | `01-new-request-owner-alert.json` | `request.created` | Owner gets a Telegram message with the details and a one-tap WhatsApp link (email node included, switched off) |
 | `02-pending-request-reminder.json` | every hour | Requests still **pending** after 2 hours get a reminder, until someone approves, declines or marks them contacted. Silent 22:00 to 08:00 |
-| `03-status-change-customer-message.json` | `request.status_changed` | Approved / declined: the customer gets an email. No email on file: the owner gets the WhatsApp link instead. WhatsApp/SMS node ready but off (waiting for sir's API) |
+| `03-status-change-customer-message.json` | `request.status_changed` | Approved / declined: the customer gets an email. No email on file: the owner gets the WhatsApp link instead. WhatsApp to the customer is sent by the server via WAHA (see `docs/WHATSAPP_WAHA_SETUP.md`); SMS node ready but off |
 | `04-daily-ai-summary.json` | 8:00 every morning | Reads `/api/automation/summary`, Gemini writes a short note, Telegram to owner. If the AI fails, the plain numbers are sent |
 | `05-chat-handoff-faq-suggestion.json` | `chat.handoff` + 19:00 daily | Each unanswered chatbot question is saved on the server (repeats are counted) and the owner is pinged. Evening list of all open ones. Owner approves → it becomes a FAQ entry |
 | `08-optional-low-seats-alert.json` | `departure.low_seats` | 3 or fewer seats left → owner alert (Telegram channel post included, off) |
