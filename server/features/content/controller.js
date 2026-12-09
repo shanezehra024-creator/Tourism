@@ -38,9 +38,10 @@ export const chat = asyncHandler(async (req, res) => {
   const message = req.body?.message;
   if (typeof message !== "string" || !message.trim()) return fail(res, "Message is required", 400);
   if (message.length > 500) return fail(res, "Message is too long (max 500 characters)", 400);
-  const { reply, handedOff } = await answer(message);
+  const businessId = businessIdFor(req);
+  const { reply, handedOff, language } = await answer(message, { businessId });
   // n8n: unanswered questions go to the FAQ-suggestion list; night messages count as after-hours
-  onChatMessage({ question: message, answered: !handedOff, businessId: businessIdFor(req), channel: "web" });
+  onChatMessage({ question: message, answered: !handedOff, businessId, channel: "web", language });
   return ok(res, { reply });
 });
 
