@@ -12,6 +12,7 @@ import bookingsRoutes from "./features/bookings/routes.js";
 import tripsRoutes from "./features/trips/routes.js";
 import uploadRoutes from "./features/uploads/routes.js";
 import automationRoutes from "./features/automation/routes.js";
+import chatwootRoutes from "./features/chatwoot/routes.js";
 
 // Some home networks block the DNS lookup Atlas needs (querySrv ECONNREFUSED).
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
@@ -30,6 +31,7 @@ app.use("/api", bookingsRoutes);
 app.use("/api", tripsRoutes);
 app.use("/api", uploadRoutes);
 app.use("/api", automationRoutes); // n8n: /api/automation/* (read-only key) + /api/admin/faq-suggestions
+app.use("/api", chatwootRoutes); // Chatwoot live chat (optional): /api/chatwoot/config + /api/chatwoot/webhook
 app.use("/api", notFound);
 serveClient(app);
 app.use(errorHandler);

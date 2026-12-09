@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { sendChatMessage } from "../contentApi.js";
 import { useSettings } from "../useSettings.js";
+import { useChatwoot } from "../useChatwoot.js";
 import "../content.css";
 
 const WELCOME = "Hi! I can help with trips, prices and booking. What would you like to know?";
@@ -9,6 +10,7 @@ const CHIPS = ["Tour packages", "How to book?", "Prices"];
 
 // Floating chat bubble + window. No props. Talks to POST /api/chat through sendChatMessage().
 // Today the server answers from your FAQs (rule-based); the AI swap happens on the server only.
+// If Chatwoot is set up in server/.env, the Chatwoot bubble is used instead and this widget stays hidden.
 export default function ChatWidget() {
   const isAdmin = useLocation().pathname.startsWith("/admin");
   const { whatsapp } = useSettings();
@@ -19,6 +21,7 @@ export default function ChatWidget() {
   const listRef = useRef(null);
   const inputRef = useRef(null);
   const nextId = useRef(1);
+  const chatMode = useChatwoot(isAdmin);
 
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
@@ -28,7 +31,7 @@ export default function ChatWidget() {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
 
-  if (isAdmin) return null;
+  if (isAdmin || chatMode !== "own") return null;
 
   const add = (from, text) => setMessages((m) => [...m, { id: nextId.current++, from, text }]);
 
