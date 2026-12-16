@@ -34,12 +34,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "ac086806-a801-4c7e-8b21-7907f3991186",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "3e103189-ba98-4776-b795-511d0ba00c3c",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -72,24 +66,29 @@
         300
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config').first().json;\nconst e = $('New request webhook').first().json.body;\nconst d = e.data;\nconst pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-US');\nconst lines = [\n  '🧳 New booking request',\n  '',\n  `👤 ${d.customerName} (${d.groupSize} ${d.groupSize === 1 ? 'person' : 'people'})`,\n  `🗺️ ${d.trip.title}${d.departure ? ' · ' + d.departure.startDateText + ' (' + d.departure.seatsLeft + ' seats left)' : ''}`,\n  d.estimatedTotal ? `💰 about ${pkr(d.estimatedTotal)} (${pkr(d.estimatedPricePerPerson)} per person)` : null,\n  `📞 ${d.phone}${d.email ? ' · ' + d.email : ''}`,\n  d.notes ? `📝 ${d.notes}` : null,\n  '',\n  d.whatsappLink ? `WhatsApp them in one tap: ${d.whatsappLink}` : null,\n  `Approve or decline: ${d.adminUrl}`,\n].filter((l) => l !== null);\nreturn [{ json: {\n  chatId: cfg.ownerTelegramChatId,\n  to: cfg.ownerEmail, from: cfg.fromEmail,\n  subject: `New request: ${d.customerName}, ${d.trip.title}`,\n  text: lines.join('\\n'),\n} }];\n"
+        "jsCode": "const cfg = $('Config').first().json;\nconst e = $('New request webhook').first().json.body;\nconst d = e.data;\nconst pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-US');\nconst lines = [\n  '🧳 New booking request',\n  '',\n  `👤 ${d.customerName} (${d.groupSize} ${d.groupSize === 1 ? 'person' : 'people'})`,\n  `🗺️ ${d.trip.title}${d.departure ? ' · ' + d.departure.startDateText + ' (' + d.departure.seatsLeft + ' seats left)' : ''}`,\n  d.estimatedTotal ? `💰 about ${pkr(d.estimatedTotal)} (${pkr(d.estimatedPricePerPerson)} per person)` : null,\n  `📞 ${d.phone}${d.email ? ' · ' + d.email : ''}`,\n  d.notes ? `📝 ${d.notes}` : null,\n  '',\n  d.whatsappLink ? `WhatsApp them in one tap: ${d.whatsappLink}` : null,\n  `Approve or decline: ${d.adminUrl}`,\n].filter((l) => l !== null);\nreturn [{ json: {\n  to: cfg.ownerEmail, from: cfg.fromEmail,\n  subject: `New request: ${d.customerName}, ${d.trip.title}`,\n  text: lines.join('\\n'),\n} }];\n"
       }
     },
     {
       "id": "e5cd5e16-4970-41aa-8570-d252fdd2910e",
-      "name": "Telegram the owner",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         660,
         220
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
     },
@@ -141,7 +140,7 @@
       "main": [
         [
           {
-            "node": "Telegram the owner",
+            "node": "Send to Chatwoot",
             "type": "main",
             "index": 0
           },

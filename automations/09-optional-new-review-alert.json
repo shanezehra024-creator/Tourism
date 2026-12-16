@@ -34,12 +34,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "19c1c8e2-f6c6-47be-9b4d-4a21f3023cbe",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "496dfd05-79b9-4e24-b27d-fe4d4740d0da",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -72,24 +66,29 @@
         300
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('New review webhook').first().json.body.data;\nreturn [{ json: { chatId: cfg.ownerTelegramChatId,\n  text: `⭐ New ${d.rating}-star review from ${d.authorName}:\\n\"${d.comment}\"\\n\\nApprove it to show it on the site: ${d.adminUrl}` } }];\n"
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('New review webhook').first().json.body.data;\nreturn [{ json: {\n  text: `⭐ New ${d.rating}-star review from ${d.authorName}:\\n\"${d.comment}\"\\n\\nApprove it to show it on the site: ${d.adminUrl}` } }];\n"
       }
     },
     {
       "id": "751f8ff2-e512-42fc-b78a-b87c6e3b25e4",
-      "name": "Telegram the owner",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         660,
         300
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
     }
@@ -121,7 +120,7 @@
       "main": [
         [
           {
-            "node": "Telegram the owner",
+            "node": "Send to Chatwoot",
             "type": "main",
             "index": 0
           }

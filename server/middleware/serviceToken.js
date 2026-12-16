@@ -15,9 +15,15 @@ const sameText = (a, b) => {
 };
 
 export function requireServiceToken(req, res, next) {
+  if (req.method !== "GET") return fail(res, "The automation key is read-only", 405);
+  return checkServiceToken(req, res, next);
+}
+
+// Same key check without the GET-only rule. Used ONLY by POST /api/automation/notify-team,
+// which changes no data: it just delivers a message to the team's Chatwoot inbox.
+export function checkServiceToken(req, res, next) {
   const expected = process.env.N8N_SERVICE_TOKEN || "";
   if (expected.length < 32) return fail(res, "Automation API is switched off", 503);
-  if (req.method !== "GET") return fail(res, "The automation key is read-only", 405);
 
   const header = req.get("authorization") || "";
   const token = header.startsWith("Bearer ") ? header.slice(7).trim() : "";

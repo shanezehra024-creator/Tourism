@@ -34,12 +34,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "ba79ac01-f35d-4c6e-abcc-ffb01dda3131",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "c496decf-caa3-448d-a6fe-2f65e5db280a",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -55,12 +49,6 @@
               "id": "3971f6b6-23b5-4992-a18e-99fea945c20e",
               "name": "apiBaseUrl",
               "value": "http://localhost:5000",
-              "type": "string"
-            },
-            {
-              "id": "8e85ae68-fa23-4cf8-9167-e83d27ed3597",
-              "name": "publicChannelId",
-              "value": "@your_channel",
               "type": "string"
             }
           ]
@@ -78,46 +66,31 @@
         300
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Low seats webhook').first().json.body.data;\nreturn [{ json: {\n  chatId: cfg.ownerTelegramChatId,\n  channelId: cfg.publicChannelId,\n  text: `🔥 Only ${d.seatsLeft} seat${d.seatsLeft === 1 ? '' : 's'} left: ${d.trip.title}, ${d.startDateText}.`,\n} }];\n"
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Low seats webhook').first().json.body.data;\nreturn [{ json: {\n  text: `🔥 Only ${d.seatsLeft} seat${d.seatsLeft === 1 ? '' : 's'} left: ${d.trip.title}, ${d.startDateText}.`,\n} }];\n"
       }
     },
     {
       "id": "bb8e4bc4-d27f-47a1-8717-b0db57b75e7f",
-      "name": "Telegram the owner",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         660,
         220
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
-    },
-    {
-      "id": "219b359c-e1e0-4365-a879-70378bf44ecf",
-      "name": "Post to Telegram channel",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        660,
-        400
-      ],
-      "parameters": {
-        "chatId": "={{ $json.channelId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
-        }
-      },
-      "disabled": true,
-      "notes": "Optional: add the bot as admin of your public channel, set publicChannelId in Config, then enable."
     }
   ],
   "connections": {
@@ -147,12 +120,7 @@
       "main": [
         [
           {
-            "node": "Telegram the owner",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Post to Telegram channel",
+            "node": "Send to Chatwoot",
             "type": "main",
             "index": 0
           }

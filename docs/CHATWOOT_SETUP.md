@@ -65,3 +65,33 @@ How it behaves:
 - If the bot or the server has a problem, the chat is handed to your team, so no visitor is left waiting.
 
 If Settings > Bots is missing from your Chatwoot plan, skip Part 2. Part 1 still works.
+
+## Part 3: Get the n8n alerts in Chatwoot instead of Telegram
+
+The n8n workflows (new booking request, pending reminder, daily summary, unanswered chatbot questions,
+low seats, new review) now send their alerts to Chatwoot. Each alert opens as a new conversation in a
+**Website alerts** inbox, assigned to you. You can reply to it as a note, resolve it when it's handled, and search it later.
+
+1. In Chatwoot, click your avatar (bottom left) > **Profile settings**. Scroll to **Access Token** and copy it.
+   Use an administrator's account, because the first alert creates the "Website alerts" inbox.
+2. Add these lines to `server\.env` (keep `CHATWOOT_BASE_URL` from Part 1), then restart the server:
+   ```
+   CHATWOOT_API_TOKEN=paste-your-access-token
+   ```
+3. In n8n, import the updated workflow files from the `automations` folder (or open the existing ones and replace them).
+   In each **Send to Chatwoot** node, pick the **Northern Trails API key** credential (the same one the other nodes use).
+   If n8n runs in Docker, the **Config** node's `apiBaseUrl` must be `http://host.docker.internal:5000`.
+   You can delete the old Telegram credential.
+4. **Check it works:** in PowerShell, run (put your own `N8N_SERVICE_TOKEN` in place of YOUR_SERVICE_TOKEN):
+   ```
+   Invoke-RestMethod -Method Post -Uri http://localhost:5000/api/automation/notify-team -Headers @{Authorization="Bearer YOUR_SERVICE_TOKEN"} -ContentType "application/json" -Body '{"text":"Test alert from Northern Trails"}'
+   ```
+   A **Website alerts** inbox appears in Chatwoot with the test message in it. Then make a test booking request on
+   the website, and the n8n alert shows up there as well.
+5. To get alerts on your phone, install the Chatwoot app (Android or iPhone) and sign in. Then go to
+   **Profile settings > Notifications** and make sure push notifications are on for
+   "A conversation is assigned to you" and "A new conversation is created".
+
+If your Chatwoot plan doesn't allow an extra inbox, alerts go to your website chat inbox instead.
+To choose a specific inbox, add `CHATWOOT_ALERTS_INBOX_ID=` with the number from that inbox's address in Chatwoot
+(`.../settings/inboxes/12` means 12).

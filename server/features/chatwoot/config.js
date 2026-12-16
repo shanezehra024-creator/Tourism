@@ -3,6 +3,7 @@
 //   CHATWOOT_WEBSITE_TOKEN  from Chatwoot: Settings > Inboxes > (your website inbox) > Configuration
 //   CHATWOOT_BOT_TOKEN      optional: the Agent Bot's access token, so our bot answers first in Chatwoot
 //   CHATWOOT_WEBHOOK_KEY    optional: any long random text, also put at the end of the bot's webhook URL (?key=...)
+//   CHATWOOT_API_TOKEN      optional: your own Access Token (Profile settings), for team alerts from n8n (see alerts.js)
 const clean = (v) => String(v || "").trim();
 
 export const chatwootConfig = () => ({
@@ -11,6 +12,8 @@ export const chatwootConfig = () => ({
   botToken: clean(process.env.CHATWOOT_BOT_TOKEN),
   webhookKey: clean(process.env.CHATWOOT_WEBHOOK_KEY),
   accountId: clean(process.env.CHATWOOT_ACCOUNT_ID),
+  apiToken: clean(process.env.CHATWOOT_API_TOKEN),
+  alertsInboxId: clean(process.env.CHATWOOT_ALERTS_INBOX_ID),
   timeoutMs: Number(process.env.CHATWOOT_TIMEOUT_MS) || 8000,
 });
 

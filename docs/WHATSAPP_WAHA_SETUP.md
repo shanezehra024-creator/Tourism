@@ -103,7 +103,7 @@ WHATSAPP_BOT=off                # don't answer incoming WhatsApp messages
 To switch WhatsApp off completely, empty `WAHA_URL` and restart. To stop WAHA itself: `docker compose down` in the `waha` folder.
 
 If you also use the n8n automations: workflow 3 still emails customers who gave an email, which is fine alongside WhatsApp.
-Its "SMS" node should stay off. Its Telegram note "customer has no email, so they were not told" is no longer true when WhatsApp is on.
+Its "SMS" node should stay off. Its Chatwoot note "customer has no email, so they were not told" is no longer true when WhatsApp is on.
 
 ## When the site goes online
 

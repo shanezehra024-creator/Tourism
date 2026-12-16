@@ -34,12 +34,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "e3bc82ae-e15d-4894-88c3-1d9a4f6f4667",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "f2f5c045-53a9-4435-b8e8-7d4f52fc841c",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -76,12 +70,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "11ea45d6-bbad-427d-8e21-3b07eb3ed1c9",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "e9c40b68-6a50-41b9-a46c-ea56f34a5c94",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -114,24 +102,29 @@
         200
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Chat handoff webhook').first().json.body.data;\nconst lines = [\n  `❓ The chatbot couldn't answer${d.timesAsked > 1 ? ` (asked ${d.timesAsked} times)` : ''}:`,\n  `\"${d.question}\"`,\n  '',\n  d.afterHours ? '🌙 Asked after office hours.' : null,\n  'It is saved in FAQ suggestions. Write an answer and approve it, and the chatbot will know it next time:',\n  d.adminUrl,\n].filter((l) => l !== null);\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text: lines.join('\\n') } }];\n"
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Chat handoff webhook').first().json.body.data;\nconst lines = [\n  `❓ The chatbot couldn't answer${d.timesAsked > 1 ? ` (asked ${d.timesAsked} times)` : ''}:`,\n  `\"${d.question}\"`,\n  '',\n  d.afterHours ? '🌙 Asked after office hours.' : null,\n  'It is saved in FAQ suggestions. Write an answer and approve it, and the chatbot will know it next time:',\n  d.adminUrl,\n].filter((l) => l !== null);\nreturn [{ json: { text: lines.join('\\n') } }];\n"
       }
     },
     {
       "id": "21df7317-682a-4cc9-961c-04f9316f775c",
-      "name": "Telegram the owner",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         660,
         200
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
     },
@@ -184,24 +177,29 @@
         480
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config (evening)').first().json;\nconst items = $('Get open suggestions').first().json.data?.items || [];\nif (items.length === 0) return [];\nconst lines = [`📋 ${items.length} FAQ suggestion${items.length > 1 ? 's' : ''} waiting for your answer:`, ''];\nitems.slice(0, 15).forEach((s, i) => lines.push(`${i + 1}. \"${s.question}\"${s.timesAsked > 1 ? ` ×${s.timesAsked}` : ''}`));\nlines.push('', 'Approve them in the admin panel → FAQ suggestions.');\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text: lines.join('\\n') } }];\n"
+        "jsCode": "const cfg = $('Config (evening)').first().json;\nconst items = $('Get open suggestions').first().json.data?.items || [];\nif (items.length === 0) return [];\nconst lines = [`📋 ${items.length} FAQ suggestion${items.length > 1 ? 's' : ''} waiting for your answer:`, ''];\nitems.slice(0, 15).forEach((s, i) => lines.push(`${i + 1}. \"${s.question}\"${s.timesAsked > 1 ? ` ×${s.timesAsked}` : ''}`));\nlines.push('', 'Approve them in the admin panel → FAQ suggestions.');\nreturn [{ json: { text: lines.join('\\n') } }];\n"
       }
     },
     {
       "id": "9eabe57a-1d0b-4fa9-93ae-990a710dfa29",
-      "name": "Telegram the list",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send list to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         880,
         480
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config (evening)').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
     }
@@ -233,7 +231,7 @@
       "main": [
         [
           {
-            "node": "Telegram the owner",
+            "node": "Send to Chatwoot",
             "type": "main",
             "index": 0
           }
@@ -277,7 +275,7 @@
       "main": [
         [
           {
-            "node": "Telegram the list",
+            "node": "Send list to Chatwoot",
             "type": "main",
             "index": 0
           }

@@ -1,16 +1,16 @@
 # n8n automations for Northern Trails
 
 The website stays the boss: it only **tells n8n that something happened** (a webhook) and lets n8n **read numbers back**
-with a read-only key. n8n sends the Telegram messages, emails and the AI summary. If n8n is off, the site works exactly as before.
+with a read-only key. n8n builds the alerts, emails and the AI summary, and team alerts land in **Chatwoot** (the same inbox as your website chats). If n8n is off, the site works exactly as before.
 
 | File | When | What happens |
 |---|---|---|
-| `01-new-request-owner-alert.json` | `request.created` | Owner gets a Telegram message with the details and a one-tap WhatsApp link (email node included, switched off) |
+| `01-new-request-owner-alert.json` | `request.created` | Owner gets a Chatwoot alert with the details and a one-tap WhatsApp link (email node included, switched off) |
 | `02-pending-request-reminder.json` | every hour | Requests still **pending** after 2 hours get a reminder, until someone approves, declines or marks them contacted. Silent 22:00 to 08:00 |
 | `03-status-change-customer-message.json` | `request.status_changed` | Approved / declined: the customer gets an email. No email on file: the owner gets the WhatsApp link instead. WhatsApp to the customer is sent by the server via WAHA (see `docs/WHATSAPP_WAHA_SETUP.md`); SMS node ready but off |
-| `04-daily-ai-summary.json` | 8:00 every morning | Reads `/api/automation/summary`, Gemini writes a short note, Telegram to owner. If the AI fails, the plain numbers are sent |
+| `04-daily-ai-summary.json` | 8:00 every morning | Reads `/api/automation/summary`, Gemini writes a short note, sent to Chatwoot. If the AI fails, the plain numbers are sent |
 | `05-chat-handoff-faq-suggestion.json` | `chat.handoff` + 19:00 daily | Each unanswered chatbot question is saved on the server (repeats are counted) and the owner is pinged. Evening list of all open ones. Owner approves → it becomes a FAQ entry |
-| `08-optional-low-seats-alert.json` | `departure.low_seats` | 3 or fewer seats left → owner alert (Telegram channel post included, off) |
+| `08-optional-low-seats-alert.json` | `departure.low_seats` | 3 or fewer seats left → owner alert in Chatwoot |
 | `09-optional-new-review-alert.json` | `review.created` | New review → owner approves it |
 
 Times are Pakistan time (each workflow has timezone `Asia/Karachi`).
@@ -45,16 +45,21 @@ Open http://localhost:5678 and make the owner account (local only). Docker works
 | Northern Trails webhook secret | Header Auth | Name `x-n8n-secret`, Value = `N8N_SECRET` |
 | Northern Trails API key | Header Auth | Name `Authorization`, Value = `Bearer ` + `N8N_SERVICE_TOKEN` |
 | Gemini API key | Header Auth | Name `x-goog-api-key`, Value = free key from https://aistudio.google.com |
-| Telegram bot | Telegram API | Token from **@BotFather** (`/newbot`) |
 | Gmail SMTP | SMTP | `smtp.gmail.com`, port 465, SSL on, your Gmail + a Gmail **app password** |
 
-Owner's Telegram chat id: send any message to your new bot, then open
-`https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `message.chat.id`.
+Team alerts go to **Chatwoot**, not Telegram. The "Send to Chatwoot" nodes call the website server
+(`POST /api/automation/notify-team`) with the same **Northern Trails API key** credential, and the server puts each alert
+in Chatwoot as a new conversation in a **Website alerts** inbox, assigned to you. Add to `server/.env`:
+```
+CHATWOOT_BASE_URL=https://app.chatwoot.com
+CHATWOOT_API_TOKEN=your Access Token from Chatwoot > avatar (bottom left) > Profile settings
+```
+The inbox and a "Northern Trails website" contact are made on the first alert. Full steps: `docs/CHATWOOT_SETUP.md`, Part 3.
 
 ## 4. Import
 Workflows → **Import from file** → pick each JSON. In each workflow:
-1. Open the **Config** node and fill in `ownerTelegramChatId`, `ownerEmail`, `fromEmail` (and `geminiModel` in workflow 4 if you want another model).
-2. Click every node with a red warning and pick the credential from the table above.
+1. Open the **Config** node and fill in `ownerEmail`, `fromEmail`, and `apiBaseUrl` (`http://host.docker.internal:5000` when n8n runs in Docker) (and `geminiModel` in workflow 4 if you want another model).
+2. Click every node with a red warning and pick the credential from the table above (the **Send to Chatwoot** nodes use **Northern Trails API key**).
 3. Save and switch it **Active**.
 
 Webhook addresses (the server builds them from `N8N_WEBHOOK_URL` + the event name with dots turned into dashes):
@@ -68,8 +73,12 @@ A wrong secret gets a 403 from n8n. Read API check:
 ```
 curl http://localhost:5000/api/automation/summary -H "Authorization: Bearer YOUR_SERVICE_TOKEN"
 ```
+Chatwoot alert check (a test alert should appear in Chatwoot's **Website alerts** inbox):
+```
+curl -X POST http://localhost:5000/api/automation/notify-team -H "Authorization: Bearer YOUR_SERVICE_TOKEN" -H "Content-Type: application/json" -d "{\"text\":\"Test alert from Northern Trails\"}"
+```
 
 ## Notes
-- n8n only ever gets a **read-only** key; approving FAQ suggestions, requests and reviews stays in the admin panel with the normal login.
+- n8n only ever gets a **read-only** key (its one POST, `/notify-team`, only delivers a message to Chatwoot and changes no data); approving FAQ suggestions, requests and reviews stays in the admin panel with the normal login.
 - The AI in workflow 4 only rewrites numbers the server gave it; the prompt forbids inventing anything.
 - `chat.after_hours` events are already sent by the server; the morning digest for them (optional item 6) is not built yet.

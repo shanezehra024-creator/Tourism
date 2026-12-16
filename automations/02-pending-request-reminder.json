@@ -35,12 +35,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "0c059cca-12af-4690-a1fe-0b612dbeeaeb",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "d3223c96-30f3-4664-8a10-b706f9618475",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -103,24 +97,29 @@
         300
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config').first().json;\n// Don't wake the owner at night. Requests stay pending, so the first run after quiet hours reminds them.\nconst hour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Karachi' }).format(new Date()));\nconst from = Number(cfg.quietFromHour), until = Number(cfg.quietUntilHour);\nif (hour >= from || hour < until) return [];\n\nconst items = $('Get pending requests').first().json.data?.items || [];\nif (items.length === 0) return []; // nothing waiting: stay silent\n\nconst ago = (m) => (m >= 120 ? Math.floor(m / 60) + 'h' : m + ' min');\nconst lines = [`⏰ ${items.length} booking request${items.length > 1 ? 's are' : ' is'} still waiting`, ''];\nfor (const r of items.slice(0, 10)) {\n  lines.push(`• ${r.customerName}, ${r.trip.title}, ${r.groupSize} ppl, waiting ${ago(r.waitingMinutes)}`);\n  if (r.whatsappLink) lines.push(`  ${r.whatsappLink}`);\n}\nif (items.length > 10) lines.push(`…and ${items.length - 10} more`);\nlines.push('', 'Approve, decline or mark \"contacted\" to stop these reminders: ' + items[0].adminUrl);\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text: lines.join('\\n') } }];\n"
+        "jsCode": "const cfg = $('Config').first().json;\n// Don't wake the owner at night. Requests stay pending, so the first run after quiet hours reminds them.\nconst hour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Karachi' }).format(new Date()));\nconst from = Number(cfg.quietFromHour), until = Number(cfg.quietUntilHour);\nif (hour >= from || hour < until) return [];\n\nconst items = $('Get pending requests').first().json.data?.items || [];\nif (items.length === 0) return []; // nothing waiting: stay silent\n\nconst ago = (m) => (m >= 120 ? Math.floor(m / 60) + 'h' : m + ' min');\nconst lines = [`⏰ ${items.length} booking request${items.length > 1 ? 's are' : ' is'} still waiting`, ''];\nfor (const r of items.slice(0, 10)) {\n  lines.push(`• ${r.customerName}, ${r.trip.title}, ${r.groupSize} ppl, waiting ${ago(r.waitingMinutes)}`);\n  if (r.whatsappLink) lines.push(`  ${r.whatsappLink}`);\n}\nif (items.length > 10) lines.push(`…and ${items.length - 10} more`);\nlines.push('', 'Approve, decline or mark \"contacted\" to stop these reminders: ' + items[0].adminUrl);\nreturn [{ json: { text: lines.join('\\n') } }];\n"
       }
     },
     {
       "id": "64f064e7-4373-4c62-ae13-272ad8a72081",
-      "name": "Telegram the owner",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         880,
         300
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
     }
@@ -163,7 +162,7 @@
       "main": [
         [
           {
-            "node": "Telegram the owner",
+            "node": "Send to Chatwoot",
             "type": "main",
             "index": 0
           }

@@ -34,12 +34,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "b2c6a6a2-65db-4a6e-985c-e64356324d2e",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "87c32fcb-69de-4a03-8fb8-8317a69d93a1",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -123,24 +117,29 @@
         420
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Status changed webhook').first().json.body.data;\nif (!['approved', 'declined'].includes(d.status) || d.email) return [];\nreturn [{ json: { chatId: cfg.ownerTelegramChatId,\n  text: `ℹ️ ${d.customerName} has no email, so they were not told that their ${d.trip.title} request was ${d.status}.\\nWhatsApp them: ${d.whatsappLink}` } }];\n"
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Status changed webhook').first().json.body.data;\nif (!['approved', 'declined'].includes(d.status) || d.email) return [];\nreturn [{ json: {\n  text: `ℹ️ ${d.customerName} has no email, so they were not told that their ${d.trip.title} request was ${d.status}.\\nWhatsApp them: ${d.whatsappLink}` } }];\n"
       }
     },
     {
       "id": "32b73571-959d-4683-8d24-af803e0ccf29",
-      "name": "Telegram the owner",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         680,
         540
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
     }
@@ -193,7 +192,7 @@
       "main": [
         [
           {
-            "node": "Telegram the owner",
+            "node": "Send to Chatwoot",
             "type": "main",
             "index": 0
           }

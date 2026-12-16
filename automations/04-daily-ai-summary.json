@@ -36,12 +36,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "dbde90ea-ac5e-44a6-9941-02d6decea710",
-              "name": "ownerTelegramChatId",
-              "value": "PASTE_OWNER_CHAT_ID",
-              "type": "string"
-            },
-            {
               "id": "eea4a2e8-b60f-40d8-857e-29006d19bb50",
               "name": "ownerEmail",
               "value": "owner@example.com",
@@ -98,7 +92,7 @@
         300
       ],
       "parameters": {
-        "jsCode": "const s = $('Get last 24h numbers').first().json.data;\nconst pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-US');\n// Plain version: used as-is if the AI is down, and given to the AI as the only facts it may use.\nconst facts = [\n  `New requests (last 24h): ${s.newRequests.total} (pending ${s.newRequests.byStatus.pending}, approved ${s.newRequests.byStatus.approved}, declined ${s.newRequests.byStatus.declined}, contacted ${s.newRequests.byStatus.contacted})`,\n  `Approved in last 24h: ${s.approved.requests} requests, ${s.approved.seatsSold} seats sold, about ${pkr(s.approved.estimatedValuePKR)}`,\n  `Still pending: ${s.pending.total} (${s.pending.waitingOver2h} waiting over 2 hours)`,\n  `Most requested trips: ${s.topTrips.length ? s.topTrips.map((t) => `${t.title} (${t.requests})`).join(', ') : 'none'}`,\n  `Questions the chatbot could not answer: ${s.unansweredQuestions.count}${s.unansweredQuestions.top.length ? ' (e.g. ' + s.unansweredQuestions.top.map((q) => `\"${q.question}\"`).join(', ') + ')' : ''}`,\n  `Reviews waiting for approval: ${s.reviewsWaitingApproval}`,\n  `Departures with 3 or fewer seats: ${s.lowSeatDepartures.length ? s.lowSeatDepartures.map((d) => `${d.trip} ${new Date(d.startDate).toDateString()} (${d.seatsLeft} left)`).join(', ') : 'none'}`,\n];\nconst prompt = `You write the morning note for the owner of Northern Trails, a small tour company in northern Pakistan.\nWrite a friendly summary in simple English, under 120 words, as a few short lines (Telegram, plain text, no markdown, at most 3 emojis).\nStart with the most important thing. End with one suggested action for today.\nUse ONLY the facts below. Never invent numbers, prices, names or dates. If a number is 0, say it briefly or skip it.\n\nFACTS:\n${facts.join('\\n')}`;\nreturn [{ json: {\n  fallbackText: '☀️ Good morning! Last 24 hours:\\n\\n' + facts.map((f) => '• ' + f).join('\\n'),\n  geminiBody: { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 400 } },\n} }];\n"
+        "jsCode": "const s = $('Get last 24h numbers').first().json.data;\nconst pkr = (n) => 'PKR ' + Number(n || 0).toLocaleString('en-US');\n// Plain version: used as-is if the AI is down, and given to the AI as the only facts it may use.\nconst facts = [\n  `New requests (last 24h): ${s.newRequests.total} (pending ${s.newRequests.byStatus.pending}, approved ${s.newRequests.byStatus.approved}, declined ${s.newRequests.byStatus.declined}, contacted ${s.newRequests.byStatus.contacted})`,\n  `Approved in last 24h: ${s.approved.requests} requests, ${s.approved.seatsSold} seats sold, about ${pkr(s.approved.estimatedValuePKR)}`,\n  `Still pending: ${s.pending.total} (${s.pending.waitingOver2h} waiting over 2 hours)`,\n  `Most requested trips: ${s.topTrips.length ? s.topTrips.map((t) => `${t.title} (${t.requests})`).join(', ') : 'none'}`,\n  `Questions the chatbot could not answer: ${s.unansweredQuestions.count}${s.unansweredQuestions.top.length ? ' (e.g. ' + s.unansweredQuestions.top.map((q) => `\"${q.question}\"`).join(', ') + ')' : ''}`,\n  `Reviews waiting for approval: ${s.reviewsWaitingApproval}`,\n  `Departures with 3 or fewer seats: ${s.lowSeatDepartures.length ? s.lowSeatDepartures.map((d) => `${d.trip} ${new Date(d.startDate).toDateString()} (${d.seatsLeft} left)`).join(', ') : 'none'}`,\n];\nconst prompt = `You write the morning note for the owner of Northern Trails, a small tour company in northern Pakistan.\nWrite a friendly summary in simple English, under 120 words, as a few short lines (chat message, plain text, no markdown, at most 3 emojis).\nStart with the most important thing. End with one suggested action for today.\nUse ONLY the facts below. Never invent numbers, prices, names or dates. If a number is 0, say it briefly or skip it.\n\nFACTS:\n${facts.join('\\n')}`;\nreturn [{ json: {\n  fallbackText: '☀️ Good morning! Last 24 hours:\\n\\n' + facts.map((f) => '• ' + f).join('\\n'),\n  geminiBody: { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 400 } },\n} }];\n"
       }
     },
     {
@@ -137,24 +131,29 @@
         300
       ],
       "parameters": {
-        "jsCode": "const cfg = $('Config').first().json;\nconst r = $input.first().json || {};\nconst ai = (r.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();\nconst text = ai ? ai + '\\n\\n(AI summary · numbers from the website database)' : $('Build prompt').first().json.fallbackText;\nreturn [{ json: { chatId: cfg.ownerTelegramChatId, text } }];\n"
+        "jsCode": "const cfg = $('Config').first().json;\nconst r = $input.first().json || {};\nconst ai = (r.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();\nconst text = ai ? ai + '\\n\\n(AI summary · numbers from the website database)' : $('Build prompt').first().json.fallbackText;\nreturn [{ json: { text } }];\n"
       }
     },
     {
       "id": "cfbdb4d2-9253-453e-b404-0d0c0cf4ea28",
-      "name": "Telegram the owner",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
+      "name": "Send to Chatwoot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         1320,
         300
       ],
+      "notes": "Puts the alert in your Chatwoot inbox (via the website server). Credential: 'Northern Trails API key' (the same one the other nodes use).",
       "parameters": {
-        "chatId": "={{ $json.chatId }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {
-          "appendAttribution": false,
-          "disable_web_page_preview": true
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBaseUrl }}/api/automation/notify-team",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 15000
         }
       }
     }
@@ -219,7 +218,7 @@
       "main": [
         [
           {
-            "node": "Telegram the owner",
+            "node": "Send to Chatwoot",
             "type": "main",
             "index": 0
           }
