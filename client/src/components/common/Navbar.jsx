@@ -71,8 +71,9 @@ function Tools() {
   );
 }
 
-export default function Navbar({ brandName = "Northern Trails" }) {
+export default function Navbar({ brandName }) {
   const { t } = useLang();
+  const brand = brandName || t("brand.name");
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -127,7 +128,7 @@ export default function Navbar({ brandName = "Northern Trails" }) {
       <header className={`navbar-main ${scrolled ? "is-scrolled" : ""} ${hidden ? "is-hidden" : ""}`} onFocusCapture={() => setHidden(false)}>
         <div className="navbar-pill">
           <div className="navbar-inner">
-            <Link to="/" className="navbar-brand-main">{brandName}</Link>
+            <Link to="/" className="navbar-brand-main">{brand}</Link>
             <button
               ref={toggleRef}
               type="button"
@@ -139,7 +140,7 @@ export default function Navbar({ brandName = "Northern Trails" }) {
             >
               <span aria-hidden="true">☰</span>
             </button>
-            <nav className="nav-panel" aria-label="Main">
+            <nav className="nav-panel" aria-label={t("nav.main")}>
               <MenuItems />
               <Tools />
             </nav>
@@ -152,7 +153,7 @@ export default function Navbar({ brandName = "Northern Trails" }) {
           <div className="nav-backdrop" onClick={() => setMenuOpen(false)} />
           <aside id="nav-drawer" className="nav-drawer" role="dialog" aria-modal="true" aria-label={t("nav.menu")}>
             <div className="nav-drawer-head">
-              <span className="navbar-brand-main">{brandName}</span>
+              <span className="navbar-brand-main">{brand}</span>
               <button ref={closeRef} type="button" className="icon-btn" aria-label={t("nav.close")} onClick={() => setMenuOpen(false)}>
                 <span aria-hidden="true">✕</span>
               </button>

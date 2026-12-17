@@ -41,7 +41,7 @@ export default function TripCard({ trip, groupSize }) {
                 {t("trips.perPerson")}{size ? ` · ${size} ${t("search.people")}` : ""}
               </span>
             </div>
-            <span className="trip-card-cta">{t("trips.view")} →</span>
+            <span className="trip-card-cta">{t("trips.view")} <span className="arrow" aria-hidden="true">→</span></span>
           </div>
         </div>
       </Link>

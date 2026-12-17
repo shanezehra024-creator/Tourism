@@ -3,20 +3,22 @@ import { useLang } from "../../hooks/useLang";
 
 // All props are optional; the defaults are obviously fake placeholders (SHARED.md: real values live in Settings).
 export default function Footer({
-  brandName = "Northern Trails",
+  brandName,
   phone = "+92 300 0000000",
   email = "hello@example.com",
-  address = "Placeholder Road, Gilgit",
+  address,
   socials = {},
 }) {
   const { t } = useLang();
+  const brand = brandName || t("brand.name");
+  const addr = address || t("footer.address");
   const links = Object.entries(socials).filter(([, url]) => url);
   return (
     <footer className="footer-main">
       <div className="container-site">
         <div className="row g-4">
           <div className="col-12 col-lg-4">
-            <h3>{brandName}</h3>
+            <h3>{brand}</h3>
             <p className="footer-blurb">{t("footer.blurb")}</p>
             {links.length > 0 && (
               <div className="footer-socials">
@@ -48,11 +50,11 @@ export default function Footer({
             <ul>
               <li>{phone}</li>
               <li>{email}</li>
-              <li>{address}</li>
+              <li>{addr}</li>
             </ul>
           </div>
         </div>
-        <p className="footer-bottom">© {new Date().getFullYear()} {brandName}. {t("footer.rights")}</p>
+        <p className="footer-bottom">© {new Date().getFullYear()} {brand}. {t("footer.rights")}</p>
       </div>
     </footer>
   );

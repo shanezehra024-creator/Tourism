@@ -127,3 +127,10 @@
 .dot-cultural, .trip-badge.type-cultural { background: var(--tag-cultural); }
 .dot-wildlife, .trip-badge.type-wildlife { background: var(--tag-wildlife); }
 .trip-badge[class*="type-"] { color: var(--tag-ink); }
+
+/* About photo: a soft ombre frame behind it. Put your photo at public/images/about-1.jpg (portrait, about 4:5). */
+.about-media { margin-inline-end: var(--space-4); margin-bottom: var(--space-4); }
+.about-media::before { content: ""; position: absolute; z-index: 0; inset: var(--space-4) calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-4); border-radius: var(--radius-lg); background: var(--gradient-ombre); }
+[dir="rtl"] .about-media::before { inset: var(--space-4) var(--space-4) calc(var(--space-4) * -1) calc(var(--space-4) * -1); }
+.about-img { position: relative; z-index: 1; }
+.about-badge { z-index: 2; }

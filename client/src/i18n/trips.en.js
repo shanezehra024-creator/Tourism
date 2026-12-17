@@ -39,4 +39,9 @@ export default {
   "gallery.empty": "Photos will appear here soon.", "gallery.page.title": "Gallery", "gallery.page.subtitle": "A look at the places and people on our trips.",
   "reviews.eyebrow": "Reviews", "reviews.title": "What travellers say", "reviews.showMore": "Show more reviews", "reviews.showLess": "Show fewer reviews",
   "hero.pause": "Pause slideshow", "hero.play": "Play slideshow", "nav.close": "Close menu",
+  "brand.name": "Northern Trails", "footer.address": "Placeholder Road, Gilgit", "nav.main": "Main menu", "home.stats.label": "Our numbers", "gallery.open": "Open photo",
+  "slide.hunza.place": "Hunza Valley", "slide.hunza.region": "Gilgit-Baltistan", "slide.hunza.desc": "Orchards, old forts and peaks that turn pink at sunrise.",
+  "slide.fairy-meadows.place": "Fairy Meadows", "slide.fairy-meadows.region": "Diamer District", "slide.fairy-meadows.desc": "A short trek to green meadows beneath Nanga Parbat.",
+  "slide.saiful-muluk.place": "Saiful Muluk", "slide.saiful-muluk.region": "Naran, Khyber Pakhtunkhwa", "slide.saiful-muluk.desc": "A calm alpine lake with mountains in its reflection.",
+  "slide.deosai.place": "Deosai Plains", "slide.deosai.region": "Skardu, Gilgit-Baltistan", "slide.deosai.desc": "Wide open plateau, wildflowers and big quiet skies.",
 };

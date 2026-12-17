@@ -38,4 +38,9 @@ export default {
   "gallery.empty": "تصاویر جلد یہاں نظر آئیں گی۔", "gallery.page.title": "گیلری", "gallery.page.subtitle": "ہمارے ٹرپس کی جگہوں اور لوگوں کی ایک جھلک۔",
   "reviews.eyebrow": "تبصرے", "reviews.title": "مسافر کیا کہتے ہیں", "reviews.showMore": "مزید تبصرے دکھائیں", "reviews.showLess": "کم تبصرے دکھائیں",
   "hero.pause": "سلائیڈ شو روکیں", "hero.play": "سلائیڈ شو چلائیں", "nav.close": "مینو بند کریں",
+  "brand.name": "ناردرن ٹریلز", "footer.address": "پلیس ہولڈر روڈ، گلگت", "nav.main": "مرکزی مینو", "home.stats.label": "ہمارے اعداد", "gallery.open": "تصویر کھولیں",
+  "slide.hunza.place": "وادیٔ ہنزہ", "slide.hunza.region": "گلگت بلتستان", "slide.hunza.desc": "باغات، پرانے قلعے اور وہ چوٹیاں جو طلوعِ آفتاب پر گلابی ہو جاتی ہیں۔",
+  "slide.fairy-meadows.place": "فیری میڈوز", "slide.fairy-meadows.region": "ضلع دیامر", "slide.fairy-meadows.desc": "نانگا پربت کے دامن میں سرسبز میدانوں تک ایک مختصر ٹریک۔",
+  "slide.saiful-muluk.place": "جھیل سیف الملوک", "slide.saiful-muluk.region": "ناران، خیبر پختونخوا", "slide.saiful-muluk.desc": "ایک پرسکون پہاڑی جھیل جس میں پہاڑوں کا عکس جھلکتا ہے۔",
+  "slide.deosai.place": "دیوسائی کے میدان", "slide.deosai.region": "سکردو، گلگت بلتستان", "slide.deosai.desc": "کھلا سطح مرتفع، جنگلی پھول اور وسیع پرسکون آسمان۔",
 };

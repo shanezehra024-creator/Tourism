@@ -26,6 +26,7 @@ const SECTIONS = [
 export default function TripDetailPage() {
   const { slug } = useParams();
   const { t, lang } = useLang();
+  const seasonLabel = (s) => { const k = `season.${String(s).toLowerCase()}`; const label = t(k); return label === k ? s : label; }; // "summer" -> its translation
   const [params] = useSearchParams();
   const [groupSize, setGroupSize] = useState(
     Math.min(MAX_GROUP_SIZE, Math.max(MIN_GROUP_SIZE, Number(params.get("groupSize")) || 4))
@@ -78,7 +79,7 @@ export default function TripDetailPage() {
                 <span className="chip">{t(`cat.${trip.category}`)}</span>
                 <span className="chip">{trip.durationDays} {t("trips.days")}</span>
                 {trip.isByAir && <span className="chip">{t("trips.byAir")}</span>}
-                {(trip.seasons || []).map((s) => <span className="chip" key={s}>{s}</span>)}
+                {(trip.seasons || []).map((s) => <span className="chip" key={s}>{seasonLabel(s)}</span>)}
               </div>
               {trip.activities?.length > 0 && (
                 <>
