@@ -44,4 +44,9 @@ export default {
   "slide.fairy-meadows.place": "Fairy Meadows", "slide.fairy-meadows.region": "Diamer District", "slide.fairy-meadows.desc": "A short trek to green meadows beneath Nanga Parbat.",
   "slide.saiful-muluk.place": "Saiful Muluk", "slide.saiful-muluk.region": "Naran, Khyber Pakhtunkhwa", "slide.saiful-muluk.desc": "A calm alpine lake with mountains in its reflection.",
   "slide.deosai.place": "Deosai Plains", "slide.deosai.region": "Skardu, Gilgit-Baltistan", "slide.deosai.desc": "Wide open plateau, wildflowers and big quiet skies.",
+  "seats.hurry": "Hurry up, only {n} seats left", "seats.left": "{n} seats left on {date}", "seats.of": "Only {n} of {total} seats left",
+  "seats.ofPlain": "{n} of {total} seats left", "seats.booked": "{p}% booked", "seats.hurryShort": "Hurry · {n} left",
+  "soon.eyebrow": "Leaving soon", "soon.title": "Hurry up. These seats go fast.", "soon.next": "Next trip leaves in", "soon.hold": "Hold my seat",
+  "time.days": "Days", "time.hrs": "Hrs", "time.min": "Min", "time.sec": "Sec",
+  "ticker.label": "Seats running out", "ticker.item": "Hurry up: {trip}, {date}, only {n} seats left",
 };

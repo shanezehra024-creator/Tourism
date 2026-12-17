@@ -20,6 +20,8 @@ import StyleGuidePage from "./features/trips/pages/StyleGuidePage";
 import NotFoundPage from "./features/trips/pages/NotFoundPage";
 import AdminRoutes from "./admin/AdminRoutes.jsx";
 import ContactPage from "./features/bookings/pages/ContactPage.jsx";
+import { DeparturesProvider } from "./features/trips/DeparturesProvider";
+import "./styles/summit.css"; // Summit Night look for the public site (loaded last so it wins)
 
 // Scroll to the top on every page change, or to the #section when the link has one.
 function ScrollManager() {
@@ -37,6 +39,12 @@ function ScrollManager() {
 function Layout() {
     const location = useLocation();
     const isAdmin = location.pathname.startsWith("/admin"); // admin pages use P2's AdminLayout instead
+    // Summit Night applies to the public site only; the admin dashboard keeps its own look.
+    useEffect(() => {
+        const html = document.documentElement;
+        html.dataset.area = isAdmin ? "admin" : "site";
+        if (isAdmin) html.removeAttribute("data-bs-theme"); else html.dataset.bsTheme = "dark";
+    }, [isAdmin]);
     return (
         <>
             <ScrollManager />
@@ -74,7 +82,9 @@ export default function App() {
     return (
         <LangProvider>
             <BrowserRouter>
-                <Layout />
+                <DeparturesProvider>
+                    <Layout />
+                </DeparturesProvider>
             </BrowserRouter>
         </LangProvider>
     );
