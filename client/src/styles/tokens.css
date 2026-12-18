@@ -5,7 +5,7 @@
    Import order in main.jsx:  bootstrap.css -> tokens.css -> animations.css
    ===================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
 
 :root {
   /* ---------- Colour (palette: Twilight (denim blue, night indigo, peach, ombre of peach, pink and sky)) ---------- */
@@ -42,7 +42,8 @@
   /* ---------- Typography ---------- */
   --font-heading: "Fraunces", Georgia, serif;
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+  --font-urdu: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;           /* body text: clear and easy to read */
+  --font-urdu-heading: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", serif;   /* big titles: the classic calligraphic Urdu style */
 
   --text-xs: 0.8rem;
   --text-sm: 0.9rem;
@@ -202,4 +203,13 @@ h1, h2, h3, h4 {
   --gradient-ombre: linear-gradient(120deg, #6a4a3e, #6a3f58 55%, #3b4a78);
   --gradient-page: linear-gradient(180deg, #1b1d27, transparent 520px);
   --tag-adventure: #5a3b2c; --tag-trekking: #2f4a35; --tag-cultural: #2b3f5c; --tag-wildlife: #54482a; --tag-ink: #f1ece6;
+}
+
+/* ---------- Urdu: swap the fonts for the whole site by changing two variables ---------- */
+/* To make headings plainer and easier to read, set --font-urdu-heading to var(--font-urdu) above. */
+html[lang="ur"] {
+  --font-body: var(--font-urdu);
+  --font-heading: var(--font-urdu-heading);
+  --line-height-body: 1.95;       /* Urdu letters are taller, so lines need more room */
+  --line-height-heading: 1.75;
 }

@@ -27,7 +27,7 @@ export default function DestinationCard({ destination }) {
                 {d.highlights.slice(0, 3).map((h) => <span key={h} className="dest-chip">{h}</span>)}
               </div>
             )}
-            <span className="dest-explore">{t("dest.explore")} →</span>
+            <span className="dest-explore">{t("dest.explore")} <span className="arrow" aria-hidden="true">→</span></span>
           </div>
         </div>
       </Link>

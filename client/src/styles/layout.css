@@ -35,7 +35,7 @@ html[data-nav-hidden="true"] { --sticky-top: 0px; }
 .hero-dots { align-items: center; }
 .hero-dot::before { opacity: 0.4; }
 .hero-dot.is-active::before { opacity: 0.4; }
-.hero-dot::after { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: var(--space-1); border-radius: var(--radius-pill); background: var(--color-text-on-dark); }
+.hero-dot::after { content: ""; position: absolute; inset-inline-start: 0; top: 50%; width: 0; height: var(--space-1); border-radius: var(--radius-pill); background: var(--color-text-on-dark); }
 .hero-dot.is-active::after { animation: dot-fill var(--slide-interval, 5000ms) linear forwards; }
 .hero.is-paused .hero-dot.is-active::after { animation-play-state: paused; }
 .hero-pause { display: inline-flex; align-items: center; justify-content: center; min-width: var(--touch-target); min-height: var(--touch-target); margin-inline-start: var(--space-2); border-radius: 50%; color: var(--color-text-on-dark); background: color-mix(in srgb, var(--color-text-on-dark) 20%, transparent); border: 1px solid color-mix(in srgb, var(--color-text-on-dark) 55%, transparent); transition: background var(--duration-base) var(--ease-standard); }
@@ -95,3 +95,14 @@ html[data-nav-hidden="true"] { --sticky-top: 0px; }
 @media print {
   .navbar-main, .nav-drawer-root, .hero-dock-wrap, .hero-dots, .hero-scroll { display: none !important; }
 }
+
+/* ---------- Right-to-left (Urdu): mirror the things that are placed with left / right ---------- */
+.arrow { display: inline-block; }
+[dir="rtl"] .arrow { transform: scaleX(-1); }                    /* "→" points the other way */
+[dir="rtl"] .nav-dropdown-menu { left: auto; right: 0; }
+[dir="rtl"] .trip-card-badges { left: auto; right: var(--space-3); }
+[dir="rtl"] .about-badge { right: auto; left: var(--space-4); }
+[dir="rtl"] .lightbox-close { right: auto; left: var(--space-4); }
+[dir="rtl"] .lightbox-prev { left: auto; right: var(--space-4); }
+[dir="rtl"] .lightbox-next { right: auto; left: var(--space-4); }
+[dir="rtl"] .lightbox-prev, [dir="rtl"] .lightbox-next { transform: scaleX(-1); }

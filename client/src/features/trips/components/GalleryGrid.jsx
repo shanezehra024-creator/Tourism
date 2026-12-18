@@ -4,9 +4,10 @@ import { resolveImageUrl } from "../../../services/uploadApi";
 import "../trips.css";
 
 function Thumb({ image, onOpen }) {
+  const { t } = useLang();
   const [failed, setFailed] = useState(false);
   return (
-    <button type="button" className="gallery-item" onClick={onOpen} aria-label={image.caption || "Open photo"}>
+    <button type="button" className="gallery-item" onClick={onOpen} aria-label={image.caption || t("gallery.open")}>
       {!failed && <img src={resolveImageUrl(image.url)} alt={image.caption || ""} loading="lazy" onError={() => setFailed(true)} />}
     </button>
   );

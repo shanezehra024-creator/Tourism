@@ -46,10 +46,11 @@ export default function HomePage() {
   const popular = allTrips.filter((x) => !x.isByAir && (tab === "all" || x.tripType === tab)).slice(0, 6);
   const airTrips = allTrips.filter((x) => x.isByAir).slice(0, 3);
   const reviewList = asList(reviews.data);
+  const slides = HERO_SLIDES.map((s) => ({ id: s.id, image: s.image, place: t(`slide.${s.id}.place`), region: t(`slide.${s.id}.region`), description: t(`slide.${s.id}.desc`) }));
 
   return (
     <>
-      <HeroSection title={t("hero.title")} slides={HERO_SLIDES} dock={<HeroSearchBar />}>
+      <HeroSection title={t("hero.title")} slides={slides} dock={<HeroSearchBar />}>
         <Link className="btn-accent" to="/trips">{t("hero.explore")}</Link>
         <Link className="btn-glass" to="/contact">{t("hero.quote")}</Link>
       </HeroSection>
@@ -70,7 +71,7 @@ export default function HomePage() {
       </section>
 
       {!settings.loading && (
-        <section className="stats-strip" aria-label="Numbers">
+        <section className="stats-strip" aria-label={t("home.stats.label")}>
           <div className="container-site">
             <div className="row g-4">
               <div className="col-6 col-md-3"><StatCounter value={stats.happyTravelers || 0} suffix="+" label={t("home.stats.travelers")} /></div>
