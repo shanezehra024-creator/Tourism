@@ -43,4 +43,9 @@ export default {
   "slide.fairy-meadows.place": "فیری میڈوز", "slide.fairy-meadows.region": "ضلع دیامر", "slide.fairy-meadows.desc": "نانگا پربت کے دامن میں سرسبز میدانوں تک ایک مختصر ٹریک۔",
   "slide.saiful-muluk.place": "جھیل سیف الملوک", "slide.saiful-muluk.region": "ناران، خیبر پختونخوا", "slide.saiful-muluk.desc": "ایک پرسکون پہاڑی جھیل جس میں پہاڑوں کا عکس جھلکتا ہے۔",
   "slide.deosai.place": "دیوسائی کے میدان", "slide.deosai.region": "سکردو، گلگت بلتستان", "slide.deosai.desc": "کھلا سطح مرتفع، جنگلی پھول اور وسیع پرسکون آسمان۔",
+  "seats.hurry": "جلدی کریں، صرف {n} نشستیں باقی", "seats.left": "{date} کو {n} نشستیں باقی", "seats.of": "{total} میں سے صرف {n} نشستیں باقی",
+  "seats.ofPlain": "{total} میں سے {n} نشستیں باقی", "seats.booked": "{p}% بک", "seats.hurryShort": "جلدی · {n} باقی",
+  "soon.eyebrow": "جلد روانگی", "soon.title": "جلدی کریں، نشستیں تیزی سے بھر رہی ہیں", "soon.next": "اگلا ٹرپ روانہ ہونے میں", "soon.hold": "میری نشست رکھیں",
+  "time.days": "دن", "time.hrs": "گھنٹے", "time.min": "منٹ", "time.sec": "سیکنڈ",
+  "ticker.label": "نشستیں ختم ہو رہی ہیں", "ticker.item": "جلدی کریں: {trip}، {date}، صرف {n} نشستیں باقی",
 };

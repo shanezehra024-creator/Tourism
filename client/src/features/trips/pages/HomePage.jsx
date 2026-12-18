@@ -15,6 +15,7 @@ import TripFilterTabs from "../components/TripFilterTabs";
 import DestinationCard from "../components/DestinationCard";
 import GalleryGrid from "../components/GalleryGrid";
 import AboutSection from "../components/AboutSection";
+import LeavingSoon from "../components/LeavingSoon";
 import ReviewCard from "../components/ReviewCard";
 import ReviewForm from "../components/ReviewForm";
 import "../trips.css";
@@ -54,6 +55,8 @@ export default function HomePage() {
         <Link className="btn-accent" to="/trips">{t("hero.explore")}</Link>
         <Link className="btn-glass" to="/contact">{t("hero.quote")}</Link>
       </HeroSection>
+
+      <LeavingSoon />
 
       <section className="section" id="offer">
         <div className="container-site">

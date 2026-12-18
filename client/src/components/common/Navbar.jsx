@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../../hooks/useLang";
 import { NAV_REGIONS, TRIP_TYPES } from "../../utils/constants";
 import "../../styles/layout.css";
-import ThemeToggle from "./ThemeToggle";
+import SeatsTicker from "../../features/trips/components/SeatsTicker";
 import LanguageToggle from "./LanguageToggle";
 
 const PACKAGE_LINKS = [
@@ -65,7 +65,6 @@ function Tools() {
   return (
     <div className="nav-tools">
       <LanguageToggle />
-      <ThemeToggle />
       <Link className="btn btn-primary" to="/contact">{t("nav.bookNow")}</Link>
     </div>
   );
@@ -126,6 +125,7 @@ export default function Navbar({ brandName }) {
   return (
     <>
       <header className={`navbar-main ${scrolled ? "is-scrolled" : ""} ${hidden ? "is-hidden" : ""}`} onFocusCapture={() => setHidden(false)}>
+        <SeatsTicker />
         <div className="navbar-pill">
           <div className="navbar-inner">
             <Link to="/" className="navbar-brand-main">{brand}</Link>

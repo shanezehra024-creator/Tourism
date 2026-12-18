@@ -5,6 +5,7 @@ import { calculatePricePerPerson } from "../../../utils/pricing";
 import { formatPKR } from "../../../utils/format";
 import "../trips.css";
 import { resolveImageUrl } from "../../../services/uploadApi";
+import SeatAlert from "./SeatAlert";
 
 // props: trip (from GET /api/trips), groupSize (optional: shows the price for that group instead of "From")
 export default function TripCard({ trip, groupSize }) {
@@ -33,6 +34,7 @@ export default function TripCard({ trip, groupSize }) {
           <p className="trip-card-meta">{t(`region.${trip.region}`)} · {trip.durationDays} {t("trips.days")}</p>
           <h3 className="trip-card-title">{trip.title}</h3>
           {trip.summary && <p className="trip-card-summary">{trip.summary}</p>}
+          <SeatAlert tripId={trip._id} />
           <div className="trip-card-footer">
             <div>
               {!size && <span className="trip-card-from">{t("trips.from")} </span>}

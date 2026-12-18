@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "../../hooks/useLang";
 import { useSlideshow } from "../../hooks/useSlideshow";
+import SummitRidges from "./SummitRidges";
 
 // Contract props (SHARED.md): title, subtitle, backgroundImage.
 // Optional extras: tag (location chip), compact, children (buttons),
@@ -50,6 +51,7 @@ export default function HeroSection({ title, subtitle, backgroundImage, tag, com
         />
       )}
       <div className="hero-scrim" aria-hidden="true" />
+      <SummitRidges />
 
       <div className="container-site hero-content">
         {hasSlides ? (
