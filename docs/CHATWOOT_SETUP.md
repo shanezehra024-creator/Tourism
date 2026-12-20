@@ -69,29 +69,25 @@ If Settings > Bots is missing from your Chatwoot plan, skip Part 2. Part 1 still
 ## Part 3: Get the n8n alerts in Chatwoot instead of Telegram
 
 The n8n workflows (new booking request, pending reminder, daily summary, unanswered chatbot questions,
-low seats, new review) now send their alerts to Chatwoot. Each alert opens as a new conversation in a
-**Website alerts** inbox, assigned to you. You can reply to it as a note, resolve it when it's handled, and search it later.
+low seats, new review) send their alerts to Chatwoot.
 
-1. In Chatwoot, click your avatar (bottom left) > **Profile settings**. Scroll to **Access Token** and copy it.
-   Use an administrator's account, because the first alert creates the "Website alerts" inbox.
-2. Add these lines to `server\.env` (keep `CHATWOOT_BASE_URL` from Part 1), then restart the server:
-   ```
-   CHATWOOT_API_TOKEN=paste-your-access-token
-   ```
-3. In n8n, import the updated workflow files from the `automations` folder (or open the existing ones and replace them).
-   In each **Send to Chatwoot** node, pick the **Northern Trails API key** credential (the same one the other nodes use).
-   If n8n runs in Docker, the **Config** node's `apiBaseUrl` must be `http://host.docker.internal:5000`.
-   You can delete the old Telegram credential.
-4. **Check it works:** in PowerShell, run (put your own `N8N_SERVICE_TOKEN` in place of YOUR_SERVICE_TOKEN):
+**Free plan (no Access Token):** nothing extra to set up. The two Part 1 lines (`CHATWOOT_BASE_URL` and
+`CHATWOOT_WEBSITE_TOKEN`) are enough. Each alert arrives as a new conversation in your **website chat inbox**,
+from a visitor called **Northern Trails alerts**.
+
+**Paid plan (optional):** add `CHATWOOT_API_TOKEN=` (Profile settings > Access Token). Alerts then get their own
+**Website alerts** inbox, assigned to you.
+
+If Chatwoot can't be reached and WhatsApp (WAHA) is set up, the alert goes to the owner's WhatsApp instead.
+
+1. Make sure `server\.env` has the Part 1 lines, then restart the server.
+2. In n8n, import the workflow files from the `automations` folder. In each **Send to Chatwoot** box, pick the
+   **Northern Trails API key** credential. In **Config**, set `apiBaseUrl` to `http://host.docker.internal:5000`
+   (n8n in Docker). Then Publish.
+3. **Check it works:** in PowerShell (put your N8N_SERVICE_TOKEN in place of YOUR_SERVICE_TOKEN):
    ```
    Invoke-RestMethod -Method Post -Uri http://localhost:5000/api/automation/notify-team -Headers @{Authorization="Bearer YOUR_SERVICE_TOKEN"} -ContentType "application/json" -Body '{"text":"Test alert from Northern Trails"}'
    ```
-   A **Website alerts** inbox appears in Chatwoot with the test message in it. Then make a test booking request on
-   the website, and the n8n alert shows up there as well.
-5. To get alerts on your phone, install the Chatwoot app (Android or iPhone) and sign in. Then go to
-   **Profile settings > Notifications** and make sure push notifications are on for
-   "A conversation is assigned to you" and "A new conversation is created".
-
-If your Chatwoot plan doesn't allow an extra inbox, alerts go to your website chat inbox instead.
-To choose a specific inbox, add `CHATWOOT_ALERTS_INBOX_ID=` with the number from that inbox's address in Chatwoot
-(`.../settings/inboxes/12` means 12).
+   It answers `to: chatwoot`, and the message appears in Chatwoot from "Northern Trails alerts".
+4. For phone alerts, install the Chatwoot app, sign in, and turn on push notifications under
+   **Profile settings > Notifications** ("A new conversation is created").

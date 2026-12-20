@@ -3,17 +3,24 @@
 // "Website alerts" inbox in Chatwoot, assigned to you, so the Chatwoot app on your phone and computer
 // notifies you. Reply-able, resolve-able, searchable, all in the same place as your visitor chats.
 //
-// Needs in server/.env:
-//   CHATWOOT_BASE_URL         same as for the chat bubble
-//   CHATWOOT_API_TOKEN        Chatwoot > your avatar > Profile settings > Access Token (an administrator's)
-//   CHATWOOT_ALERTS_INBOX_ID  optional: put alerts in this inbox instead of the automatic "Website alerts" one
-// Everything else (account, inbox, the "Northern Trails website" contact) is found or created automatically.
+// Two ways, picked automatically from server/.env:
+//   FREE PLAN (no API token): CHATWOOT_BASE_URL + CHATWOOT_WEBSITE_TOKEN (the same two as the chat bubble).
+//     The server talks to Chatwoot like a website visitor called "Northern Trails alerts", so every alert
+//     arrives as a new conversation in your website chat inbox. No token needed.
+//   PAID PLAN: also CHATWOOT_API_TOKEN (Profile settings > Access Token). Alerts then go to their own
+//     "Website alerts" inbox, assigned to you. CHATWOOT_ALERTS_INBOX_ID picks another inbox.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { chatwootConfig } from "./config.js";
 
 export const ALERTS_INBOX_NAME = "Website alerts";
 export const ALERTS_CONTACT = { name: "Northern Trails website", email: "alerts@northern-trails.invalid" };
 
-export const alertsEnabled = (c = chatwootConfig()) => /^https?:\/\/\S+/i.test(c.baseUrl) && !!c.apiToken;
+const hasUrl = (c) => /^https?:\/\/\S+/i.test(c.baseUrl);
+export const alertsMode = (c = chatwootConfig()) =>
+  !hasUrl(c) ? "off" : c.apiToken ? "api" : c.websiteToken ? "widget" : "off";
+export const alertsEnabled = (c = chatwootConfig()) => alertsMode(c) !== "off";
 
 function makeApi(config, fetchImpl) {
   return async function api(method, path, body) {
@@ -95,11 +102,67 @@ async function resolveSetup(api, config) {
   return { accountId, inboxId, contactId, sourceId, userId: profile.id };
 }
 
-// sendTeamAlert("text") -> { conversationId } . Throws if Chatwoot isn't set up or can't be reached.
-export async function sendTeamAlert(text, { config = chatwootConfig(), fetchImpl = fetch } = {}) {
+// ---------- Free plan: talk to the website inbox like the chat widget does ----------
+const TOKEN_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../data/.chatwoot-alerts.json");
+let widgetToken = null;
+
+function loadSavedToken(websiteToken, file) {
+  try {
+    const saved = JSON.parse(fs.readFileSync(file, "utf8"));
+    return saved.websiteToken === websiteToken ? saved.authToken : null;
+  } catch { return null; }
+}
+function saveToken(websiteToken, authToken, file) {
+  try { fs.writeFileSync(file, JSON.stringify({ websiteToken, authToken })); } catch { /* fine: a new visitor next restart */ }
+}
+
+async function widgetCall(config, fetchImpl, pathname, body, authToken) {
+  const res = await fetchImpl(`${config.baseUrl}/api/v1/widget/${pathname}?website_token=${encodeURIComponent(config.websiteToken)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(authToken ? { "X-Auth-Token": authToken } : {}) },
+    body: JSON.stringify(body || {}),
+    signal: AbortSignal.timeout(config.timeoutMs),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(`Chatwoot widget ${pathname} answered ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+async function sendViaWidget(content, { config, fetchImpl, tokenFile = TOKEN_FILE }) {
+  const newConversation = (token) =>
+    widgetCall(config, fetchImpl, "conversations", {
+      contact: { name: "Northern Trails alerts" },
+      message: { content, timestamp: new Date().toString() },
+    }, token);
+  widgetToken ||= loadSavedToken(config.websiteToken, tokenFile);
+  if (widgetToken) {
+    try {
+      const conv = await newConversation(widgetToken);
+      return { conversationId: conv.id, via: "widget" };
+    } catch (err) {
+      if (![401, 404].includes(err.status)) throw err;
+      widgetToken = null; // visitor was deleted in Chatwoot: make a new one
+    }
+  }
+  const cfg = await widgetCall(config, fetchImpl, "config", {});
+  widgetToken = cfg.website_channel_config?.auth_token;
+  if (!widgetToken) throw new Error("Chatwoot did not return a widget token (is CHATWOOT_WEBSITE_TOKEN right?)");
+  saveToken(config.websiteToken, widgetToken, tokenFile);
+  const conv = await newConversation(widgetToken);
+  return { conversationId: conv.id, via: "widget" };
+}
+
+// sendTeamAlert("text") -> { conversationId, via } . Throws if Chatwoot isn't set up or can't be reached.
+export async function sendTeamAlert(text, { config = chatwootConfig(), fetchImpl = fetch, tokenFile } = {}) {
   const content = String(text || "").trim().slice(0, 4000);
   if (!content) throw new Error("Alert text is empty");
-  if (!alertsEnabled(config)) throw new Error("Chatwoot alerts are not set up (CHATWOOT_BASE_URL and CHATWOOT_API_TOKEN)");
+  const mode = alertsMode(config);
+  if (mode === "off") throw new Error("Chatwoot alerts are not set up (CHATWOOT_BASE_URL and CHATWOOT_WEBSITE_TOKEN)");
+  if (mode === "widget") return sendViaWidget(content, { config, fetchImpl, tokenFile });
   const api = makeApi(config, fetchImpl);
   try {
     setup ||= resolveSetup(api, config);
@@ -109,11 +172,11 @@ export async function sendTeamAlert(text, { config = chatwootConfig(), fetchImpl
     });
     const conversationId = conv.id ?? conv.payload?.id;
     await api("POST", `/accounts/${s.accountId}/conversations/${conversationId}/messages`, { content, message_type: "incoming" });
-    return { conversationId };
+    return { conversationId, via: "api" };
   } catch (err) {
     setup = null; // look everything up again next time (inbox deleted, token changed...)
     throw err;
   }
 }
 
-export const _resetForTests = () => { setup = null; };
+export const _resetForTests = () => { setup = null; widgetToken = null; };

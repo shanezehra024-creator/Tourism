@@ -48,13 +48,10 @@ Open http://localhost:5678 and make the owner account (local only). Docker works
 | Gmail SMTP | SMTP | `smtp.gmail.com`, port 465, SSL on, your Gmail + a Gmail **app password** |
 
 Team alerts go to **Chatwoot**, not Telegram. The "Send to Chatwoot" nodes call the website server
-(`POST /api/automation/notify-team`) with the same **Northern Trails API key** credential, and the server puts each alert
-in Chatwoot as a new conversation in a **Website alerts** inbox, assigned to you. Add to `server/.env`:
-```
-CHATWOOT_BASE_URL=https://app.chatwoot.com
-CHATWOOT_API_TOKEN=your Access Token from Chatwoot > avatar (bottom left) > Profile settings
-```
-The inbox and a "Northern Trails website" contact are made on the first alert. Full steps: `docs/CHATWOOT_SETUP.md`, Part 3.
+(`POST /api/automation/notify-team`) with the same **Northern Trails API key** credential. On Chatwoot's free plan
+the server only needs `CHATWOOT_BASE_URL` + `CHATWOOT_WEBSITE_TOKEN` (alerts arrive in the website inbox from
+"Northern Trails alerts"). With a paid plan, add `CHATWOOT_API_TOKEN` for a separate "Website alerts" inbox.
+Full steps: `docs/CHATWOOT_SETUP.md`, Part 3.
 
 ## 4. Import
 Workflows → **Import from file** → pick each JSON. In each workflow:

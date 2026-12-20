@@ -3,14 +3,17 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import express from "express";
-import { sendTeamAlert, alertsEnabled, ALERTS_INBOX_NAME, ALERTS_CONTACT, _resetForTests } from "../features/chatwoot/alerts.js";
+import os from "node:os";
+import path from "node:path";
+import fs from "node:fs";
+import { sendTeamAlert, alertsEnabled, alertsMode, ALERTS_INBOX_NAME, ALERTS_CONTACT, _resetForTests } from "../features/chatwoot/alerts.js";
 import automationRoutes from "../features/automation/routes.js";
 import { listen } from "./helpers.js";
 
 // Minimal fake of the Chatwoot API. opts: { inboxes, canCreateInbox, contactExists }
 function fakeChatwoot(opts = {}) {
   const calls = [];
-  const state = { inboxes: opts.inboxes || [{ id: 1, name: "Website", channel_type: "Channel::WebWidget", website_token: "wt" }], nextConv: 100 };
+  const state = { inboxes: opts.inboxes || [{ id: 1, name: "Website", channel_type: "Channel::WebWidget", website_token: "wt" }], nextConv: 100, tokens: 0 };
   const server = http.createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
@@ -19,6 +22,14 @@ function fakeChatwoot(opts = {}) {
       calls.push({ method: req.method, path: req.url, token: req.headers.api_access_token, body: json });
       const send = (code, data) => { res.statusCode = code; res.setHeader("content-type", "application/json"); res.end(JSON.stringify(data)); };
       const p = req.url.replace(/^\/api\/v1/, "");
+      if (p.startsWith("/accounts") === false && p.startsWith("/profile") === false && p.startsWith("/widget/")) {
+        if (!req.url.includes("website_token=wt")) return send(404, { error: "no inbox" });
+        if (p.startsWith("/widget/config")) return send(200, { website_channel_config: { auth_token: `tok-${++state.tokens}` } });
+        if (p.startsWith("/widget/conversations")) {
+          if (!/^tok-/.test(req.headers["x-auth-token"] || "") || opts.deadTokens?.includes(req.headers["x-auth-token"])) return send(401, {});
+          return send(200, { id: state.nextConv++, messages: [] });
+        }
+      }
       if (req.headers.api_access_token !== "user-token") return send(401, { error: "bad token" });
       if (p === "/profile") return send(200, { id: 9, account_id: 5, accounts: [{ id: 5 }] });
       if (req.method === "GET" && p === "/accounts/5/inboxes") return send(200, { payload: state.inboxes });
@@ -49,10 +60,49 @@ const posts = (calls, re) => calls.filter((c) => c.method === "POST" && re.test(
 
 beforeEach(() => _resetForTests());
 
-test("off unless base URL and API token are set", () => {
+test("mode: off / widget (free plan) / api (paid plan)", () => {
   assert.equal(alertsEnabled({ baseUrl: "", apiToken: "x" }), false);
-  assert.equal(alertsEnabled({ baseUrl: "https://app.chatwoot.com", apiToken: "" }), false);
-  assert.equal(alertsEnabled({ baseUrl: "https://app.chatwoot.com", apiToken: "x" }), true);
+  assert.equal(alertsMode({ baseUrl: "https://app.chatwoot.com", apiToken: "", websiteToken: "" }), "off");
+  assert.equal(alertsMode({ baseUrl: "https://app.chatwoot.com", apiToken: "", websiteToken: "wt" }), "widget");
+  assert.equal(alertsMode({ baseUrl: "https://app.chatwoot.com", apiToken: "x", websiteToken: "wt" }), "api");
+});
+
+const tmpFile = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), "cw-")), "t.json");
+
+test("free plan: alert goes to the website inbox as a widget visitor; token reused and saved", async () => {
+  const cw = await fakeChatwoot();
+  const file = tmpFile();
+  try {
+    const c = cfg(cw.url, { apiToken: "" });
+    const r = await sendTeamAlert("🧳 New booking", { config: c, tokenFile: file });
+    assert.deepEqual(r, { conversationId: 100, via: "widget" });
+    const conv = posts(cw.calls, /^\/api\/v1\/widget\/conversations/)[0];
+    assert.equal(conv.body.message.content, "🧳 New booking");
+    assert.equal(conv.body.contact.name, "Northern Trails alerts");
+    assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).authToken, "tok-1");
+    // after a restart the saved visitor is reused (no new /config)
+    _resetForTests();
+    await sendTeamAlert("second", { config: c, tokenFile: file });
+    assert.equal(posts(cw.calls, /widget\/config/).length, 1);
+  } finally { cw.close(); }
+});
+
+test("free plan: visitor deleted in Chatwoot -> a new one is made", async () => {
+  const cw = await fakeChatwoot({ deadTokens: ["tok-old"] });
+  const file = tmpFile();
+  fs.writeFileSync(file, JSON.stringify({ websiteToken: "wt", authToken: "tok-old" }));
+  try {
+    const r = await sendTeamAlert("x", { config: cfg(cw.url, { apiToken: "" }), tokenFile: file });
+    assert.equal(r.via, "widget");
+    assert.equal(posts(cw.calls, /widget\/config/).length, 1);
+  } finally { cw.close(); }
+});
+
+test("free plan: wrong website token gives a clear error", async () => {
+  const cw = await fakeChatwoot();
+  try {
+    await assert.rejects(sendTeamAlert("x", { config: cfg(cw.url, { apiToken: "", websiteToken: "nope" }), tokenFile: tmpFile() }), /404/);
+  } finally { cw.close(); }
 });
 
 test("first alert creates the alerts inbox and contact, then an assigned open conversation with the text", async () => {
@@ -60,6 +110,7 @@ test("first alert creates the alerts inbox and contact, then an assigned open co
   try {
     const r = await sendTeamAlert("🧳 New booking request", { config: cfg(cw.url) });
     assert.equal(r.conversationId, 100);
+    assert.equal(r.via, "api");
     assert.equal(posts(cw.calls, /\/inboxes$/)[0].body.name, ALERTS_INBOX_NAME);
     assert.equal(posts(cw.calls, /\/contacts$/)[0].body.inbox_id, 2);
     const conv = posts(cw.calls, /\/conversations$/)[0].body;
@@ -115,11 +166,14 @@ test("POST /api/automation/notify-team: needs the service token, then delivers t
     assert.equal((await call(auth, { text: "" })).status, 400);
     const ok = await call(auth, { text: "Test alert" });
     assert.equal(ok.status, 200);
-    assert.deepEqual((await ok.json()).data, { sent: true, conversationId: 100 });
+    assert.deepEqual((await ok.json()).data, { sent: true, to: "chatwoot", via: "api", conversationId: 100 });
     // the rest of the automation API is still read-only
     assert.equal((await fetch(`${srv.base}/api/automation/summary`, { method: "POST", headers: auth })).status, 405);
     delete process.env.CHATWOOT_API_TOKEN;
+    delete process.env.CHATWOOT_WEBSITE_TOKEN;
+    const saveWaha = process.env.WAHA_URL; delete process.env.WAHA_URL;
     assert.equal((await call(auth, { text: "x" })).status, 503);
+    if (saveWaha !== undefined) process.env.WAHA_URL = saveWaha;
   } finally {
     srv.close(); cw.close();
     for (const k of ["N8N_SERVICE_TOKEN", "CHATWOOT_BASE_URL", "CHATWOOT_API_TOKEN"]) {
