@@ -12,7 +12,7 @@ export default {
   "notFound.title": "We can't find that page", "notFound.text": "The link may be old, or the page may have moved.", "notFound.home": "Go to the home page",
   "hero.title": "Explore northern Pakistan with Northern Trails", "hero.explore": "Explore trips", "hero.quote": "Get a quote", "hero.slide": "Show slide",
   "search.place": "Place", "search.anywhere": "Anywhere in the north", "search.season": "Season", "search.anySeason": "Any season",
-  "search.group": "Group size", "search.anySize": "How many people?", "search.people": "people", "search.button": "Search",
+  "search.group": "Group size", "search.anySize": "How many people?", "search.people": "people", "search.solo": "Solo (1 person)", "search.button": "Search",
   "season.spring": "Spring", "season.summer": "Summer", "season.autumn": "Autumn", "season.winter": "Winter",
   "trips.title": "Tour packages", "trips.subtitle": "Pick a trip, check the dates, and see the price for your group size.",
   "trips.from": "From", "trips.perPerson": "per person", "trips.days": "days", "trips.byAir": "By air", "trips.view": "View trip",

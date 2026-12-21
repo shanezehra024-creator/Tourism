@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { HeroSection, LoadingState, ErrorState } from "../../../components/common";
 import { useLang } from "../../../hooks/useLang";
 import { useAsync } from "../../../hooks/useAsync";
-import { calculatePricePerPerson, MIN_GROUP_SIZE, MAX_GROUP_SIZE } from "../../../utils/pricing";
+import { calculatePricePerPerson, MIN_GROUP_SIZE, MAX_GROUP_SIZE, peopleLabel } from "../../../utils/pricing";
 import { formatDate, formatPKR } from "../../../utils/format";
 import { getTripBySlug, getDepartures, getReviews } from "../tripsApi";
 import PriceCalculator from "../components/PriceCalculator";
@@ -163,7 +163,7 @@ export default function TripDetailPage() {
 
           <aside className="col-12 col-lg-4">
             <div className="book-card">
-              <div className="trip-card-from">{t("trips.perPerson")} · {groupSize} {t("search.people")}</div>
+              <div className="trip-card-from">{t("trips.perPerson")} · {peopleLabel(groupSize, t)}</div>
               <div className="price-calc-big">{formatPKR(pricePerPerson)}</div>
               <p className="book-card-total">{t("detail.total")}: <strong>{formatPKR(pricePerPerson * groupSize)}</strong></p>
               {nextDeparture && (

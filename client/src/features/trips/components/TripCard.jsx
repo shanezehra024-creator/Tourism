@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../../../hooks/useLang";
-import { calculatePricePerPerson } from "../../../utils/pricing";
+import { calculatePricePerPerson, peopleLabel } from "../../../utils/pricing";
 import { formatPKR } from "../../../utils/format";
 import "../trips.css";
 import { resolveImageUrl } from "../../../services/uploadApi";
@@ -40,7 +40,7 @@ export default function TripCard({ trip, groupSize }) {
               {!size && <span className="trip-card-from">{t("trips.from")} </span>}
               <strong className="trip-card-price">{formatPKR(price)}</strong>{" "}
               <span className="trip-card-from">
-                {t("trips.perPerson")}{size ? ` · ${size} ${t("search.people")}` : ""}
+                {t("trips.perPerson")}{size ? ` · ${peopleLabel(size, t)}` : ""}
               </span>
             </div>
             <span className="trip-card-cta">{t("trips.view")} <span className="arrow" aria-hidden="true">→</span></span>

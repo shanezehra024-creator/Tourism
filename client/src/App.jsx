@@ -43,7 +43,6 @@ function Layout() {
     useEffect(() => {
         const html = document.documentElement;
         html.dataset.area = isAdmin ? "admin" : "site";
-        if (isAdmin) html.removeAttribute("data-bs-theme"); else html.dataset.bsTheme = "dark";
     }, [isAdmin]);
     return (
         <>

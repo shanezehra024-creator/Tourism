@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLang } from "../../hooks/useLang";
 import { REGIONS, SEASONS } from "../../utils/constants";
-import { MIN_GROUP_SIZE, MAX_GROUP_SIZE } from "../../utils/pricing";
+import { MIN_GROUP_SIZE, MAX_GROUP_SIZE, peopleLabel } from "../../utils/pricing";
 
 const GROUP_SIZES = Array.from({ length: MAX_GROUP_SIZE - MIN_GROUP_SIZE + 1 }, (_, i) => MIN_GROUP_SIZE + i);
 
@@ -45,7 +45,7 @@ export default function HeroSearchBar() {
         <label htmlFor="hero-group">{t("search.group")}</label>
         <select id="hero-group" value={groupSize} onChange={(e) => setGroupSize(e.target.value)}>
           <option value="">{t("search.anySize")}</option>
-          {GROUP_SIZES.map((n) => <option key={n} value={n}>{n} {t("search.people")}</option>)}
+          {GROUP_SIZES.map((n) => <option key={n} value={n}>{peopleLabel(n, t)}</option>)}
         </select>
       </div>
       <button type="submit" className="btn btn-primary">{t("search.button")}</button>
