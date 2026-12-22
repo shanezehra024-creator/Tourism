@@ -1,7 +1,7 @@
 // Form rules and payload building for the booking request form (owner: Person 2).
 // Mirrors the server's checks so people see problems before sending. The server re-checks everything.
 
-export const MIN_GROUP = 2; // trip bookings use the same 2 to 12 range as the price calculator
+export const MIN_GROUP = 1; // trip bookings use the same 1 to 12 range as the price calculator (1 = solo)
 export const MAX_GROUP = 12;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

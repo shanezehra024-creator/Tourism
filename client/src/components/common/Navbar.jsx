@@ -5,6 +5,7 @@ import { useLang } from "../../hooks/useLang";
 import { NAV_REGIONS, TRIP_TYPES } from "../../utils/constants";
 import "../../styles/layout.css";
 import SeatsTicker from "../../features/trips/components/SeatsTicker";
+import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 
 const PACKAGE_LINKS = [
@@ -65,6 +66,7 @@ function Tools() {
   return (
     <div className="nav-tools">
       <LanguageToggle />
+      <ThemeToggle />
       <Link className="btn btn-primary" to="/contact">{t("nav.bookNow")}</Link>
     </div>
   );

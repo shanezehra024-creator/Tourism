@@ -118,7 +118,7 @@ export default function TripRequestForm({ trip, departures = [], trips = [], onS
             <div className="col-12 col-md-4">
               <label htmlFor={id("group")} className="form-label">People</label>
               <select id={id("group")} className={`form-select${invalid("groupSize")}`} value={values.groupSize} onChange={set("groupSize")}>
-                {GROUP_OPTIONS.map((n) => <option key={n} value={n}>{n}</option>)}
+                {GROUP_OPTIONS.map((n) => <option key={n} value={n}>{n === 1 ? "1 (solo)" : n}</option>)}
               </select>
               {feedback("groupSize")}
             </div>

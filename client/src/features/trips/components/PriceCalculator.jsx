@@ -1,9 +1,9 @@
 import { useLang } from "../../../hooks/useLang";
-import { calculatePricePerPerson, MIN_GROUP_SIZE, MAX_GROUP_SIZE } from "../../../utils/pricing";
+import { calculatePricePerPerson, MIN_GROUP_SIZE, MAX_GROUP_SIZE, peopleLabel } from "../../../utils/pricing";
 import { formatPKR } from "../../../utils/format";
 import "../trips.css";
 
-const TABLE_SIZES = [2, 4, 6, 8, 10, 12];
+const TABLE_SIZES = [1, 2, 4, 6, 8, 10, 12];
 
 // props: trip, groupSize, onGroupSizeChange(number)
 export default function PriceCalculator({ trip, groupSize, onGroupSizeChange }) {
@@ -12,7 +12,7 @@ export default function PriceCalculator({ trip, groupSize, onGroupSizeChange }) 
   return (
     <div className="price-calc">
       <label htmlFor="group-range" className="form-label">
-        {t("detail.groupSize")}: <strong>{groupSize} {t("search.people")}</strong>
+        {t("detail.groupSize")}: <strong>{peopleLabel(groupSize, t)}</strong>
       </label>
       <input
         id="group-range" type="range" className="form-range"
@@ -35,7 +35,7 @@ export default function PriceCalculator({ trip, groupSize, onGroupSizeChange }) 
         <tbody>
           {TABLE_SIZES.map((n) => (
             <tr key={n} className={n === groupSize ? "is-current" : ""}>
-              <th scope="row">{n} {t("search.people")}</th>
+              <th scope="row">{peopleLabel(n, t)}</th>
               <td>{formatPKR(calculatePricePerPerson(trip, n))}</td>
             </tr>
           ))}

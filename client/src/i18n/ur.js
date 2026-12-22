@@ -12,7 +12,7 @@ export default {
   "notFound.title": "یہ صفحہ نہیں مل سکا", "notFound.text": "ہو سکتا ہے لنک پرانا ہو یا صفحہ منتقل ہو گیا ہو۔", "notFound.home": "ہوم پیج پر جائیں",
   "hero.title": "شمالی پاکستان کی سیر، ناردرن ٹریلز کے ساتھ", "hero.explore": "ٹورز دیکھیں", "hero.quote": "قیمت معلوم کریں", "hero.slide": "سلائیڈ دکھائیں",
   "search.place": "جگہ", "search.anywhere": "شمال میں کہیں بھی", "search.season": "موسم", "search.anySeason": "کوئی بھی موسم",
-  "search.group": "گروپ کا حجم", "search.anySize": "کتنے لوگ؟", "search.people": "افراد", "search.button": "تلاش کریں",
+  "search.group": "گروپ کا حجم", "search.anySize": "کتنے لوگ؟", "search.people": "افراد", "search.solo": "اکیلے (1 فرد)", "search.button": "تلاش کریں",
   "season.spring": "بہار", "season.summer": "گرمی", "season.autumn": "خزاں", "season.winter": "سردی",
   "trips.title": "ٹور پیکجز", "trips.subtitle": "ٹرپ چنیں، تاریخیں دیکھیں اور اپنے گروپ کے حساب سے قیمت جانیں۔",
   "trips.from": "شروع", "trips.perPerson": "فی کس", "trips.days": "دن", "trips.byAir": "بذریعہ ہوائی جہاز", "trips.view": "ٹرپ دیکھیں",

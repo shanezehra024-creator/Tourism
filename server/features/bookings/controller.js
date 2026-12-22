@@ -55,9 +55,9 @@ export const createTripRequest = asyncHandler(async (req, res) => {
   if (hasDeparture && !mongoose.isValidObjectId(b.departureId)) errors.push("Invalid departure.");
   if (hasDeparture && !hasTrip) errors.push("A departure needs a trip.");
 
-  // Trip bookings use the 2 to 12 group size from the price calculator. A general enquiry doesn't need one.
+  // Trip bookings use the 1 to 12 group size from the price calculator (1 = solo). A general enquiry doesn't need one.
   let groupSize = hasTrip || b.groupSize !== undefined ? Number(b.groupSize) : 1;
-  const minGroup = hasTrip ? 2 : 1;
+  const minGroup = 1;
   if (!Number.isInteger(groupSize) || groupSize < minGroup || groupSize > 12) {
     errors.push(`Group size must be a whole number from ${minGroup} to 12.`);
   }

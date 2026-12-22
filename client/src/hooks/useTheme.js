@@ -7,11 +7,12 @@ export function useTheme() {
       const saved = localStorage.getItem("theme");
       if (saved === "dark" || saved === "light") return saved;
     } catch { /* ignore */ }
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light"; // light is the main look; the moon button switches to dark
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-bs-theme", theme); // Bootstrap parts follow light/dark too
     try { localStorage.setItem("theme", theme); } catch { /* ignore */ }
   }, [theme]);
 
