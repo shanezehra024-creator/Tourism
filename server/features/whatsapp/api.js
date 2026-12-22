@@ -10,7 +10,7 @@ async function call(method, path, body, { config = whatsappConfig(), fetchImpl =
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(config.timeoutMs),
   });
-  if (!res.ok) throw new Error(`WAHA ${path} answered ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`WAHA ${path} answered ${res.status}`), { status: res.status });
   return res.json().catch(() => ({}));
 }
 

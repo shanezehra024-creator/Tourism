@@ -9,14 +9,30 @@ import { handleEvent } from "./bot.js";
 
 const router = Router();
 
+// Turn a failed WAHA call into a plain reason for the status page.
+export function whyNot(err) {
+  if (err.status === 401 || err.status === 403) return "WAHA_WRONG_API_KEY"; // WAHA answered, but the keys differ
+  if (err.status === 404) return "WAHA_SESSION_MISSING"; // WAHA answered, but has no session with that name yet
+  if (err.status) return `WAHA_ERROR_${err.status}`;
+  if (err.name === "TimeoutError") return "WAHA_TIMEOUT";
+  return "WAHA_NOT_REACHABLE"; // nothing answered at WAHA_URL
+}
+
 router.get("/whatsapp/status", async (req, res) => {
   const c = whatsappConfig();
   if (!wahaEnabled(c)) return ok(res, { enabled: false });
-  const status = await sessionStatus({ config: c }).catch(() => "WAHA_NOT_REACHABLE");
+  let status, problem;
+  try {
+    status = await sessionStatus({ config: c });
+  } catch (err) {
+    status = whyNot(err);
+    problem = `${err.message}${err.cause?.code ? ` (${err.cause.code})` : ""}`;
+  }
   return ok(res, {
     enabled: true,
     connected: status === "WORKING",
     status,
+    ...(problem ? { problem, wahaUrl: c.url, session: c.session } : {}),
     ownerAlerts: !!c.ownerNumber,
     customerMessages: c.notifyCustomers,
     bot: botEnabled(c),

@@ -75,7 +75,13 @@ Then restart the server: in its window press `Ctrl + C`, then run `npm run dev` 
 
 1. **Connected:** open http://localhost:5000/api/whatsapp/status. You should see `"connected": true` and `"status": "WORKING"`.
    - `"enabled": false` means the `.env` lines are missing, or the server was not restarted.
-   - `"WAHA_NOT_REACHABLE"` means Docker Desktop or WAHA is not running (step 3), or the API key differs between the two files.
+   - `"WAHA_NOT_REACHABLE"` means nothing answered at `WAHA_URL`. Check that http://localhost:3000/dashboard opens in your browser.
+     If it doesn't, Docker Desktop or WAHA is not running (step 3); `docker ps` in PowerShell should list `northern-trails-waha`.
+     If the dashboard does open, change `WAHA_URL` to `http://127.0.0.1:3000` in `server\.env` and restart the server.
+     The `problem` line on the page shows the exact error.
+   - `"WAHA_WRONG_API_KEY"` means WAHA answered but the API key differs between `waha\waha.env` and `server\.env`.
+     After fixing `waha.env`, run `docker compose up -d --force-recreate` in the `waha` folder.
+   - `"WAHA_SESSION_MISSING"` means WAHA has no session called `default` yet. Start one in the dashboard (step 4).
    - `"SCAN_QR_CODE"` means the phone is not linked yet (step 4).
 2. **Owner alert:** on the website, send a booking request. Within a few seconds your own phone gets a WhatsApp from the WAHA number.
 3. **Customer message:** in the admin panel, approve that request. The phone number on the request gets a WhatsApp saying it is approved.

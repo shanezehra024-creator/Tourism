@@ -185,8 +185,18 @@ test("webhook is closed when off, and needs the right key", async () => {
     const status = (await (await fetch(`${srv.base}/api/whatsapp/status`)).json()).data;
     assert.equal(status.connected, false);
     assert.equal(status.status, "WAHA_NOT_REACHABLE");
+    assert.equal(status.wahaUrl, "http://127.0.0.1:9");
   } finally {
     srv.close();
     for (const k of ["WAHA_URL", "WAHA_WEBHOOK_KEY"]) if (k in keep) process.env[k] = keep[k]; else delete process.env[k];
   }
+});
+
+test("status page names the real problem", async () => {
+  const { whyNot } = await import("../features/whatsapp/routes.js");
+  assert.equal(whyNot({ status: 401 }), "WAHA_WRONG_API_KEY");
+  assert.equal(whyNot({ status: 404 }), "WAHA_SESSION_MISSING");
+  assert.equal(whyNot({ status: 500 }), "WAHA_ERROR_500");
+  assert.equal(whyNot({ name: "TimeoutError" }), "WAHA_TIMEOUT");
+  assert.equal(whyNot(new TypeError("fetch failed")), "WAHA_NOT_REACHABLE");
 });
