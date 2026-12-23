@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { sendChatMessage } from "../contentApi.js";
 import { useSettings } from "../useSettings.js";
-import { useChatwoot } from "../useChatwoot.js";
+import { useChatwoot, openChatwoot } from "../useChatwoot.js";
 import "../content.css";
 
 const WELCOME = "Hi! I can help with trips, prices and booking. What would you like to know?";
@@ -10,7 +10,8 @@ const CHIPS = ["Tour packages", "How to book?", "Prices"];
 
 // Floating chat bubble + window. No props. Talks to POST /api/chat through sendChatMessage().
 // Today the server answers from your FAQs (rule-based); the AI swap happens on the server only.
-// If Chatwoot is set up in server/.env, the Chatwoot bubble is used instead and this widget stays hidden.
+// This is the BOT, on the left side. If Chatwoot is set up in server/.env, its bubble (chat with a person)
+// shows at the same time in the bottom-right corner, and the bot window links to it.
 export default function ChatWidget() {
   const isAdmin = useLocation().pathname.startsWith("/admin");
   const { whatsapp } = useSettings();
@@ -31,7 +32,7 @@ export default function ChatWidget() {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
 
-  if (isAdmin || chatMode !== "own") return null;
+  if (isAdmin) return null;
 
   const add = (from, text) => setMessages((m) => [...m, { id: nextId.current++, from, text }]);
 
@@ -53,19 +54,22 @@ export default function ChatWidget() {
 
   if (!isOpen) {
     return (
-      <button type="button" className="chat-fab" onClick={() => setIsOpen(true)} aria-label="Open chat">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+      <button type="button" className="chat-fab" onClick={() => setIsOpen(true)} >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+          strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 7V3.5M9 13v1.5M15 13v1.5M2 12.5v3M22 12.5v3" />
+          <rect x="5" y="7" width="14" height="12" rx="3" />
         </svg>
+        <span>Ask our bot</span>
       </button>
     );
   }
 
   return (
-    <div className="chat-window anim-pop-in" role="dialog" aria-label="Chat with us"
+    <div className="chat-window anim-pop-in" role="dialog" aria-label="Chat with our bot"
       onKeyDown={(e) => e.key === "Escape" && setIsOpen(false)}>
       <div className="chat-header">
-        <span className="chat-header-title">Ask us anything</span>
+        <span className="chat-header-title">Ask our bot</span>
         <button type="button" className="chat-close" onClick={() => setIsOpen(false)} aria-label="Close chat">×</button>
       </div>
 
@@ -93,6 +97,11 @@ export default function ChatWidget() {
         <button type="submit" className="btn btn-primary" disabled={isSending || !draft.trim()}>Send</button>
       </form>
 
+      {chatMode === "chatwoot" && (
+        <div className="chat-footer-link">
+          Need a person? <button type="button" className="chat-person-link" onClick={() => { setIsOpen(false); openChatwoot(); }}>Live chat with our team</button>
+        </div>
+      )}
       {whatsapp && (
         <div className="chat-footer-link">
           Prefer WhatsApp? <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">Chat with the team</a>

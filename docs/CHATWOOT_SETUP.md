@@ -1,7 +1,7 @@
 # Chatwoot live chat: setup on Windows
 
 Chatwoot gives your team one inbox (website and phone app) to chat with visitors live.
-With it switched on, the Chatwoot chat bubble replaces the site's own bubble.
+With it switched on, the site shows two buttons: our bot (bottom left) and the Chatwoot live chat (bottom right).
 If you leave the Chatwoot lines empty, nothing changes: the site keeps its own chatbot.
 
 There are two parts. Part 1 is enough to start. Part 2 is optional.
@@ -27,11 +27,14 @@ There are two parts. Part 1 is enough to start. Part 2 is optional.
 5. Restart the server: in its window press `Ctrl + C`, then run `npm run dev` again.
 6. **Check it works:** open http://localhost:5173 and refresh. The Chatwoot bubble should be in the bottom-right corner.
    Send a message. It appears in Chatwoot under **Conversations**, and your reply there shows up on the website.
-   If you still see the old bubble, check the two lines in `.env` and restart the server again.
+   If you only see the bot, check the two lines in `.env` and restart the server again.
 
 To switch Chatwoot off, empty those two lines and restart the server.
 
-## Part 2 (optional): Let our chatbot answer first
+## Part 2 (optional, paid Chatwoot plan): Let our chatbot answer first
+
+**Chatwoot Cloud's free plan refuses the bot's replies** (the server prints `answered 403`), because API access is for paid plans only.
+On the free plan, skip this part and leave the inbox's Bot Configuration empty: our bot already answers in its own button on the site.
 
 **Part 2 only works once Chatwoot can reach your server over the internet.** That means after the site is online,
 or while you test on your PC with a free Cloudflare tunnel (step 1).
